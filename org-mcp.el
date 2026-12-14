@@ -1278,7 +1278,8 @@ Throws an MCP tool error if unbalanced blocks are found."
 The MCP wire layer feeds `tags' as one of:
 - nil (JSON `null' or absent field) -> returns nil
 - vector (JSON array)               -> converts to list
-- string (JSON string)              -> wraps in singleton list
+- string (JSON string)              -> wraps in singleton list,
+                                      except \"\" -> returns nil
 Throws a tool error for any other type, or when an array element is
 not a string."
   (cond
@@ -1293,7 +1294,8 @@ not a string."
            tag (type-of tag))))
       tag-list))
    ((stringp tags)
-    (list tags))
+    (unless (string-empty-p tags)
+      (list tags)))
    (t
     (org-mcp--tool-validation-error "Invalid tags format: %s" tags))))
 
@@ -2128,6 +2130,7 @@ MCP Parameters:
                or empty string \"\" for a headline with no keyword
   tags - Tags to add (single string or array of strings)
          Single tag: \"urgent\"; multiple tags: [\"work\", \"urgent\"]
+         No tags: \"\" or []
          Validated against `org-tag-alist' if configured
          Must follow Org tag rules (alphanumeric, _, @)
          Respects mutually exclusive tag groups

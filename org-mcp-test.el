@@ -7395,6 +7395,20 @@ would be indistinguishable from a nil that defaulted to it."
    (file-name-nondirectory test-file)
    org-mcp-test--regex-todo-without-tags))
 
+(ert-deftest org-mcp-test-add-todo-empty-string-tags ()
+  "Adding a TODO with tags \"\" creates a headline without tags.
+The schema requires `tags', so \"\" is how a string-only client asks
+for no tags; it must not be rejected as an invalid tag name."
+  (org-mcp-test--add-todo-and-check
+   org-mcp-test--content-empty
+   "Task Without Tags"
+   "TODO"
+   "" ; empty string for tags
+   nil ; no body
+   (format "org-headline://%s#" test-file)
+   (file-name-nondirectory test-file)
+   org-mcp-test--regex-todo-without-tags))
+
 ;;; org-edit-headline tests
 
 (ert-deftest org-mcp-test-edit-headline-simple ()
