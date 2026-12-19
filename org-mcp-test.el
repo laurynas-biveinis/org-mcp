@@ -7395,6 +7395,20 @@ would be indistinguishable from a nil that defaulted to it."
    (file-name-nondirectory test-file)
    org-mcp-test--regex-todo-without-tags))
 
+(ert-deftest org-mcp-test-add-todo-empty-string-tags ()
+  "Adding a TODO with tags \"\" creates a headline without tags.
+The schema requires `tags', so \"\" is how a string-only client asks
+for no tags; it must not be rejected as an invalid tag name."
+  (org-mcp-test--add-todo-and-check
+   org-mcp-test--content-empty
+   "Task Without Tags"
+   "TODO"
+   "" ; empty string for tags
+   nil ; no body
+   (format "org-headline://%s#" test-file)
+   (file-name-nondirectory test-file)
+   org-mcp-test--regex-todo-without-tags))
+
 ;;; org-edit-headline tests
 
 (ert-deftest org-mcp-test-edit-headline-simple ()
@@ -7925,6 +7939,33 @@ only, so tag inheritance settings do not affect this outcome."
    :todo-keywords
    '((sequence "TODO" "|" "DONE"))
    :remove-tags ["bad tag!"]))
+
+(ert-deftest org-mcp-test-edit-headline-empty-string-add-tags-rejected ()
+  "An empty-string `add_tags' is rejected even when `new_title' is given.
+Only `org-add-todo' treats tags \"\" as no tags; a headline edit must
+not save the new title and silently ignore the invalid tag value."
+  (org-mcp-test--call-edit-headline-expecting-error
+   org-mcp-test--content-simple-todo
+   "Original%20Task"
+   "Original Task"
+   "Renamed Task"
+   :error-message-regex "Invalid tag name"
+   :todo-keywords
+   '((sequence "TODO" "|" "DONE"))
+   :add-tags ""))
+
+(ert-deftest org-mcp-test-edit-headline-empty-string-remove-tags-rejected ()
+  "An empty-string `remove_tags' is rejected even when `new_title' is given.
+See `org-mcp-test-edit-headline-empty-string-add-tags-rejected'."
+  (org-mcp-test--call-edit-headline-expecting-error
+   org-mcp-test--content-simple-todo
+   "Original%20Task"
+   "Original Task"
+   "Renamed Task"
+   :error-message-regex "Invalid tag name"
+   :todo-keywords
+   '((sequence "TODO" "|" "DONE"))
+   :remove-tags ""))
 
 ;;; org-edit-body tests
 

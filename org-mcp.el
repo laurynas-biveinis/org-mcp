@@ -2128,6 +2128,7 @@ MCP Parameters:
                or empty string \"\" for a headline with no keyword
   tags - Tags to add (single string or array of strings)
          Single tag: \"urgent\"; multiple tags: [\"work\", \"urgent\"]
+         No tags: \"\" or []
          Validated against `org-tag-alist' if configured
          Must follow Org tag rules (alphanumeric, _, @)
          Respects mutually exclusive tag groups
@@ -2173,8 +2174,14 @@ MCP Parameters:
       (org-mcp--validate-body-no-unbalanced-blocks effective-body))
     (let ((after-id (org-mcp--validate-after-uri after_uri))
           (position-sym (org-mcp--validate-position position)))
+      ;; The schema requires `tags' as a string, so a client may send
+      ;; "" to mean no tags.  Handle that only here; the shared
+      ;; normalizer keeps rejecting "" for other tools.
       (pcase-let ((tag-list
-                   (org-mcp--validate-and-normalize-tags tags))
+                   (org-mcp--validate-and-normalize-tags
+                    (if (equal tags "")
+                        nil
+                      tags)))
                   (`(,file-path ,parent-path ,parent-id)
                    (org-mcp--parse-parent-uri parent_uri)))
         ;; Cross-field placement checks, both after per-field
