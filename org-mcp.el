@@ -1278,8 +1278,7 @@ Throws an MCP tool error if unbalanced blocks are found."
 The MCP wire layer feeds `tags' as one of:
 - nil (JSON `null' or absent field) -> returns nil
 - vector (JSON array)               -> converts to list
-- string (JSON string)              -> wraps in singleton list,
-                                      except \"\" -> returns nil
+- string (JSON string)              -> wraps in singleton list
 Throws a tool error for any other type, or when an array element is
 not a string."
   (cond
@@ -1294,8 +1293,7 @@ not a string."
            tag (type-of tag))))
       tag-list))
    ((stringp tags)
-    (unless (string-empty-p tags)
-      (list tags)))
+    (list tags))
    (t
     (org-mcp--tool-validation-error "Invalid tags format: %s" tags))))
 
@@ -2176,8 +2174,14 @@ MCP Parameters:
       (org-mcp--validate-body-no-unbalanced-blocks effective-body))
     (let ((after-id (org-mcp--validate-after-uri after_uri))
           (position-sym (org-mcp--validate-position position)))
+      ;; The schema requires `tags' as a string, so a client may send
+      ;; "" to mean no tags.  Handle that only here; the shared
+      ;; normalizer keeps rejecting "" for other tools.
       (pcase-let ((tag-list
-                   (org-mcp--validate-and-normalize-tags tags))
+                   (org-mcp--validate-and-normalize-tags
+                    (if (equal tags "")
+                        nil
+                      tags)))
                   (`(,file-path ,parent-path ,parent-id)
                    (org-mcp--parse-parent-uri parent_uri)))
         ;; Cross-field placement checks, both after per-field
