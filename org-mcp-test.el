@@ -280,8 +280,7 @@ some content
 "
   "File with an unterminated file-level custom-named drawer.")
 
-(defconst
-  org-mcp-test--content-file-with-unterminated-hyphen-digit-drawer
+(defconst org-mcp-test--content-file-with-unterminated-hyphen-digit-drawer
   "#+TITLE: Test Document
 :MY-DRAWER_1:
 some content
@@ -528,9 +527,7 @@ Task content."
 
 (defconst org-mcp-test--body-text-multiline
   (concat
-   "This is the body text.\n"
-   "It has multiple lines.\n"
-   "With some content.")
+   "This is the body text.\n" "It has multiple lines.\n" "With some content.")
   "Multi-line body text for testing TODO items with content.")
 
 (defconst org-mcp-test--content-wrong-levels
@@ -647,8 +644,7 @@ is recognised by the file-header walker.")
   "File with a heading line trapped inside an unterminated drawer.
 The `:PROPERTIES:' drawer is in the header block.")
 
-(defconst
-  org-mcp-test--content-leading-source-block-with-drawer-syntax
+(defconst org-mcp-test--content-leading-source-block-with-drawer-syntax
   "#+BEGIN_SRC text
 :LOGBOOK:
 #+END_SRC
@@ -666,8 +662,7 @@ some content
   "File with an unterminated `#+BEGIN_SRC' block at file head.
 No matching `#+END_SRC' before the first heading or end of buffer.")
 
-(defconst
-  org-mcp-test--content-leading-dynamic-block-with-drawer-syntax
+(defconst org-mcp-test--content-leading-dynamic-block-with-drawer-syntax
   "#+BEGIN: clocktable :scope file
 :LOGBOOK:
 #+END:
@@ -936,8 +931,7 @@ The fixture has no trailing newline.")
    "\\*\\* Third Child #3\\'")
   "Regex for top-level TODO inserted before first heading (`start' position).")
 
-(defconst
-  org-mcp-test--regex-top-level-start-after-lowercase-properties
+(defconst org-mcp-test--regex-top-level-start-after-lowercase-properties
   (concat
    "\\`#\\+TITLE: Test Document\n"
    ":properties:\n"
@@ -978,8 +972,7 @@ The file's drawer contains a `:END:typo' line before the real
 After a `start' insert, the new heading lands between the stray
 drawer-like paragraph and the existing heading.")
 
-(defconst
-  org-mcp-test--regex-top-level-start-after-properties-blank-line
+(defconst org-mcp-test--regex-top-level-start-after-properties-blank-line
   (concat
    "\\`#\\+TITLE: Test Document\n"
    "\n"
@@ -1038,8 +1031,7 @@ The file has `#+TITLE:', a bare `:END:' line, then an existing
 heading; the new heading lands between the bare `:END:' and that
 heading.")
 
-(defconst
-  org-mcp-test--regex-top-level-start-after-indented-properties
+(defconst org-mcp-test--regex-top-level-start-after-indented-properties
   (concat
    "\\`#\\+TITLE: Test Document\n"
    " :PROPERTIES:\n"
@@ -1075,8 +1067,7 @@ The new heading lands after a `#hashtag-paragraph' line.")
 There is no `#+TITLE:' header; after a `start' insert the new heading
 lands after the drawer.")
 
-(defconst
-  org-mcp-test--regex-top-level-start-drawer-only-eof-no-newline
+(defconst org-mcp-test--regex-top-level-start-drawer-only-eof-no-newline
   (concat
    "\\`:PROPERTIES:\n"
    ":CATEGORY: work\n"
@@ -1098,8 +1089,7 @@ drawer.  Exactly one `\\n' between `:END:' and the new heading.")
 There is no header block; after a `start' insert the new heading
 lands at `point-min', before `* Existing'.")
 
-(defconst
-  org-mcp-test--regex-top-level-start-orphan-deeper-before-top-level
+(defconst org-mcp-test--regex-top-level-start-orphan-deeper-before-top-level
   (concat
    "\\`#\\+TITLE: Foo\n"
    "\\*\\*\\* Orphan\n"
@@ -1136,24 +1126,23 @@ end' rule.")
 take the heading `:ID:' values in file order.")
 
 (defconst org-mcp-test--regex-child-under-parent
-  (format
-   (concat
-    "\\`#\\+TITLE: My Org Document\n"
-    "\n"
-    "\\* Parent Task\n"
-    " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
-    "Some parent content\\.\n"
-    "\\*\\* First Child 50%% Complete\n"
-    "First child content\\.\n"
-    "It spans multiple lines\\.\n"
-    "\\*\\* Second Child\n"
-    " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
-    "Second child content\\.\n"
-    "\\*\\* Third Child #3\n"
-    "\\*\\* TODO Child Task +.*:work:.*\n"
-    org-mcp-test--regex-id-drawer
-    "\\'")
-   org-mcp-test--content-with-id-id)
+  (format (concat
+           "\\`#\\+TITLE: My Org Document\n"
+           "\n"
+           "\\* Parent Task\n"
+           " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
+           "Some parent content\\.\n"
+           "\\*\\* First Child 50%% Complete\n"
+           "First child content\\.\n"
+           "It spans multiple lines\\.\n"
+           "\\*\\* Second Child\n"
+           " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
+           "Second child content\\.\n"
+           "\\*\\* Third Child #3\n"
+           "\\*\\* TODO Child Task +.*:work:.*\n"
+           org-mcp-test--regex-id-drawer
+           "\\'")
+          org-mcp-test--content-with-id-id)
   "Pattern for child TODO (level 2) added under parent (level 1)
 with existing child (level 2).")
 
@@ -1261,23 +1250,22 @@ The parent is followed by another top-level heading, with no blank
 line before that following heading.")
 
 (defconst org-mcp-test--regex-child-at-start-of-parent
-  (format
-   (concat
-    "\\`#\\+TITLE: My Org Document\n"
-    "\n"
-    "\\* Parent Task\n"
-    " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
-    "Some parent content\\.\n"
-    "\\*\\* TODO Child Task +.*:work:.*\n"
-    org-mcp-test--regex-id-drawer
-    "\\*\\* First Child 50%% Complete\n"
-    "First child content\\.\n"
-    "It spans multiple lines\\.\n"
-    "\\*\\* Second Child\n"
-    " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
-    "Second child content\\.\n"
-    "\\*\\* Third Child #3\\'")
-   org-mcp-test--content-with-id-id)
+  (format (concat
+           "\\`#\\+TITLE: My Org Document\n"
+           "\n"
+           "\\* Parent Task\n"
+           " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
+           "Some parent content\\.\n"
+           "\\*\\* TODO Child Task +.*:work:.*\n"
+           org-mcp-test--regex-id-drawer
+           "\\*\\* First Child 50%% Complete\n"
+           "First child content\\.\n"
+           "It spans multiple lines\\.\n"
+           "\\*\\* Second Child\n"
+           " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
+           "Second child content\\.\n"
+           "\\*\\* Third Child #3\\'")
+          org-mcp-test--content-with-id-id)
   "Pattern for child TODO added as first child of parent that already has children.")
 
 (defconst org-mcp-test--regex-child-at-start-of-parent-pinned
@@ -1303,27 +1291,26 @@ The `%s' slot is the new heading's `:ID:' value; format with
 `(regexp-quote uuid)' at the call site.")
 
 (defconst org-mcp-test--regex-child-at-start-with-body
-  (format
-   (concat
-    "\\`#\\+TITLE: My Org Document\n"
-    "\n"
-    "\\* Parent Task\n"
-    " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
-    "Some parent content\\.\n"
-    "\\*\\* TODO Child Task +.*:work:.*\n"
-    org-mcp-test--regex-id-drawer
-    "This is the body text\\.\n"
-    "It has multiple lines\\.\n"
-    "With some content\\.\n"
-    "\n"
-    "\\*\\* First Child 50%% Complete\n"
-    "First child content\\.\n"
-    "It spans multiple lines\\.\n"
-    "\\*\\* Second Child\n"
-    " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
-    "Second child content\\.\n"
-    "\\*\\* Third Child #3\\'")
-   org-mcp-test--content-with-id-id)
+  (format (concat
+           "\\`#\\+TITLE: My Org Document\n"
+           "\n"
+           "\\* Parent Task\n"
+           " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
+           "Some parent content\\.\n"
+           "\\*\\* TODO Child Task +.*:work:.*\n"
+           org-mcp-test--regex-id-drawer
+           "This is the body text\\.\n"
+           "It has multiple lines\\.\n"
+           "With some content\\.\n"
+           "\n"
+           "\\*\\* First Child 50%% Complete\n"
+           "First child content\\.\n"
+           "It spans multiple lines\\.\n"
+           "\\*\\* Second Child\n"
+           " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
+           "Second child content\\.\n"
+           "\\*\\* Third Child #3\\'")
+          org-mcp-test--content-with-id-id)
   "Pattern for child TODO with body added as first child before existing children.")
 
 (defconst org-mcp-test--regex-child-after-leading-source-block
@@ -1448,10 +1435,7 @@ follows the new heading, not the sub-heading.")
   "Pattern for TODO added after Second Child sibling.")
 
 (defconst org-mcp-test--regex-todo-without-tags
-  (concat
-   "\\`\\* TODO Task Without Tags\n"
-   org-mcp-test--regex-id-drawer
-   "\\'")
+  (concat "\\`\\* TODO Task Without Tags\n" org-mcp-test--regex-id-drawer "\\'")
   "Pattern for TODO item without any tags.")
 
 (defconst org-mcp-test--regex-top-level-todo
@@ -1466,15 +1450,11 @@ follows the new heading, not the sub-heading.")
   "Pattern for a top-level keyword-less heading.")
 
 (defconst org-mcp-test--regex-top-level-no-keyword-tag
-  (concat
-   "\\`\\* New Task +:work:\n" org-mcp-test--regex-id-drawer "\\'")
+  (concat "\\`\\* New Task +:work:\n" org-mcp-test--regex-id-drawer "\\'")
   "Pattern for a keyword-less top-level heading carrying the `work' tag.")
 
 (defconst org-mcp-test--regex-todo-tag-accept-valid
-  (concat
-   "\\`\\* TODO ValidTask +:work:\n"
-   org-mcp-test--regex-id-drawer
-   "\\'")
+  (concat "\\`\\* TODO ValidTask +:work:\n" org-mcp-test--regex-id-drawer "\\'")
   "Pattern for TODO with a single `work' tag drawn from `org-tag-alist'.")
 
 (defconst org-mcp-test--regex-todo-tag-validation-without-alist
@@ -1599,10 +1579,7 @@ above the new heading and must not become the heading's section body.")
   "TODO with a `legacy' tag absent from a restricted tag alist.")
 
 (defconst org-mcp-test--regex-edit-headline-legacy-removed
-  (concat
-   "\\`\\* TODO Old Task\n"
-   org-mcp-test--regex-id-drawer
-   "Body\\.\\'")
+  (concat "\\`\\* TODO Old Task\n" org-mcp-test--regex-id-drawer "Body\\.\\'")
   "TODO after removing the alist-absent `legacy' tag.")
 
 (defconst org-mcp-test--regex-edit-headline-inherited-noop
@@ -1647,46 +1624,44 @@ Trip body."
   "Full-metadata TODO after retitling, with an ID drawer created.")
 
 (defconst org-mcp-test--pattern-renamed-headline-no-todo
-  (format
-   (concat
-    "\\`#\\+TITLE: My Org Document\n"
-    "\n"
-    "\\* Parent Task\n"
-    " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
-    "Some parent content\\.\n"
-    "\\*\\* Updated Child\n"
-    " *:PROPERTIES:\n"
-    " *:ID:[ \t]+[A-Fa-f0-9-]+\n"
-    " *:END:\n"
-    "First child content\\.\n"
-    "It spans multiple lines\\.\n"
-    "\\*\\* Second Child\n"
-    " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
-    "Second child content\\.\n"
-    "\\*\\* Third Child #3\n?"
-    "\\'")
-   org-mcp-test--content-with-id-id)
+  (format (concat
+           "\\`#\\+TITLE: My Org Document\n"
+           "\n"
+           "\\* Parent Task\n"
+           " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
+           "Some parent content\\.\n"
+           "\\*\\* Updated Child\n"
+           " *:PROPERTIES:\n"
+           " *:ID:[ \t]+[A-Fa-f0-9-]+\n"
+           " *:END:\n"
+           "First child content\\.\n"
+           "It spans multiple lines\\.\n"
+           "\\*\\* Second Child\n"
+           " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
+           "Second child content\\.\n"
+           "\\*\\* Third Child #3\n?"
+           "\\'")
+          org-mcp-test--content-with-id-id)
   "Pattern for renamed headline without TODO state.")
 
 (defconst org-mcp-test--pattern-renamed-headline-with-id
-  (format
-   (concat
-    "\\`#\\+TITLE: My Org Document\n"
-    "\n"
-    "\\* Parent Task\n"
-    " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
-    "Some parent content\\.\n"
-    "\\*\\* First Child 50%% Complete\n"
-    "First child content\\.\n"
-    "It spans multiple lines\\.\n"
-    "\\*\\* Second Child\n"
-    " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
-    "Second child content\\.\n"
-    "\\*\\* Renamed Child\n"
-    " *:PROPERTIES:\n"
-    " *:ID:[ \t]+[A-Fa-f0-9-]+\n"
-    " *:END:\n?\\'")
-   org-mcp-test--content-with-id-id)
+  (format (concat
+           "\\`#\\+TITLE: My Org Document\n"
+           "\n"
+           "\\* Parent Task\n"
+           " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
+           "Some parent content\\.\n"
+           "\\*\\* First Child 50%% Complete\n"
+           "First child content\\.\n"
+           "It spans multiple lines\\.\n"
+           "\\*\\* Second Child\n"
+           " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
+           "Second child content\\.\n"
+           "\\*\\* Renamed Child\n"
+           " *:PROPERTIES:\n"
+           " *:ID:[ \t]+[A-Fa-f0-9-]+\n"
+           " *:END:\n?\\'")
+          org-mcp-test--content-with-id-id)
   "Pattern for headline renamed with ID creation.")
 
 (defconst org-mcp-test--pattern-renamed-slash-headline
@@ -1855,45 +1830,43 @@ while leaving `hello world' (lowercase) untouched.")
   "Pattern for replace-all edit-body test result.")
 
 (defconst org-mcp-test--pattern-edit-body-nested-headlines
-  (format
-   (concat
-    "\\`#\\+TITLE: My Org Document\n"
-    "\n"
-    "\\* Parent Task\n"
-    " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
-    "Updated parent content\n"
-    "\\*\\* First Child 50%% Complete\n"
-    "First child content\\.\n"
-    "It spans multiple lines\\.\n"
-    "\\*\\* Second Child\n"
-    " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
-    "Second child content\\.\n"
-    "\\*\\* Third Child #3\n?"
-    "\\'")
-   org-mcp-test--content-with-id-id)
+  (format (concat
+           "\\`#\\+TITLE: My Org Document\n"
+           "\n"
+           "\\* Parent Task\n"
+           " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
+           "Updated parent content\n"
+           "\\*\\* First Child 50%% Complete\n"
+           "First child content\\.\n"
+           "It spans multiple lines\\.\n"
+           "\\*\\* Second Child\n"
+           " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
+           "Second child content\\.\n"
+           "\\*\\* Third Child #3\n?"
+           "\\'")
+          org-mcp-test--content-with-id-id)
   "Pattern for nested headlines edit-body test result.
 The first child gains no `:ID:' drawer; `org-id-get-create' resolves
 to the edit target (`* Parent Task', which already has one).")
 
 (defconst org-mcp-test--pattern-edit-body-empty
-  (format
-   (concat
-    "\\`#\\+TITLE: My Org Document\n"
-    "\n"
-    "\\* Parent Task\n"
-    " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
-    "Some parent content\\.\n"
-    "\\*\\* First Child 50%% Complete\n"
-    "First child content\\.\n"
-    "It spans multiple lines\\.\n"
-    "\\*\\* Second Child\n"
-    " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
-    "Second child content\\.\n"
-    "\\*\\* Third Child #3\n"
-    " *:PROPERTIES:\n *:ID:[ \t]+[A-Fa-f0-9-]+\n *:END:\n"
-    "New content added\\.\n"
-    "\\'")
-   org-mcp-test--content-with-id-id)
+  (format (concat
+           "\\`#\\+TITLE: My Org Document\n"
+           "\n"
+           "\\* Parent Task\n"
+           " *:PROPERTIES:\n *:ID: +nested-siblings-parent-id-002\n *:END:\n"
+           "Some parent content\\.\n"
+           "\\*\\* First Child 50%% Complete\n"
+           "First child content\\.\n"
+           "It spans multiple lines\\.\n"
+           "\\*\\* Second Child\n"
+           " *:PROPERTIES:\n *:ID: +%s\n *:END:\n"
+           "Second child content\\.\n"
+           "\\*\\* Third Child #3\n"
+           " *:PROPERTIES:\n *:ID:[ \t]+[A-Fa-f0-9-]+\n *:END:\n"
+           "New content added\\.\n"
+           "\\'")
+          org-mcp-test--content-with-id-id)
   "Whole-file regex for `edit-body-empty' adding a new body.
 The body is added to `** Third Child #3' as the file's last subtree;
 an auto-generated `:ID:' drawer attaches to that heading; the body is
@@ -2108,8 +2081,7 @@ Org-archive's location parser rejects the spec as malformed.")
   "Regex matching an Org file whose content is empty or whitespace only.")
 
 (defconst org-mcp-test--expected-archive-simple-unchanged-source-regex
-  (concat
-   "\\`" (regexp-quote org-mcp-test--content-archive-simple) "\\'")
+  (concat "\\`" (regexp-quote org-mcp-test--content-archive-simple) "\\'")
   "Regex matching `org-mcp-test--content-archive-simple' exactly.
 Matches that fixture's content byte for byte.")
 
@@ -2175,9 +2147,7 @@ followed by three body lines.")
   "A single TODO headline line with no body or properties.")
 
 (defconst org-mcp-test--archive-unsaved-error-regex
-  (concat
-   "Cannot archive: an Emacs buffer visiting this "
-   "file has unsaved")
+  (concat "Cannot archive: an Emacs buffer visiting this " "file has unsaved")
   "Partial error string for the unsaved-changes guard.
 Covers the message up to but not including the recovery-hint suffix.")
 
@@ -2192,8 +2162,7 @@ Covers the message up to but not including the recovery-hint suffix.")
 (defun org-mcp-test--verify-file-matches (test-file expected-pattern)
   "Verify TEST-FILE content matches EXPECTED-PATTERN regexp."
   (should
-   (string-match-p
-    expected-pattern (org-mcp-test--read-file test-file))))
+   (string-match-p expected-pattern (org-mcp-test--read-file test-file))))
 
 (defun org-mcp-test--verify-buffer-matches (buffer expected-pattern)
   "Verify BUFFER content matches EXPECTED-PATTERN regexp."
@@ -2207,15 +2176,12 @@ Covers the message up to but not including the recovery-hint suffix.")
   "Kill every buffer visiting FILE, discarding any unsaved edits."
   (dolist (buf (buffer-list))
     (when-let* ((buf-file (buffer-file-name buf))
-                ((string=
-                  (expand-file-name buf-file)
-                  (expand-file-name file))))
+                ((string= (expand-file-name buf-file) (expand-file-name file))))
       (with-current-buffer buf
         (set-buffer-modified-p nil))
       (kill-buffer buf))))
 
-(defmacro org-mcp-test--with-archive-file
-    (archive-file path &rest body)
+(defmacro org-mcp-test--with-archive-file (archive-file path &rest body)
   "Bind ARCHIVE-FILE to PATH and evaluate BODY in an `unwind-protect'.
 On exit, kill any buffer visiting ARCHIVE-FILE (discarding unsaved
 changes) and delete the file if it exists."
@@ -2241,8 +2207,7 @@ changes) and delete the file if it exists."
 
 (defun org-mcp-test--archive-tool-error (uri)
   "Call the archive tool with URI and assert it returns an error result."
-  (should
-   (alist-get 'error (org-mcp-test--archive-tool-response uri))))
+  (should (alist-get 'error (org-mcp-test--archive-tool-response uri))))
 
 (defun org-mcp-test--task-with-id-uri (test-file)
   "Return the `org-headline://' URI of `Task with ID' in TEST-FILE."
@@ -2255,8 +2220,7 @@ when the tool wrongly returns success, raise so the assertion fails."
   (let ((result
          (mcp-server-lib-ert-process-tool-response
           (mcp-server-lib-process-jsonrpc-parsed
-           (mcp-server-lib-create-tools-call-request
-            tool-name 1 params)
+           (mcp-server-lib-create-tools-call-request tool-name 1 params)
            mcp-server-lib-ert-server-id))))
     (error "Expected error but got success: %s" result)))
 
@@ -2277,8 +2241,7 @@ Wrap `org-mcp-test--archive-subtree', assert the result URI is an
 `org-id://' URI, and return its ID -- freshly created when the
 headline lacked one, or the existing ID otherwise."
   (let ((returned-uri
-         (alist-get
-          'uri (org-mcp-test--archive-subtree uri archive-file))))
+         (alist-get 'uri (org-mcp-test--archive-subtree uri archive-file))))
     (should (string-match "\\`org-id://\\(.+\\)\\'" returned-uri))
     (match-string 1 returned-uri)))
 
@@ -2290,16 +2253,11 @@ message string -- used to pin the presence of specific guidance in
 the wire-protocol error text."
   (declare (indent 1) (debug t))
   `(let* ((original-content (org-mcp-test--read-file ,test-file))
-          (err
-           (should-error
-            ,error-form
-            :type 'mcp-server-lib-tool-error)))
-     (should
-      (string= (org-mcp-test--read-file ,test-file) original-content))
+          (err (should-error ,error-form :type 'mcp-server-lib-tool-error)))
+     (should (string= (org-mcp-test--read-file ,test-file) original-content))
      (when ,error-message-regex
        (should
-        (string-match-p
-         ,error-message-regex (error-message-string err))))))
+        (string-match-p ,error-message-regex (error-message-string err))))))
 
 (defmacro org-mcp-test--assert-archive-error
     (test-file uri &optional error-message-regex)
@@ -2309,8 +2267,7 @@ message string."
   (declare (indent 1) (debug (form form &optional form)))
   `(org-mcp-test--assert-error-and-file ,test-file
      (let* ((response (org-mcp-test--archive-tool-response ,uri))
-            (result
-             (mcp-server-lib-ert-process-tool-response response)))
+            (result (mcp-server-lib-ert-process-tool-response response)))
        (error "Expected error but got success: %s" result))
      ,error-message-regex))
 
@@ -2355,21 +2312,16 @@ BODY is executed with org-mcp enabled.
 Returns the value of the last form in BODY."
   (declare (indent 1))
   (let* ((vars (mapcar #'car file-specs))
-         (temp-vars
-          (mapcar (lambda (v) (gensym (symbol-name v))) vars))
+         (temp-vars (mapcar (lambda (v) (gensym (symbol-name v))) vars))
          (bindings
-          (cl-mapcar
-           (lambda (var temp-var) `(,var ,temp-var)) vars temp-vars))
+          (cl-mapcar (lambda (var temp-var) `(,var ,temp-var)) vars temp-vars))
          (inits
           (cl-mapcar
            (lambda (temp-var spec)
              (let ((content (nth 1 spec))
                    (filename (or (nth 2 spec) "org-mcp-test")))
                `(setq ,temp-var
-                      (make-temp-file ,filename
-                                      nil
-                                      ".org"
-                                      ,content))))
+                      (make-temp-file ,filename nil ".org" ,content))))
            temp-vars file-specs))
          (cleanups
           (mapcar
@@ -2394,8 +2346,7 @@ Returns the value of the last form in BODY."
                    ,@body))))
          ,@cleanups))))
 
-(defmacro org-mcp-test--with-id-tracking
-    (allowed-files id-locations &rest body)
+(defmacro org-mcp-test--with-id-tracking (allowed-files id-locations &rest body)
   "Set up org-id tracking with ID-LOCATIONS and run BODY.
 ALLOWED-FILES is the list of files to bind to `org-mcp-allowed-files'.
 ID-LOCATIONS is a list of (ID . FILE) cons cells to register.
@@ -2408,8 +2359,7 @@ then registers each ID location."
          (org-id-add-location (car id-loc) (cdr id-loc)))
        ,@body)))
 
-(defmacro org-mcp-test--with-id-setup
-    (file-var initial-content ids &rest body)
+(defmacro org-mcp-test--with-id-setup (file-var initial-content ids &rest body)
   "Create temp file, set up org-id tracking with IDS, run BODY.
 FILE-VAR is the variable to bind the temp file path to.
 INITIAL-CONTENT is the initial content to write to the file.
@@ -2439,8 +2389,7 @@ A test needing a non-default value rebinds it inside BODY."
   `(let ((org-archive-location "%s_archive::")
          (org-archive-default-command 'org-archive-subtree)
          (org-archive-subtree-save-file-p 'from-org)
-         (org-archive-file-header-format
-          "\nArchived entries from file %s\n\n")
+         (org-archive-file-header-format "\nArchived entries from file %s\n\n")
          (org-archive-mark-done nil)
          (org-adapt-indentation nil))
      ,@body))
@@ -2504,8 +2453,7 @@ directory on exit."
          (delete-file ,link-dir)
          (delete-directory ,real-dir t)))))
 
-(defmacro org-mcp-test--asserting-no-modified-buffer-killed
-    (&rest body)
+(defmacro org-mcp-test--asserting-no-modified-buffer-killed (&rest body)
   "Run BODY and assert its write path kills a visiting buffer, none modified.
 Advises `kill-buffer' to record every file-visiting buffer killed during
 BODY, and separately those killed while still modified.  After BODY the
@@ -2527,9 +2475,7 @@ on `kill-buffer' fires regardless, so it observes the kill directly."
             (,visiting-killed nil)
             (,advice
              (lambda (&optional buffer-or-name &rest _)
-               (let ((buf
-                      (get-buffer
-                       (or buffer-or-name (current-buffer)))))
+               (let ((buf (get-buffer (or buffer-or-name (current-buffer)))))
                  (when (and buf (buffer-file-name buf))
                    (push (buffer-name buf) ,visiting-killed)
                    (when (buffer-modified-p buf)
@@ -2551,8 +2497,7 @@ the guard asserts it leaves no modified visiting buffer for teardown to
 kill (see `org-mcp-test--asserting-no-modified-buffer-killed').
 `test-file' is bound for BODY."
   (declare (indent 0) (debug (body)))
-  `(org-mcp-test--with-id-setup test-file
-       org-mcp-test--content-with-id-todo
+  `(org-mcp-test--with-id-setup test-file org-mcp-test--content-with-id-todo
      (list org-mcp-test--content-with-id-id)
      (org-mcp-test--with-file-buffer buf test-file
        (org-mcp-test--asserting-no-modified-buffer-killed
@@ -2591,8 +2536,7 @@ EXPECTED-TYPE is the sequence type."
 KEYWORDS is the expected keyword vector.  SEMANTIC-SPECS is a list of
 \(STATE FINAL) pairs checked in order against SEMANTICS, all of TYPE."
   (should (= (length sequences) 1))
-  (org-mcp-test--check-todo-config-sequence
-   (aref sequences 0) type keywords)
+  (org-mcp-test--check-todo-config-sequence (aref sequences 0) type keywords)
   (should (= (length semantics) (length semantic-specs)))
   (let ((i 0))
     (dolist (spec semantic-specs)
@@ -2600,8 +2544,7 @@ KEYWORDS is the expected keyword vector.  SEMANTIC-SPECS is a list of
        (aref semantics i) (nth 0 spec) (nth 1 spec) type)
       (setq i (1+ i)))))
 
-(defmacro org-mcp-test--with-get-todo-config-result
-    (keywords &rest body)
+(defmacro org-mcp-test--with-get-todo-config-result (keywords &rest body)
   "Call get-todo-config tool with KEYWORDS and run BODY with result bindings.
 Sets `org-todo-keywords' to KEYWORDS, calls the get-todo-config MCP tool,
 and binds `sequences' and `semantics' from the result for use in BODY."
@@ -2610,8 +2553,7 @@ and binds `sequences' and `semantics' from the result for use in BODY."
      (org-mcp-test--with-enabled
        (let ((result
               (json-read-from-string
-               (mcp-server-lib-ert-call-tool
-                "org-get-todo-config" nil))))
+               (mcp-server-lib-ert-call-tool "org-get-todo-config" nil))))
          (should (= (length result) 2))
          (let ((sequences (cdr (assoc 'sequences result)))
                (semantics (cdr (assoc 'semantics result))))
@@ -2628,8 +2570,7 @@ use in BODY."
      (org-mcp-test--with-enabled
        (let ((result
               (json-read-from-string
-               (mcp-server-lib-ert-call-tool
-                "org-get-agenda-config" nil))))
+               (mcp-server-lib-ert-call-tool "org-get-agenda-config" nil))))
          (should (= (length result) 1))
          (let ((commands (cdr (assoc 'commands result))))
            ,@body)))))
@@ -2637,8 +2578,7 @@ use in BODY."
 ;; Helpers for testing org-get-tag-config MCP tool
 
 (defmacro org-mcp-test--get-tag-config-and-check
-    (expected-alist
-     expected-persistent expected-inheritance expected-exclude)
+    (expected-alist expected-persistent expected-inheritance expected-exclude)
   "Call org-get-tag-config tool and check result against expected values.
 EXPECTED-ALIST is the expected value for `org-tag-alist' (string).
 EXPECTED-PERSISTENT is the expected `org-tag-persistent-alist' (string).
@@ -2649,45 +2589,37 @@ EXPECTED-EXCLUDE is the expected value for
   `(org-mcp-test--with-enabled
      (let ((result
             (json-read-from-string
-             (mcp-server-lib-ert-call-tool
-              "org-get-tag-config" nil))))
+             (mcp-server-lib-ert-call-tool "org-get-tag-config" nil))))
        (should (= (length result) 4))
-       (should
-        (equal (alist-get 'org-tag-alist result) ,expected-alist))
-       (should
-        (equal
-         (alist-get 'org-tag-persistent-alist result)
-         ,expected-persistent))
+       (should (equal (alist-get 'org-tag-alist result) ,expected-alist))
        (should
         (equal
-         (alist-get 'org-use-tag-inheritance result)
-         ,expected-inheritance))
+         (alist-get 'org-tag-persistent-alist result) ,expected-persistent))
        (should
         (equal
-         (alist-get
-          'org-tags-exclude-from-inheritance result)
+         (alist-get 'org-use-tag-inheritance result) ,expected-inheritance))
+       (should
+        (equal
+         (alist-get 'org-tags-exclude-from-inheritance result)
          ,expected-exclude)))))
 
 ;; Helpers for testing org-get-allowed-files MCP tool
 
-(defun org-mcp-test--get-allowed-files-and-check
-    (allowed-files expected-files)
+(defun org-mcp-test--get-allowed-files-and-check (allowed-files expected-files)
   "Call org-get-allowed-files tool and verify the result.
 ALLOWED-FILES is the value to bind to `org-mcp-allowed-files'.
 EXPECTED-FILES is a list of expected file paths."
   (let ((org-mcp-allowed-files allowed-files))
     (org-mcp-test--with-enabled
       (let* ((result-text
-              (mcp-server-lib-ert-call-tool
-               "org-get-allowed-files" nil))
+              (mcp-server-lib-ert-call-tool "org-get-allowed-files" nil))
              (result (json-read-from-string result-text)))
         (should (= (length result) 1))
         (let ((files (cdr (assoc 'files result))))
           (should (vectorp files))
           (should (= (length files) (length expected-files)))
           (dotimes (i (length expected-files))
-            (should
-             (string= (aref files i) (nth i expected-files)))))))))
+            (should (string= (aref files i) (nth i expected-files)))))))))
 
 ;; Helper functions for testing org-add-todo MCP tool
 
@@ -2701,8 +2633,7 @@ IDS is optional list of ID strings to register (nil for no ID tracking).
 Executes BODY with org-mcp enabled and standard variables set."
   (declare (indent 2))
   (let ((todo-kw
-         (or todo-keywords
-             ''((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
+         (or todo-keywords ''((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
         (tag-al (or tag-alist ''("work" "personal" "urgent"))))
     `(org-mcp-test--with-temp-org-files ((,file-var ,initial-content))
        (let ((org-todo-keywords ,todo-kw)
@@ -2715,8 +2646,7 @@ Executes BODY with org-mcp enabled and standard variables set."
                ,@body))))))
 
 (defun org-mcp-test--build-add-todo-params
-    (title
-     todo-state tags body parent-uri &optional after-uri position)
+    (title todo-state tags body parent-uri &optional after-uri position)
   "Build params alist for the `org-add-todo' MCP tool.
 TITLE, TODO-STATE, TAGS, BODY, and PARENT-URI are always
 emitted; passing nil for TAGS or BODY exercises the
@@ -2737,8 +2667,7 @@ see e.g. `add-todo-position-nil-wire-accepted'."
 
 (defun org-mcp-test--add-todo-result (params)
   "Call org-add-todo with PARAMS; return the parsed JSON result."
-  (json-read-from-string
-   (mcp-server-lib-ert-call-tool "org-add-todo" params)))
+  (json-read-from-string (mcp-server-lib-ert-call-tool "org-add-todo" params)))
 
 (cl-defmacro
  org-mcp-test--call-add-todo-expecting-error
@@ -2771,8 +2700,7 @@ Keyword arguments:
 :IDS is optional list of ID strings to register (nil for no ID tracking).
 :ERROR-MESSAGE-REGEX, if non-nil, must match the signalled error's
 message string."
- `(org-mcp-test--with-add-todo-setup test-file ,initial-content
-    ,todo-keywords
+ `(org-mcp-test--with-add-todo-setup test-file ,initial-content ,todo-keywords
     ,tag-alist
     ,ids
     (org-mcp-test--assert-error-and-file test-file
@@ -2814,14 +2742,15 @@ The regex literal-matches the full validator diagnostic -- field
 name, printed value, and `type-of' name."
   (regexp-quote
    (format "Field %s must be a string, got: %S (type: %s)"
-           field-name bad-value (type-of bad-value))))
+           field-name
+           bad-value
+           (type-of bad-value))))
 
 (defun org-mcp-test--tool-call-error-message (tool-name params)
   "Call TOOL-NAME with PARAMS, assert a tool error, and return its message."
   (let* ((response
           (mcp-server-lib-process-jsonrpc-parsed
-           (mcp-server-lib-create-tools-call-request
-            tool-name 1 params)
+           (mcp-server-lib-create-tools-call-request tool-name 1 params)
            mcp-server-lib-ert-server-id))
          (err
           (should-error
@@ -2846,8 +2775,7 @@ error-message assertion.  Modifying tools should use their own
        (should
         (string-match-p
          ,error-message-regex
-         (org-mcp-test--tool-call-error-message
-          ,tool-name ,params))))))
+         (org-mcp-test--tool-call-error-message ,tool-name ,params))))))
 
 (defun org-mcp-test--assert-add-todo-non-string-title (bad-value)
   "Assert BAD-VALUE for `title' is rejected at the tool boundary."
@@ -2960,8 +2888,7 @@ introduced by `with-add-todo-setup'."
     :ids ,ids
     :error-message-regex ,error-regex))
 
-(defun org-mcp-test--assert-add-todo-result-shape
-    (result title basename)
+(defun org-mcp-test--assert-add-todo-result-shape (result title basename)
   "Assert RESULT has the standard 4-field `org-add-todo' response shape.
 TITLE is the expected `title' field; BASENAME the expected `file'.
 Call this from any test that invokes `org-add-todo' directly (e.g.
@@ -2973,8 +2900,7 @@ so result-shape coverage is not silently weakened."
   (should (equal (alist-get 'file result) basename))
   (should (equal (alist-get 'title result) title)))
 
-(defun org-mcp-test--add-todo-start-and-return-uuid
-    (title parent-uri basename)
+(defun org-mcp-test--add-todo-start-and-return-uuid (title parent-uri basename)
   "Call `org-add-todo' for TITLE at start of PARENT-URI; return new UUID.
 Uses the top-level start-family default params (TAGS (\"urgent\"), no
 body, no `after_uri'), asserts the standard 4-field result shape against
@@ -3035,20 +2961,17 @@ heading and not some other one."
                 (result-text
                  (mcp-server-lib-ert-call-tool "org-add-todo" params))
                 (result (json-read-from-string result-text)))
-           (org-mcp-test--assert-add-todo-result-shape
-            result ,title ,basename)
+           (org-mcp-test--assert-add-todo-result-shape result ,title ,basename)
            ,(if pin-new-heading-uuid
                 `(let ((new-uuid
                         (substring (alist-get 'uri result)
                                    (length "org-id://"))))
                    (org-mcp-test--verify-file-matches
                     test-file
-                    (format ,expected-pattern
-                            (regexp-quote new-uuid))))
+                    (format ,expected-pattern (regexp-quote new-uuid))))
               `(org-mcp-test--verify-file-matches
                 test-file ,expected-pattern)))))
-   `(org-mcp-test--with-add-todo-setup test-file ,initial-content
-      ,todo-keywords
+   `(org-mcp-test--with-add-todo-setup test-file ,initial-content ,todo-keywords
       ,tag-alist
       ,ids
       ,(if override-bindings
@@ -3137,8 +3060,7 @@ level-3 sibling fixture and inserts via the sibling's `org-id://' URI."
     "TODO"
     '("internet")
     ,body
-    (format "org-headline://%s#Top%%20Level/Review%%20the%%20package"
-            test-file)
+    (format "org-headline://%s#Top%%20Level/Review%%20the%%20package" test-file)
     (file-name-nondirectory test-file)
     ,expected-regex
     :todo-keywords '((sequence "TODO" "|" "DONE"))
@@ -3146,8 +3068,7 @@ level-3 sibling fixture and inserts via the sibling's `org-id://' URI."
     :ids
     (list org-mcp-test--level2-parent-level3-sibling-id)
     :after-uri
-    (format "org-id://%s"
-            org-mcp-test--level2-parent-level3-sibling-id)))
+    (format "org-id://%s" org-mcp-test--level2-parent-level3-sibling-id)))
 
 (defmacro org-mcp-test--assert-add-todo-wire-null-accepted (null-key)
   "Add a child via org-add-todo with an explicit wire NULL-KEY and verify.
@@ -3179,11 +3100,7 @@ that a JSON null is accepted as equivalent to omitting the key."
 
 (defun org-mcp-test--call-update-todo-state-expecting-error
     (test-file
-     resource-uri
-     current-state
-     new-state
-     &optional
-     error-message-regex)
+     resource-uri current-state new-state &optional error-message-regex)
   "Call org-update-todo-state tool expecting an error and verify file unchanged.
 TEST-FILE is the test file path to verify remains unchanged.
 RESOURCE-URI is the URI to update.
@@ -3191,8 +3108,7 @@ CURRENT-STATE is the current TODO state.
 NEW-STATE is the new TODO state to set.
 ERROR-MESSAGE-REGEX, if non-nil, must match the signalled error's
 message string."
-  (let ((org-todo-keywords
-         '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
+  (let ((org-todo-keywords '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
     (org-mcp-test--assert-error-and-file test-file
       (org-mcp-test--tool-error-or-die
        "org-update-todo-state"
@@ -3208,8 +3124,8 @@ CURRENT-STATE and NEW-STATE are passed to the update; ERROR-REGEX, if
 non-nil, must match the signalled error.  `test-file' is bound for the
 body."
   (declare (debug (form form &optional form)))
-  `(org-mcp-test--with-temp-org-files
-       ((test-file org-mcp-test--content-with-id-todo))
+  `(org-mcp-test--with-temp-org-files ((test-file
+                                        org-mcp-test--content-with-id-todo))
      (org-mcp-test--call-update-todo-state-expecting-error
       test-file
       (org-mcp-test--task-with-id-uri test-file)
@@ -3237,8 +3153,7 @@ left unchanged."
         ,error-regex))))
 
 (defun org-mcp-test--update-todo-state-and-check
-    (resource-uri
-     old-state new-state test-file expected-content-regex)
+    (resource-uri old-state new-state test-file expected-content-regex)
   "Update TODO state and verify the result via MCP JSON-RPC.
 RESOURCE-URI is the URI to update.
 OLD-STATE is the current TODO state to update from.
@@ -3250,8 +3165,7 @@ EXPECTED-CONTENT-REGEX is an anchored regex that matches the complete buffer."
             (current_state . ,old-state)
             (new_state . ,new-state)))
          (result-text
-          (mcp-server-lib-ert-call-tool
-           "org-update-todo-state" params))
+          (mcp-server-lib-ert-call-tool "org-update-todo-state" params))
          (result (json-read-from-string result-text)))
     (should (= (length result) 4))
     (should (equal (alist-get 'success result) t))
@@ -3262,8 +3176,7 @@ EXPECTED-CONTENT-REGEX is an anchored regex that matches the complete buffer."
     ;; For ID-based URIs, verify the returned URI matches the input
     (when (string-prefix-p "org-id://" resource-uri)
       (should (equal (alist-get 'uri result) resource-uri)))
-    (org-mcp-test--verify-file-matches
-     test-file expected-content-regex)))
+    (org-mcp-test--verify-file-matches test-file expected-content-regex)))
 
 (defun org-mcp-test--update-task-to-in-progress (test-file)
   "Update `Task with ID' in TEST-FILE from TODO to IN-PROGRESS and verify."
@@ -3282,30 +3195,27 @@ EXPECTED-CONTENT-REGEX is an anchored regex that matches the complete buffer."
      (current_state . "TODO")
      (new_state . "DONE"))))
 
-(defmacro org-mcp-test--with-id-fallback-scan
-    (track-globally &rest body)
+(defmacro org-mcp-test--with-id-fallback-scan (track-globally &rest body)
   "Set up an untracked-DB ID-resolution scenario and run BODY.
 TRACK-GLOBALLY binds `org-id-track-globally'.  `test-file' holds
 `content-with-id-todo' as the sole allowed file with no DB record."
   (declare (indent 1) (debug (form body)))
-  `(org-mcp-test--with-temp-org-files
-       ((test-file org-mcp-test--content-with-id-todo))
+  `(org-mcp-test--with-temp-org-files ((test-file
+                                        org-mcp-test--content-with-id-todo))
      (let ((org-id-track-globally ,track-globally)
            (org-id-locations-file nil)
            (org-id-locations nil)
            (org-id-files nil)
            (org-mcp-allowed-files (list test-file))
-           (org-todo-keywords
-            '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
+           (org-todo-keywords '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
        ,@body)))
 
-(defmacro org-mcp-test--assert-clear-done-closed
-    (keep-closed expected-regex)
+(defmacro org-mcp-test--assert-clear-done-closed (keep-closed expected-regex)
   "On a DONE+CLOSED heading, clear the keyword and verify the CLOSED stamp.
 KEEP-CLOSED binds `org-closed-keep-when-no-todo'; EXPECTED-REGEX is the
 whole-file regex after clearing.  `org-log-done' is bound to `time'."
-  `(org-mcp-test--with-temp-org-files
-       ((test-file org-mcp-test--content-done-closed-id))
+  `(org-mcp-test--with-temp-org-files ((test-file
+                                        org-mcp-test--content-done-closed-id))
      (let ((org-todo-keywords '((sequence "TODO" "|" "DONE")))
            (org-closed-keep-when-no-todo ,keep-closed)
            (org-log-done 'time))
@@ -3325,9 +3235,7 @@ RESULT is a parsed read-tool or resource JSON object; its `content'
 must equal EXPECTED-CONTENT and its `headline_path' titles, root
 first, must equal EXPECTED-TITLES."
   (should (equal (alist-get 'content result) expected-content))
-  (should
-   (equal
-    (org-mcp-test--headline-path-titles result) expected-titles)))
+  (should (equal (org-mcp-test--headline-path-titles result) expected-titles)))
 
 (defun org-mcp-test--should-nested-siblings-parent-node (node)
   "Assert NODE is the nested-siblings `Parent Task' chain entry.
@@ -3337,8 +3245,7 @@ org-id:// URI."
    node
    :tags nil
    :uri
-   (concat
-    "org-id://" org-mcp-test--content-nested-siblings-parent-id)))
+   (concat "org-id://" org-mcp-test--content-nested-siblings-parent-id)))
 
 (defun org-mcp-test--parse-json-list (json)
   "Parse JSON string into alists with arrays as lists."
@@ -3350,8 +3257,7 @@ Parses the JSON result with alists and lists, like
 `org-mcp-test--call-grep'."
   (org-mcp-test--parse-json-list
    (mcp-server-lib-ert-call-tool
-    "org-read-headline"
-    `((file . ,file) (headline_path . ,headline-path)))))
+    "org-read-headline" `((file . ,file) (headline_path . ,headline-path)))))
 
 (defmacro org-mcp-test--call-read-headline-expecting-error
     (content headline-path)
@@ -3364,13 +3270,11 @@ HEADLINE-PATH is the headline path string."
              (mcp-server-lib-create-tools-call-request
               "org-read-headline" 1
               (list
-               (cons 'file test-file)
-               (cons 'headline_path ,headline-path))))
+               (cons 'file test-file) (cons 'headline_path ,headline-path))))
             (response
              (mcp-server-lib-process-jsonrpc-parsed
               request mcp-server-lib-ert-server-id))
-            (result
-             (mcp-server-lib-ert-process-tool-response response)))
+            (result (mcp-server-lib-ert-process-tool-response response)))
        ;; If we get here, the tool succeeded when we expected failure
        (error "Expected error but got success: %s" result))))
 
@@ -3436,8 +3340,7 @@ the resulting node's keyword, priority, and planning values (`:null'
 when absent).
 TODO-KEYWORDS and TAG-ALIST bind `org-todo-keywords'/`org-tag-alist'
 for the call."
- (org-mcp-test--with-edit-headline-env todo-keywords tag-alist
-                                       initial-content
+ (org-mcp-test--with-edit-headline-env todo-keywords tag-alist initial-content
    ;; The registrations land in the org-id state let-bound by
    ;; `org-mcp-test--with-temp-org-files' (via
    ;; `org-mcp-test--with-edit-headline-env'), so they are still live
@@ -3448,9 +3351,7 @@ for the call."
    (let* ((uri
            (if (string-prefix-p "org-" headline-path-or-uri)
                headline-path-or-uri
-             (format "org-headline://%s#%s"
-                     test-file
-                     headline-path-or-uri)))
+             (format "org-headline://%s#%s" test-file headline-path-or-uri)))
           (params
            (org-mcp-test--edit-headline-params
             uri current-title new-title add-tags remove-tags))
@@ -3460,8 +3361,7 @@ for the call."
           (result-uri (alist-get 'uri result)))
      (should (= (length result) 8))
      (should (equal (alist-get 'success result) t))
-     (should
-      (equal (alist-get 'title result) (or new-title current-title)))
+     (should (equal (alist-get 'title result) (or new-title current-title)))
      (org-mcp-test--should-node-metadata
       result
       :todo expected-todo
@@ -3474,8 +3374,7 @@ for the call."
      ;; If input URI was ID-based, result URI should remain ID-based
      (when (string-prefix-p "org-id://" uri)
        (should (equal result-uri uri)))
-     (org-mcp-test--verify-file-matches
-      test-file expected-content-regex))))
+     (org-mcp-test--verify-file-matches test-file expected-content-regex))))
 
 (defun org-mcp-test--assert-edit-headline-rejected
     (initial-content headline-title new-title)
@@ -3484,10 +3383,7 @@ INITIAL-CONTENT is the Org content to test with.
 HEADLINE-TITLE is the current headline to edit.
 NEW-TITLE is the invalid new title that should be rejected."
   (org-mcp-test--call-edit-headline-expecting-error
-   initial-content
-   (url-hexify-string headline-title)
-   headline-title
-   new-title))
+   initial-content (url-hexify-string headline-title) headline-title new-title))
 
 (cl-defun
  org-mcp-test--call-edit-headline-expecting-error
@@ -3512,8 +3408,7 @@ message string.
 ADD-TAGS/REMOVE-TAGS are the tag deltas to send (a string or vector).
 TODO-KEYWORDS and TAG-ALIST bind `org-todo-keywords'/`org-tag-alist'
 for the call."
- (org-mcp-test--with-edit-headline-env todo-keywords tag-alist
-                                       initial-content
+ (org-mcp-test--with-edit-headline-env todo-keywords tag-alist initial-content
    (let ((uri
           (cond
            ((not (stringp headline-path-or-uri))
@@ -3521,9 +3416,7 @@ for the call."
            ((string-prefix-p "org-" headline-path-or-uri)
             headline-path-or-uri)
            (t
-            (format "org-headline://%s#%s"
-                    test-file
-                    headline-path-or-uri)))))
+            (format "org-headline://%s#%s" test-file headline-path-or-uri)))))
      (org-mcp-test--assert-error-and-file test-file
        (org-mcp-test--tool-error-or-die
         "org-edit-headline"
@@ -3558,8 +3451,7 @@ EXPECTED-ID if provided, check the returned URI has this exact ID."
             (old_body . ,old-body)
             (new_body . ,new-body)
             (replace_all . ,replace-all)))
-         (result-text
-          (mcp-server-lib-ert-call-tool "org-edit-body" params))
+         (result-text (mcp-server-lib-ert-call-tool "org-edit-body" params))
          (result (json-read-from-string result-text)))
     (should (= (length result) 2))
     (should (equal (alist-get 'success result) t))
@@ -3571,12 +3463,7 @@ EXPECTED-ID if provided, check the returned URI has this exact ID."
 
 (defun org-mcp-test--call-edit-body-expecting-error
     (test-file
-     resource-uri
-     old-body
-     new-body
-     &optional
-     replace-all
-     error-message-regex)
+     resource-uri old-body new-body &optional replace-all error-message-regex)
   "Call org-edit-body tool expecting an error and verify file unchanged.
 TEST-FILE is the test file path to verify remains unchanged.
 RESOURCE-URI is the URI of the node to edit.
@@ -3607,13 +3494,8 @@ REPLACE-ALL.  `test-file' is bound for the body."
   `(org-mcp-test--with-id-setup test-file ,content
      (list org-mcp-test--content-with-id-id)
      (org-mcp-test--call-edit-body-and-check
-      test-file
-      org-mcp-test--content-with-id-uri
-      ,old-body
-      ,new-body
-      ,pattern
-      ,replace-all
-      org-mcp-test--content-with-id-id)))
+      test-file org-mcp-test--content-with-id-uri ,old-body ,new-body ,pattern
+      ,replace-all org-mcp-test--content-with-id-id)))
 
 (defmacro org-mcp-test--assert-edit-body-error
     (content old-body new-body &optional replace-all error-regex)
@@ -3650,14 +3532,11 @@ bound for the body."
   (declare (debug (form form form)))
   `(org-mcp-test--with-id-setup test-file ,content
      (list org-mcp-test--timestamp-id)
-     (org-mcp-test--call-edit-body-and-check
-      test-file
-      (format "org-id://%s" org-mcp-test--timestamp-id)
-      ""
-      ,new-body
-      ,pattern
-      nil
-      org-mcp-test--timestamp-id)))
+     (org-mcp-test--call-edit-body-and-check test-file
+                                             (format "org-id://%s"
+                                                     org-mcp-test--timestamp-id)
+                                             "" ,new-body ,pattern
+                                             nil org-mcp-test--timestamp-id)))
 
 ;; Helper functions for testing org-read-file MCP tool
 
@@ -3677,8 +3556,7 @@ FILE is the file path to read."
   (should-error
    (mcp-server-lib-ert-process-tool-response
     (mcp-server-lib-process-jsonrpc-parsed
-     (mcp-server-lib-create-tools-call-request
-      "org-get-agenda" nil params)
+     (mcp-server-lib-create-tools-call-request "org-get-agenda" nil params)
      mcp-server-lib-ert-server-id))
    :type 'mcp-server-lib-tool-error))
 
@@ -3703,14 +3581,11 @@ Binds GTD-style `org-todo-keywords', writes
 `org-agenda-custom-commands' to CUSTOM-COMMANDS, calls org-get-agenda
 with the dispatch key VIEW, and binds `result' and `blocks' for BODY."
   (declare (indent 2) (debug t))
-  `(org-mcp-test--with-temp-org-files
-       ((agenda-file org-mcp-test--agenda-tagged-content))
-     (let* ((org-todo-keywords
-             '((sequence "TODO" "NEXT" "PROJECT" "|" "DONE")))
+  `(org-mcp-test--with-temp-org-files ((agenda-file
+                                        org-mcp-test--agenda-tagged-content))
+     (let* ((org-todo-keywords '((sequence "TODO" "NEXT" "PROJECT" "|" "DONE")))
             (org-agenda-custom-commands ,custom-commands)
-            (result
-             (org-mcp-test--call-get-agenda
-              (list (cons 'view ,view))))
+            (result (org-mcp-test--call-get-agenda (list (cons 'view ,view))))
             (blocks (alist-get 'blocks result)))
        ,@body)))
 
@@ -3720,12 +3595,13 @@ with the dispatch key VIEW, and binds `result' and `blocks' for BODY."
 `foreign-file' holds month content (deleted on exit) used to prove the
 agenda ignores files outside `org-mcp-allowed-files'."
   (declare (indent 0) (debug (body)))
-  `(org-mcp-test--with-temp-org-files
-       ((agenda-file org-mcp-test--agenda-basic-content))
+  `(org-mcp-test--with-temp-org-files ((agenda-file
+                                        org-mcp-test--agenda-basic-content))
      (let ((foreign-file
-            (make-temp-file
-             "org-mcp-foreign"
-             nil ".org" org-mcp-test--agenda-month-content)))
+            (make-temp-file "org-mcp-foreign"
+                            nil
+                            ".org"
+                            org-mcp-test--agenda-month-content)))
        (unwind-protect
            (progn
              ,@body)
@@ -3737,8 +3613,7 @@ agenda ignores files outside `org-mcp-allowed-files'."
   "Call org-read-outline tool via JSON-RPC and return the result.
 FILE is the file path to read the outline from."
   (let* ((params `((file . ,file)))
-         (result-json
-          (mcp-server-lib-ert-call-tool "org-read-outline" params)))
+         (result-json (mcp-server-lib-ert-call-tool "org-read-outline" params)))
     (json-parse-string result-json :object-type 'alist)))
 
 (cl-defun
@@ -3774,8 +3649,8 @@ Evaluate BODY with `parent', `child', and `plain' bound to the
 level-1 keyworded node, its level-2 child, and the plain level-1
 node; `WAIT' is registered as a TODO keyword."
   (declare (indent 0))
-  `(org-mcp-test--with-temp-org-files
-       ((test-file org-mcp-test--content-outline-metadata))
+  `(org-mcp-test--with-temp-org-files ((test-file
+                                        org-mcp-test--content-outline-metadata))
      (let ((org-todo-keywords '((sequence "TODO" "WAIT" "|" "DONE"))))
        (let* ((result (org-mcp-test--call-read-outline test-file))
               (headings (alist-get 'headings result))
@@ -3794,16 +3669,13 @@ EXPECTED-PATTERN is a regex the result's `content' field must
 match.  Returns the parsed result for further assertions."
   (let ((result
          (org-mcp-test--parse-json-list
-          (mcp-server-lib-ert-call-tool
-           "org-read-by-id" `((uuid . ,uuid))))))
-    (should
-     (string-match-p expected-pattern (alist-get 'content result)))
+          (mcp-server-lib-ert-call-tool "org-read-by-id" `((uuid . ,uuid))))))
+    (should (string-match-p expected-pattern (alist-get 'content result)))
     result))
 
 ;; Helper functions for testing org-find-tagged-ancestor MCP tool
 
-(defun org-mcp-test--find-tagged-ancestor
-    (uri tag &optional include-self)
+(defun org-mcp-test--find-tagged-ancestor (uri tag &optional include-self)
   "Call org-find-tagged-ancestor with URI and TAG; return the parsed `found'.
 INCLUDE-SELF, when non-nil, is sent verbatim as `include_self' so
 tests can exercise wire-value normalization."
@@ -3813,9 +3685,9 @@ tests can exercise wire-value normalization."
     (mcp-server-lib-ert-call-tool
      "org-find-tagged-ancestor"
      `((uri . ,uri)
-       (tag . ,tag) ,@
-       (when include-self
-         `((include_self . ,include-self))))))))
+       (tag . ,tag)
+       ,@(when include-self
+           `((include_self . ,include-self))))))))
 
 (defun org-mcp-test--should-find-tagged-ancestor-title
     (file tag include-self title)
@@ -3832,8 +3704,7 @@ verbatim as `include_self'."
       include-self))
     title)))
 
-(defun org-mcp-test--should-find-tagged-ancestor-null
-    (file tag include-self)
+(defun org-mcp-test--should-find-tagged-ancestor-null (file tag include-self)
   "Assert the walk from `Child' in FILE reports no headline declaring TAG.
 FILE carries `org-mcp-test--content-tagged-levels'; the walk starts
 at its `Grandparent/Parent/Child' headline.  INCLUDE-SELF is sent
@@ -3845,8 +3716,7 @@ verbatim as `include_self'."
      include-self)
     :null)))
 
-(defun org-mcp-test--should-find-tagged-ancestor-error
-    (uri error-regex)
+(defun org-mcp-test--should-find-tagged-ancestor-error (uri error-regex)
   "Assert org-find-tagged-ancestor with URI signals a match of ERROR-REGEX.
 The probe tag sent alongside URI is `proj'."
   (should
@@ -3877,17 +3747,14 @@ Assert the read succeeds and the declared mime type is MIME-TYPE
 `org-mcp-test--call-grep'."
   (let ((response (org-mcp-test--read-resource-response uri)))
     (should-not (alist-get 'error response))
-    (let ((contents
-           (alist-get 'contents (alist-get 'result response))))
+    (let ((contents (alist-get 'contents (alist-get 'result response))))
       (should (= (length contents) 1))
       (let ((content (aref contents 0)))
         (should
-         (equal
-          (alist-get 'mimeType content) (or mime-type "text/plain")))
+         (equal (alist-get 'mimeType content) (or mime-type "text/plain")))
         (org-mcp-test--parse-json-list (alist-get 'text content))))))
 
-(defun org-mcp-test--read-resource-expecting-error
-    (uri expected-error-message)
+(defun org-mcp-test--read-resource-expecting-error (uri expected-error-message)
   "Read resource at URI expecting an error with EXPECTED-ERROR-MESSAGE."
   (let ((response (org-mcp-test--read-resource-response uri)))
     (unless (assoc 'error response)
@@ -3897,28 +3764,25 @@ Assert the read succeeds and the declared mime type is MIME-TYPE
      mcp-server-lib-jsonrpc-error-invalid-params
      expected-error-message)))
 
-(defun org-mcp-test--verify-resource-text-matches
-    (uri expected-pattern)
+(defun org-mcp-test--verify-resource-text-matches (uri expected-pattern)
   "Read resource at URI, assert success and text matches EXPECTED-PATTERN."
   (let ((response (org-mcp-test--read-resource-response uri)))
     (should-not (alist-get 'error response))
-    (let ((contents
-           (alist-get 'contents (alist-get 'result response))))
+    (let ((contents (alist-get 'contents (alist-get 'result response))))
       (should
-       (string-match-p
-        expected-pattern (alist-get 'text (aref contents 0)))))))
+       (string-match-p expected-pattern (alist-get 'text (aref contents 0)))))))
 
 (defun org-mcp-test--test-headline-resource-with-extension (extension)
   "Test headline resource with file having EXTENSION.
 EXTENSION can be a string like \".txt\" or nil for no extension."
   (let ((test-file
-         (make-temp-file
-          "org-mcp-test"
-          nil extension org-mcp-test--content-nested-siblings)))
+         (make-temp-file "org-mcp-test"
+                         nil
+                         extension
+                         org-mcp-test--content-nested-siblings)))
     (unwind-protect
         (let ((org-mcp-allowed-files (list test-file))
-              (uri
-               (format "org-headline://%s#Parent%%20Task" test-file)))
+              (uri (format "org-headline://%s#Parent%%20Task" test-file)))
           (org-mcp-test--with-enabled
             (org-mcp-test--should-read-result
              (org-mcp-test--read-json-resource uri)
@@ -3940,9 +3804,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
 
 (ert-deftest org-mcp-test-tool-get-todo-config-default ()
   "Test org-get-todo-config with default `org-todo-keywords'."
-  (org-mcp-test--with-get-todo-config-result '((sequence
-                                                "TODO(t!)"
-                                                "DONE(d!)"))
+  (org-mcp-test--with-get-todo-config-result '((sequence "TODO(t!)" "DONE(d!)"))
     (org-mcp-test--check-single-todo-config
      sequences
      semantics
@@ -3988,13 +3850,9 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
 
 (ert-deftest org-mcp-test-tool-get-todo-config-multiple-sequences ()
   "Test org-get-todo-config with multiple sequences."
-  (org-mcp-test--with-get-todo-config-result '((sequence
-                                                "TODO" "|" "DONE")
+  (org-mcp-test--with-get-todo-config-result '((sequence "TODO" "|" "DONE")
                                                (type
-                                                "BUG"
-                                                "FEATURE"
-                                                "|"
-                                                "FIXED"))
+                                                "BUG" "FEATURE" "|" "FIXED"))
     (should (= (length sequences) 2))
     ;; First sequence
     (org-mcp-test--check-todo-config-sequence
@@ -4018,8 +3876,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
 
 (ert-deftest org-mcp-test-tool-get-todo-config-no-done-states ()
   "Test org-get-todo-config with no done states."
-  (org-mcp-test--with-get-todo-config-result '((sequence
-                                                "TODO" "NEXT" "|"))
+  (org-mcp-test--with-get-todo-config-result '((sequence "TODO" "NEXT" "|"))
     (org-mcp-test--check-single-todo-config
      sequences
      semantics
@@ -4030,9 +3887,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
 (ert-deftest org-mcp-test-tool-get-todo-config-type-no-separator ()
   "Test org-get-todo-config with type keywords and no separator."
   (org-mcp-test--with-get-todo-config-result '((type
-                                                "BUG"
-                                                "FEATURE"
-                                                "ENHANCEMENT"))
+                                                "BUG" "FEATURE" "ENHANCEMENT"))
     (org-mcp-test--check-single-todo-config
      sequences
      semantics
@@ -4047,11 +3902,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
   (let ((org-tag-alist nil)
         (org-tag-persistent-alist nil)
         (org-use-tag-inheritance t))
-    (org-mcp-test--get-tag-config-and-check
-      "nil"
-      "nil"
-      "t"
-      "nil")))
+    (org-mcp-test--get-tag-config-and-check "nil" "nil" "t" "nil")))
 
 (ert-deftest org-mcp-test-tool-get-tag-config-simple ()
   "Test org-get-tag-config with simple tags."
@@ -4060,10 +3911,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
         (org-use-tag-inheritance t)
         (org-tags-exclude-from-inheritance nil))
     (org-mcp-test--get-tag-config-and-check
-      "(\"work\" \"personal\" \"urgent\")"
-      "nil"
-      "t"
-      "nil")))
+      "(\"work\" \"personal\" \"urgent\")" "nil" "t" "nil")))
 
 (ert-deftest org-mcp-test-tool-get-tag-config-with-keys ()
   "Test org-get-tag-config with fast selection keys."
@@ -4105,10 +3953,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
         (org-tag-persistent-alist '(("important" . ?i) "recurring"))
         (org-tags-exclude-from-inheritance nil))
     (org-mcp-test--get-tag-config-and-check
-      "((\"work\" . 119))"
-      "((\"important\" . 105) \"recurring\")"
-      "t"
-      "nil")))
+      "((\"work\" . 119))" "((\"important\" . 105) \"recurring\")" "t" "nil")))
 
 (ert-deftest org-mcp-test-tool-get-tag-config-inheritance-enabled ()
   "Test org-get-tag-config with inheritance enabled."
@@ -4117,10 +3962,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
         (org-tag-persistent-alist nil)
         (org-use-tag-inheritance t))
     (org-mcp-test--get-tag-config-and-check
-      "(\"work\" \"personal\")"
-      "nil"
-      "t"
-      "nil")))
+      "(\"work\" \"personal\")" "nil" "t" "nil")))
 
 (ert-deftest org-mcp-test-tool-get-tag-config-inheritance-disabled ()
   "Test org-get-tag-config with inheritance disabled."
@@ -4129,10 +3971,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
         (org-tag-persistent-alist nil)
         (org-use-tag-inheritance nil))
     (org-mcp-test--get-tag-config-and-check
-      "(\"work\" \"personal\")"
-      "nil"
-      "nil"
-      "nil")))
+      "(\"work\" \"personal\")" "nil" "nil" "nil")))
 
 (ert-deftest org-mcp-test-tool-get-tag-config-inheritance-selective ()
   "Test org-get-tag-config with selective inheritance (list)."
@@ -4141,10 +3980,7 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
         (org-tag-persistent-alist nil)
         (org-use-tag-inheritance '("work")))
     (org-mcp-test--get-tag-config-and-check
-      "(\"work\" \"personal\")"
-      "nil"
-      "(\"work\")"
-      "nil")))
+      "(\"work\" \"personal\")" "nil" "(\"work\")" "nil")))
 
 ;;; org-get-allowed-files tests
 
@@ -4160,12 +3996,8 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
 (ert-deftest org-mcp-test-tool-get-allowed-files-multiple ()
   "Test org-get-allowed-files with multiple files."
   (org-mcp-test--get-allowed-files-and-check
-   '("/home/user/tasks.org"
-     "/home/user/projects.org"
-     "/home/user/notes.org")
-   '("/home/user/tasks.org"
-     "/home/user/projects.org"
-     "/home/user/notes.org")))
+   '("/home/user/tasks.org" "/home/user/projects.org" "/home/user/notes.org")
+   '("/home/user/tasks.org" "/home/user/projects.org" "/home/user/notes.org")))
 
 ;; org-get-agenda-config tests
 
@@ -4197,38 +4029,35 @@ EXTENSION can be a string like \".txt\" or nil for no extension."
 (ert-deftest org-mcp-test-tool-get-agenda-config-prefix-dotted ()
   "The documented dotted-pair `(key . desc)' prefix form is \"prefix\".
 Its description is taken from the pair's cdr, not `nth' 1."
-  (org-mcp-test--with-get-agenda-config-result
-      '(("h" . "Home tag searches"))
+  (org-mcp-test--with-get-agenda-config-result '(("h" . "Home tag searches"))
     (should (= (length commands) 1))
     (let ((cmd (aref commands 0)))
       (should (string= (alist-get 'key cmd) "h"))
-      (should
-       (string= (alist-get 'description cmd) "Home tag searches"))
+      (should (string= (alist-get 'description cmd) "Home tag searches"))
       (should (string= (alist-get 'type cmd) "prefix")))))
 
 (ert-deftest org-mcp-test-tool-get-agenda-config-composite ()
   "A command whose block spec is a list is reported as \"composite\"."
-  (org-mcp-test--with-get-agenda-config-result '(("r" "Weekly review"
-                                                  ((tags "a")
-                                                   (todo "TODO"))))
+  (org-mcp-test--with-get-agenda-config-result '(("r"
+                                                  "Weekly review"
+                                                  ((tags "a") (todo "TODO"))))
     (should (= (length commands) 1))
-    (should
-     (string= (alist-get 'type (aref commands 0)) "composite"))))
+    (should (string= (alist-get 'type (aref commands 0)) "composite"))))
 
 (ert-deftest org-mcp-test-tool-get-agenda-config-function ()
   "A function command is \"function\" and carries the entry's literal `raw'.
 A non-function command carries no `raw' key."
-  (org-mcp-test--with-get-agenda-config-result
-      '(("x" "Custom" org-mcp-test--dummy-agenda-fn)
-        ("t" "Tagged" tags "a"))
+  (org-mcp-test--with-get-agenda-config-result '(("x"
+                                                  "Custom"
+                                                  org-mcp-test--dummy-agenda-fn)
+                                                 ("t" "Tagged" tags "a"))
     (let ((fn-cmd (aref commands 0))
           (tags-cmd (aref commands 1)))
       (should (string= (alist-get 'type fn-cmd) "function"))
       (should
        (string=
         (alist-get 'raw fn-cmd)
-        (prin1-to-string
-         '("x" "Custom" org-mcp-test--dummy-agenda-fn))))
+        (prin1-to-string '("x" "Custom" org-mcp-test--dummy-agenda-fn))))
       (should (string= (alist-get 'type tags-cmd) "tags"))
       (should-not (assoc 'raw tags-cmd)))))
 
@@ -4239,28 +4068,13 @@ appointment and sparse-tree variants."
   (org-mcp-test--with-get-agenda-config-result '(("a" "A" agenda "")
                                                  ("A" "A*" agenda* "")
                                                  ("t" "T" todo "TODO")
-                                                 ("T"
-                                                  "TT"
-                                                  todo-tree
-                                                  "TODO")
+                                                 ("T" "TT" todo-tree "TODO")
                                                  ("l" "L" alltodo "")
                                                  ("m" "M" tags "x")
-                                                 ("M"
-                                                  "MM"
-                                                  tags-todo
-                                                  "x")
-                                                 ("y"
-                                                  "YY"
-                                                  tags-tree
-                                                  "x")
-                                                 ("s"
-                                                  "S"
-                                                  search
-                                                  "word")
-                                                 ("o"
-                                                  "O"
-                                                  occur-tree
-                                                  "word")
+                                                 ("M" "MM" tags-todo "x")
+                                                 ("y" "YY" tags-tree "x")
+                                                 ("s" "S" search "word")
+                                                 ("o" "O" occur-tree "word")
                                                  ("#" "H" stuck ""))
     (should
      (equal
@@ -4288,10 +4102,7 @@ appointment and sparse-tree variants."
                                                   "Projects"
                                                   tags-todo
                                                   "project")
-                                                 ("n"
-                                                  "Next"
-                                                  todo
-                                                  "NEXT"))
+                                                 ("n" "Next" todo "NEXT"))
     (should (= (length commands) 2))
     (should (string= (alist-get 'key (aref commands 0)) "p"))
     (should (string= (alist-get 'key (aref commands 1)) "n"))))
@@ -4305,8 +4116,8 @@ Pins the day-view contract: the JSON echoes the input `date', reports
 task, and the single `blocks' entry carries that task as an item node.
 `org-agenda-format-date' is pinned so the rendered date header is
 deterministic regardless of ambient Org configuration."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((org-agenda-format-date "%Y-%m-%d")
            (result
             (org-mcp-test--call-get-agenda
@@ -4332,8 +4143,8 @@ deterministic regardless of ambient Org configuration."
   "A multi-day event is one item node in a span block, not one per day.
 The agenda text still renders it on each day, but the structured items
 dedup by heading since a bare node carries no per-day date."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-multiday-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-multiday-content))
     (let* ((org-agenda-start-on-weekday 1)
            (result
             (org-mcp-test--call-get-agenda
@@ -4342,34 +4153,29 @@ dedup by heading since a bare node carries no per-day date."
            (items (alist-get 'items (aref blocks 0)))
            (agenda (alist-get 'agenda result)))
       (should (= (length items) 1))
-      (should
-       (string= (alist-get 'title (aref items 0)) "Conference"))
+      (should (string= (alist-get 'title (aref items 0)) "Conference"))
       (should (string-match "(1/3)" agenda))
       (should (string-match "(3/3)" agenda)))))
 
-(ert-deftest
-    org-mcp-test-tool-get-agenda-span-keeps-distinct-same-title
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-span-keeps-distinct-same-title ()
   "Two distinct same-title headings are both kept, not collapsed by URI.
 Dedup keys on source-heading identity, so genuinely different tasks that
 share a title path (and thus an org-headline:// URI) are not merged."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-same-title-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-same-title-content))
     (let* ((org-agenda-start-on-weekday 1)
            (result
             (org-mcp-test--call-get-agenda
              '((view . "week") (date . "2026-04-27"))))
-           (items
-            (alist-get 'items (aref (alist-get 'blocks result) 0))))
+           (items (alist-get 'items (aref (alist-get 'blocks result) 0))))
       (should (= (length items) 2)))))
 
-(ert-deftest org-mcp-test-tool-get-agenda-span-one-block-under-compact
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-span-one-block-under-compact ()
   "A span yields one block even when the user set `org-agenda-compact-blocks'.
 The isolation neutralizes that setting so the block structure is
 deterministic; an empty span still returns exactly one empty block."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((org-agenda-compact-blocks t)
            (result
             (org-mcp-test--call-get-agenda
@@ -4383,8 +4189,8 @@ deterministic; an empty span still returns exactly one empty block."
 Both build the org-headline:// URI from the allowed-files entry's
 expand-file-name form, not the truename, so a client can correlate a
 heading across the agenda and grep/read tools by uri string."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((org-agenda-format-date "%Y-%m-%d")
            (agenda
             (org-mcp-test--call-get-agenda
@@ -4392,27 +4198,20 @@ heading across the agenda and grep/read tools by uri string."
            (agenda-uri
             (alist-get
              'uri
-             (aref
-              (alist-get
-               'items (aref (alist-get 'blocks agenda) 0))
-              0)))
+             (aref (alist-get 'items (aref (alist-get 'blocks agenda) 0)) 0)))
            (grep
             (json-read-from-string
              (mcp-server-lib-ert-call-tool
               "org-grep" '((pattern . "Test agenda line")))))
-           (grep-uri
-            (alist-get 'uri (aref (alist-get 'groups grep) 0))))
+           (grep-uri (alist-get 'uri (aref (alist-get 'groups grep) 0))))
       (should (string= agenda-uri grep-uri)))))
 
 (ert-deftest org-mcp-test-tool-get-agenda-custom-tags ()
   "A custom tags dispatch key returns the tag-matching headlines as nodes.
 The `view' field echoes the key; the deep NEXT child tagged phone is
 found alongside the top-level phone task, while the email task is not."
-  (org-mcp-test--with-custom-agenda-result '(("z"
-                                              "Phone items"
-                                              tags
-                                              "phone"))
-                                           "z"
+  (org-mcp-test--with-custom-agenda-result '(("z" "Phone items" tags "phone"))
+      "z"
     (should (string= (alist-get 'view result) "z"))
     (should (null (alist-get 'start_day result)))
     (should (vectorp blocks))
@@ -4421,17 +4220,14 @@ found alongside the top-level phone task, while the email task is not."
     (should (> (length (alist-get 'header (aref blocks 0))) 0))
     (let* ((items (alist-get 'items (aref blocks 0)))
            (titles
-            (mapcar
-             (lambda (i) (alist-get 'title i)) (append items nil))))
-      (should
-       (equal
-        (sort titles #'string<) '("Call roofer" "Phone Bob"))))))
+            (mapcar (lambda (i) (alist-get 'title i)) (append items nil))))
+      (should (equal (sort titles #'string<) '("Call roofer" "Phone Bob"))))))
 
 (ert-deftest org-mcp-test-tool-get-agenda-custom-composite ()
   "A composite custom command returns one block per sub-command."
-  (org-mcp-test--with-custom-agenda-result '(("c" "Composite"
-                                              ((tags "phone")
-                                               (tags "email"))))
+  (org-mcp-test--with-custom-agenda-result '(("c"
+                                              "Composite"
+                                              ((tags "phone") (tags "email"))))
                                            "c"
     (should (string= (alist-get 'view result) "c"))
     (should (= (length blocks) 2))
@@ -4440,17 +4236,15 @@ found alongside the top-level phone task, while the email task is not."
       (should (= (length phone-items) 2))
       (should (= (length email-items) 1))
       (should
-       (string=
-        (alist-get 'title (aref email-items 0)) "Email Alice")))))
+       (string= (alist-get 'title (aref email-items 0)) "Email Alice")))))
 
 (ert-deftest org-mcp-test-tool-get-agenda-custom-tags-todo ()
   "A tags-todo custom command excludes the non-TODO tag match.
 The plain (keyword-less) tagged heading is dropped while the TODO-state
 one is returned, distinguishing tags-todo from a plain tags query."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-todo-mix-content))
-    (let* ((org-agenda-custom-commands
-            '(("M" "Work TODOs" tags-todo "work")))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-todo-mix-content))
+    (let* ((org-agenda-custom-commands '(("M" "Work TODOs" tags-todo "work")))
            (result (org-mcp-test--call-get-agenda '((view . "M"))))
            (blocks (alist-get 'blocks result))
            (items (alist-get 'items (aref blocks 0)))
@@ -4461,29 +4255,26 @@ one is returned, distinguishing tags-todo from a plain tags query."
 
 (ert-deftest org-mcp-test-tool-get-agenda-custom-unknown-key ()
   "An unknown dispatch key is rejected even when other keys are defined."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-tagged-content))
-    (let ((org-agenda-custom-commands
-           '(("z" "Phone items" tags "phone"))))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-tagged-content))
+    (let ((org-agenda-custom-commands '(("z" "Phone items" tags "phone"))))
       (org-mcp-test--get-agenda-expecting-error '((view . "q"))))))
 
 (ert-deftest org-mcp-test-tool-get-agenda-custom-prompting ()
   "A custom command that would prompt for input is rejected, not dispatched.
 A tags command with no baked-in match cannot run non-interactively."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-tagged-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-tagged-content))
     (let ((org-agenda-custom-commands '(("p" "Prompt me" tags))))
       (org-mcp-test--get-agenda-expecting-error '((view . "p"))))))
 
-(ert-deftest
-    org-mcp-test-tool-get-agenda-custom-whitespace-match-rejected
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-custom-whitespace-match-rejected ()
   "A whitespace-only match is rejected like an absent one, not dispatched.
 Org treats a blank match as no match and prompts; the tool must reject
 it up front.  `inhibit-interaction' turns any prompt that slips through
 into a signalled error rather than a hung test."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-tagged-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-tagged-content))
     (let ((org-agenda-custom-commands '(("z" "Blank" tags "  ")))
           (inhibit-interaction t))
       (should
@@ -4494,21 +4285,19 @@ into a signalled error rather than a hung test."
 
 (ert-deftest org-mcp-test-tool-get-agenda-custom-prefix-rejected ()
   "A bare prefix key is rejected: it has no command to run."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-tagged-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-tagged-content))
     (let ((org-agenda-custom-commands '(("h" "Home prefix"))))
       (org-mcp-test--get-agenda-expecting-error '((view . "h"))))))
 
-(ert-deftest org-mcp-test-tool-get-agenda-custom-sparse-tree-rejected
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-custom-sparse-tree-rejected ()
   "A sparse-tree custom command is rejected before dispatch.
 Tree types build an in-buffer sparse tree, not an agenda listing, so the
 tool rejects them with its own message instead of letting Org signal an
 opaque \"Cannot execute Org agenda command\" error."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-tagged-content))
-    (let ((org-agenda-custom-commands
-           '(("x" "Tree" tags-tree "phone"))))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-tagged-content))
+    (let ((org-agenda-custom-commands '(("x" "Tree" tags-tree "phone"))))
       (should
        (string-match-p
         "sparse tree"
@@ -4519,8 +4308,8 @@ opaque \"Cannot execute Org agenda command\" error."
   "A function command that builds no agenda buffer errors cleanly.
 When the dispatched command leaves no agenda buffer, the tool reports a
 tool error rather than tripping the internal buffer assertion."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-tagged-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-tagged-content))
     (let ((org-agenda-custom-commands
            '(("x" "Noop" org-mcp-test--dummy-agenda-fn))))
       (should
@@ -4531,28 +4320,25 @@ tool error rather than tripping the internal buffer assertion."
 
 (ert-deftest org-mcp-test-tool-get-agenda-custom-file-scoping ()
   "A custom view never includes matches from files outside the allow-list."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-tagged-content))
-    (let* ((org-todo-keywords
-            '((sequence "TODO" "NEXT" "PROJECT" "|" "DONE")))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-tagged-content))
+    (let* ((org-todo-keywords '((sequence "TODO" "NEXT" "PROJECT" "|" "DONE")))
            (foreign
-            (make-temp-file
-             "foreign"
-             nil ".org" org-mcp-test--agenda-foreign-phone-content))
-           (org-agenda-custom-commands
-            '(("z" "Phone items" tags "phone"))))
+            (make-temp-file "foreign"
+                            nil
+                            ".org"
+                            org-mcp-test--agenda-foreign-phone-content))
+           (org-agenda-custom-commands '(("z" "Phone items" tags "phone"))))
       (unwind-protect
           ;; Point org-agenda-files at the foreign file too; the tool
           ;; must still read only org-mcp-allowed-files.
           (let* ((org-agenda-files (list foreign))
-                 (result
-                  (org-mcp-test--call-get-agenda '((view . "z"))))
+                 (result (org-mcp-test--call-get-agenda '((view . "z"))))
                  (blocks (alist-get 'blocks result))
                  (items (alist-get 'items (aref blocks 0)))
                  (titles
                   (mapcar
-                   (lambda (i) (alist-get 'title i))
-                   (append items nil))))
+                   (lambda (i) (alist-get 'title i)) (append items nil))))
             (should-not (member "Foreign phone" titles))
             (should (member "Phone Bob" titles)))
         (delete-file foreign)))))
@@ -4563,8 +4349,8 @@ Pins the week-view contract: with the week starting on Monday, a view
 anchored on Sunday 2026-04-26 reports `start_day' as the preceding
 Monday 2026-04-20.  `org-agenda-start-on-weekday' is pinned so the week
 boundary is deterministic."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((org-agenda-start-on-weekday 1)
            (result
             (org-mcp-test--call-get-agenda
@@ -4585,8 +4371,8 @@ view anchored on 2026-04-26 reports `start_day' as the first of the
 month and covers all of April -- including the April 3 task that
 precedes the reference day -- while excluding the May 10 task that a
 rolling 30-day window from the 26th would wrongly include."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-month-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-month-content))
     (let* ((result
             (org-mcp-test--call-get-agenda
              '((view . "month") (date . "2026-04-26"))))
@@ -4602,8 +4388,8 @@ rolling 30-day window from the 26th would wrongly include."
 
 (ert-deftest org-mcp-test-tool-get-agenda-view-case-insensitive ()
   "Test org-get-agenda accepts mixed-case view name."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((result
             (org-mcp-test--call-get-agenda
              '((view . "DaY") (date . "2026-04-26"))))
@@ -4612,16 +4398,15 @@ rolling 30-day window from the 26th would wrongly include."
 
 (ert-deftest org-mcp-test-tool-get-agenda-no-existing-files ()
   "Test org-get-agenda errors when no allowed files exist on disk."
-  (let ((org-mcp-allowed-files
-         '("/no/such/org-mcp-agenda-test-file.org")))
+  (let ((org-mcp-allowed-files '("/no/such/org-mcp-agenda-test-file.org")))
     (org-mcp-test--with-enabled
       (org-mcp-test--get-agenda-expecting-error
        '((view . "day") (date . "2026-04-26"))))))
 
 (ert-deftest org-mcp-test-tool-get-agenda-bad-view ()
   "Test org-get-agenda errors on invalid view."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (org-mcp-test--get-agenda-expecting-error
      '((view . "fortnight") (date . "2026-04-26")))))
 
@@ -4630,8 +4415,8 @@ rolling 30-day window from the 26th would wrongly include."
 Pins the documented default-date contract: omitting `date' returns the
 literal string \"today\" in the JSON `date' field and still renders an
 agenda."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((result (org-mcp-test--call-get-agenda '((view . "day"))))
            (agenda (alist-get 'agenda result))
            (view (alist-get 'view result))
@@ -4646,8 +4431,8 @@ agenda."
 Pins the default-date contract for the week span, completing the
 day/week/month matrix: omitting `date' returns the literal string
 \"today\" in the JSON `date' field and still renders an agenda."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((result (org-mcp-test--call-get-agenda '((view . "week"))))
            (agenda (alist-get 'agenda result))
            (view (alist-get 'view result))
@@ -4657,8 +4442,7 @@ day/week/month matrix: omitting `date' returns the literal string
       (should (stringp agenda))
       (should (> (length agenda) 0)))))
 
-(ert-deftest org-mcp-test-tool-get-agenda-ignores-org-agenda-start-day
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-ignores-org-agenda-start-day ()
   "Test org-get-agenda day view ignores a non-nil `org-agenda-start-day'.
 Pins the omitted-`date' contract under scope isolation: when `date' is
 omitted the day view anchors on today regardless of the user's global
@@ -4669,14 +4453,12 @@ the day-view path resolves today via `org-today', which `current-time'
 stubbing does not reach -- and `org-agenda-start-day' is set to a
 different day to prove the global does not leak into the resolved
 `start_day'."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (cl-letf (((symbol-function 'org-today)
-               (lambda ()
-                 (calendar-absolute-from-gregorian '(6 1 2026)))))
+               (lambda () (calendar-absolute-from-gregorian '(6 1 2026)))))
       (let* ((org-agenda-start-day "2026-06-10")
-             (result
-              (org-mcp-test--call-get-agenda '((view . "day"))))
+             (result (org-mcp-test--call-get-agenda '((view . "day"))))
              (view (alist-get 'view result))
              (date (alist-get 'date result))
              (start-day (alist-get 'start_day result)))
@@ -4691,8 +4473,8 @@ passed through to `org-agenda-list' as its start day unchanged and
 echoed back verbatim in the response.  `org-agenda-list' is stubbed so
 the test does not depend on how the installed Org version resolves
 unrecognized input -- resolution org-mcp deliberately delegates to Org."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let (forwarded-start-day)
       (cl-letf (((symbol-function 'org-agenda-list)
                  (lambda (&optional _arg start-day &rest _)
@@ -4702,8 +4484,7 @@ unrecognized input -- resolution org-mcp deliberately delegates to Org."
                      (insert "stub agenda body\n")
                      (set
                       (make-local-variable 'org-starting-day)
-                      (calendar-absolute-from-gregorian
-                       '(6 1 2026)))))))
+                      (calendar-absolute-from-gregorian '(6 1 2026)))))))
         (let* ((result
                 (org-mcp-test--call-get-agenda
                  '((view . "day") (date . "notadate"))))
@@ -4723,12 +4504,11 @@ back verbatim.  `org-read-date' is stubbed so the test does not depend
 on how the installed Org version resolves unrecognized input -- which
 org-mcp deliberately delegates to Org -- and `start_day' is not
 asserted."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let (forwarded-date)
       (cl-letf (((symbol-function 'org-read-date)
-                 (lambda (&optional
-                          _with-time _to-time from-string &rest _)
+                 (lambda (&optional _with-time _to-time from-string &rest _)
                    (setq forwarded-date from-string)
                    (encode-time (list 0 0 12 1 6 2026 nil -1 nil)))))
         (let* ((result
@@ -4746,14 +4526,13 @@ asserted."
   "Test org-get-agenda rejects an empty or whitespace-only date.
 Pins that a blank `date' is a validation error rather than being
 silently treated as omitted: clients must omit the key to get today."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (dolist (blank-date '("" " " "\u00A0"))
       (org-mcp-test--get-agenda-expecting-error
        `((view . "day") (date . ,blank-date))))))
 
-(ert-deftest org-mcp-test-tool-get-agenda-ignores-other-agenda-files
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-ignores-other-agenda-files ()
   "Test org-get-agenda ignores the variable `org-agenda-files'.
 Pins the scope-isolation contract: the agenda is built only from
 `org-mcp-allowed-files', so a task in a file listed in the variable
@@ -4768,9 +4547,7 @@ result, while the allowed file's task still appears."
       (should (string-match "Test agenda line" agenda))
       (should-not (string-match "On reference day" agenda)))))
 
-(ert-deftest
-    org-mcp-test-tool-get-agenda-ignores-file-restriction-lock
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-ignores-file-restriction-lock ()
   "Test org-get-agenda ignores an active agenda file restriction lock.
 Pins the scope-isolation contract against
 `org-agenda-set-restriction-lock': when the user has locked the agenda
@@ -4787,8 +4564,7 @@ restriction."
           (let* ((foreign-truename (file-truename foreign-file))
                  (org-agenda-restrict t)
                  (org-agenda-overriding-restriction 'file))
-            (put
-             'org-agenda-files 'org-restrict (list foreign-truename))
+            (put 'org-agenda-files 'org-restrict (list foreign-truename))
             (let* ((result
                     (org-mcp-test--call-get-agenda
                      '((view . "day") (date . "2026-04-26"))))
@@ -4801,9 +4577,7 @@ restriction."
                 (list foreign-truename)))))
         (put 'org-agenda-files 'org-restrict saved-restrict)))))
 
-(ert-deftest
-    org-mcp-test-tool-get-agenda-ignores-subtree-restriction-lock
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-ignores-subtree-restriction-lock ()
   "Test org-get-agenda ignores an active agenda subtree restriction lock.
 Pins that a subtree lock on an allowed file does not narrow the tool's
 agenda: `org-agenda-list' narrows scanning to
@@ -4811,8 +4585,8 @@ agenda: `org-agenda-list' narrows scanning to
 buffer is `org-agenda-restrict', so without isolating that state the
 tool would drop entries outside the locked subtree.  Both sibling tasks
 must appear."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-two-task-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-two-task-content))
     (let ((saved-restrict (get 'org-agenda-files 'org-restrict))
           (buf (find-file-noselect agenda-file)))
       (unwind-protect
@@ -4828,9 +4602,7 @@ must appear."
                  (org-end-of-subtree t t)
                  (point))))
             (put
-             'org-agenda-files
-             'org-restrict
-             (list (file-truename agenda-file)))
+             'org-agenda-files 'org-restrict (list (file-truename agenda-file)))
             (let* ((result
                     (org-mcp-test--call-get-agenda
                      '((view . "day") (date . "2026-04-26"))))
@@ -4866,8 +4638,8 @@ The sentinels for `org-agenda-pre-window-conf' and
 `org-agenda-contributing-files' are set after building the interactive
 agenda (whose own build overwrites them) so the assertions isolate the
 tool call's effect."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let ((org-agenda-files (list agenda-file))
           (org-agenda-sticky nil)
           (org-agenda-buffer-name "*Org Agenda*")
@@ -4887,8 +4659,7 @@ tool call's effect."
               (setq org-agenda-pre-window-conf 'sentinel)
               (setq org-agenda-contributing-files 'sentinel)
               (mcp-server-lib-ert-call-tool
-               "org-get-agenda"
-               '((view . "day") (date . "2026-04-26")))
+               "org-get-agenda" '((view . "day") (date . "2026-04-26")))
               (should (cl-every #'marker-buffer markers))
               (should (string= org-agenda-buffer-name "*Org Agenda*"))
               (should (eq org-agenda-buffer agenda-buffer))
@@ -4898,17 +4669,15 @@ tool call's effect."
         (when-let* ((buf (get-buffer org-agenda-buffer-name)))
           (kill-buffer buf))))))
 
-(ert-deftest
-    org-mcp-test-tool-get-agenda-month-resolves-reference-date
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-month-resolves-reference-date ()
   "Test org-get-agenda month view snaps `start_day' to the parsed month.
 Pins that the month branch resolves the `date' string and snaps to the
 first of *that* calendar month and year -- not the fixture's April 2026
 -- so a reference day in a different month and year reports `start_day'
 as the first of the resolved month.  Exercises the `decode-time'
 month/year extraction that only the month span performs."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((result
             (org-mcp-test--call-get-agenda
              '((view . "month") (date . "2025-02-15"))))
@@ -4917,22 +4686,18 @@ month/year extraction that only the month span performs."
       (should (string= view "month"))
       (should (string= start-day "2025-02-01")))))
 
-(ert-deftest
-    org-mcp-test-tool-get-agenda-month-defaults-to-current-month
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-month-defaults-to-current-month ()
   "Test org-get-agenda month view with no `date' snaps to the current month.
 Pins the nil-`date' month branch of `org-mcp--agenda-start-day': it
 decodes `current-time' and reports `start_day' as the first of the
 current calendar month.  `current-time' is stubbed to a fixed
 mid-month instant so the assertion is deterministic and independent of
 the test host's clock and timezone."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (cl-letf (((symbol-function 'current-time)
-               (lambda ()
-                 (encode-time (list 0 0 12 15 6 2027 nil -1 nil)))))
-      (let* ((result
-              (org-mcp-test--call-get-agenda '((view . "month"))))
+               (lambda () (encode-time (list 0 0 12 15 6 2027 nil -1 nil)))))
+      (let* ((result (org-mcp-test--call-get-agenda '((view . "month"))))
              (view (alist-get 'view result))
              (start-day (alist-get 'start_day result)))
         (should (string= view "month"))
@@ -4944,8 +4709,8 @@ Pins that week alignment follows the user's
 `org-agenda-start-on-weekday': when it is nil the week is not snapped
 to a fixed weekday, so `start_day' equals the reference day itself
 rather than the preceding Monday."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let* ((org-agenda-start-on-weekday nil)
            (result
             (org-mcp-test--call-get-agenda
@@ -4961,16 +4726,14 @@ Pins the scope-isolation contract against directory expansion: a
 directory in `org-mcp-allowed-files' must not reach `org-agenda-list',
 which would expand it into every contained Org file and leak tasks
 from outside the allow-list into the result."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let ((foreign-dir (make-temp-file "org-mcp-agenda-dir" t)))
       (unwind-protect
           (progn
-            (with-temp-file (expand-file-name "foreign.org"
-                                              foreign-dir)
+            (with-temp-file (expand-file-name "foreign.org" foreign-dir)
               (insert org-mcp-test--agenda-month-content))
-            (let* ((org-mcp-allowed-files
-                    (list agenda-file foreign-dir))
+            (let* ((org-mcp-allowed-files (list agenda-file foreign-dir))
                    (result
                     (org-mcp-test--call-get-agenda
                      '((view . "day") (date . "2026-04-26"))))
@@ -4986,27 +4749,25 @@ the private agenda buffer, the tool must report an error and kill the
 buffer rather than leak it hidden.  The stub records the per-call
 buffer name it was given, so the closing assertion targets the buffer
 this call actually created rather than the base-name constant."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let ((leaked-buffer-name nil))
       (cl-letf (((symbol-function 'org-agenda-list)
                  (lambda (&rest _)
-                   (setq leaked-buffer-name
-                         org-agenda-buffer-tmp-name)
+                   (setq leaked-buffer-name org-agenda-buffer-tmp-name)
                    (get-buffer-create leaked-buffer-name)
                    (error "Simulated agenda failure"))))
         (org-mcp-test--should-get-agenda-day-error)
         (should-not (get-buffer leaked-buffer-name))))))
 
-(ert-deftest org-mcp-test-tool-get-agenda-releases-opened-file-buffers
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-releases-opened-file-buffers ()
   "Test org-get-agenda kills the file buffers it opened for the build.
 Pins the fix for the file-buffer leak: the agenda build visited allowed
 files not already open and pushed their buffers onto the user's global
 `org-agenda-new-buffers', where they lived until the user's own
 `org-agenda-exit' killed them en masse."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (let ((org-agenda-new-buffers nil))
       (org-mcp-test--call-get-agenda '((view . "day")))
       (should-not org-agenda-new-buffers)
@@ -5018,8 +4779,8 @@ Pins the guarantee that only buffers the build itself opened are
 released: a buffer already visiting an agenda file before the call
 must survive it live and unmodified, and must not be handed to
 `org-agenda-new-buffers' for the user's later agenda cleanup to kill."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
     (org-mcp-test--with-file-buffer buf agenda-file
       (let ((org-agenda-new-buffers nil))
         (org-mcp-test--call-get-agenda '((view . "day")))
@@ -5045,8 +4806,8 @@ must trigger an agenda build), then asserts the buffer visiting
 `org-agenda-new-buffers'.  Kills the buffer, discarding the
 modification, on exit."
   (declare (indent 0) (debug t))
-  `(org-mcp-test--with-temp-org-files
-       ((agenda-file org-mcp-test--agenda-basic-content))
+  `(org-mcp-test--with-temp-org-files ((agenda-file
+                                        org-mcp-test--agenda-basic-content))
      (let ((org-agenda-new-buffers nil)
            (find-file-hook
             (cons #'org-mcp-test--modify-found-file find-file-hook)))
@@ -5070,8 +4831,7 @@ cleanup."
   (org-mcp-test--asserting-modified-buffer-handoff
     (org-mcp-test--call-get-agenda '((view . "day")))))
 
-(ert-deftest org-mcp-test-tool-get-agenda-hands-off-modified-on-error
-    ()
+(ert-deftest org-mcp-test-tool-get-agenda-hands-off-modified-on-error ()
   "Test the modified-buffer handoff also runs when the build signals.
 Pins the error path of the handoff: a buffer opened and modified
 during a build that then fails must still survive the call and land
@@ -5090,10 +4850,9 @@ Pins the unique per-call private buffer name: a buffer already named
 `org-mcp--agenda-buffer-name' (a concurrent build's, or any
 coincidentally named one) must not be written into or killed by
 another call."
-  (org-mcp-test--with-temp-org-files
-      ((agenda-file org-mcp-test--agenda-basic-content))
-    (let ((preexisting
-           (get-buffer-create org-mcp--agenda-buffer-name)))
+  (org-mcp-test--with-temp-org-files ((agenda-file
+                                       org-mcp-test--agenda-basic-content))
+    (let ((preexisting (get-buffer-create org-mcp--agenda-buffer-name)))
       (unwind-protect
           (progn
             (with-current-buffer preexisting
@@ -5111,8 +4870,7 @@ another call."
 (ert-deftest org-mcp-test-file-not-in-allowed-list-returns-error ()
   "Test that reading a file not in allowed list returns an error."
   (org-mcp-test--with-temp-org-files ((allowed-file "Allowed content")
-                                      (forbidden-file
-                                       "Forbidden content"))
+                                      (forbidden-file "Forbidden content"))
     (let ((org-mcp-allowed-files (list allowed-file)))
       ;; Try to read the forbidden file
       (let ((uri (format "org://%s" forbidden-file)))
@@ -5128,8 +4886,7 @@ another call."
   (let ((test-content org-mcp-test--content-with-id-todo))
     (org-mcp-test--with-temp-org-files ((test-file test-content))
       (let ((org-todo-keywords
-             '((sequence
-                "TODO(t!)" "IN-PROGRESS(i!)" "|" "DONE(d!)"))))
+             '((sequence "TODO(t!)" "IN-PROGRESS(i!)" "|" "DONE(d!)"))))
         ;; Update TODO to IN-PROGRESS
         (org-mcp-test--update-task-to-in-progress test-file)))))
 
@@ -5140,8 +4897,7 @@ The heading keeps its ID, properties, and body, mirroring an
   (let ((test-content org-mcp-test--content-with-id-todo))
     (org-mcp-test--with-temp-org-files ((test-file test-content))
       (let ((org-todo-keywords '((sequence "TODO" "|" "DONE"))))
-        (let ((resource-uri
-               (org-mcp-test--task-with-id-uri test-file)))
+        (let ((resource-uri (org-mcp-test--task-with-id-uri test-file)))
           (org-mcp-test--update-todo-state-and-check
            resource-uri
            "TODO"
@@ -5204,14 +4960,13 @@ file byte-for-byte intact."
    "Parent"
    "blocked by .*Open child"))
 
-(ert-deftest org-mcp-test-update-todo-state-comment-heading-preserved
-    ()
+(ert-deftest org-mcp-test-update-todo-state-comment-heading-preserved ()
   "A non-blocked transition on a COMMENT heading keeps the COMMENT.
 The veto-hardening strips and restores the COMMENT around `org-todo';
 this locks that a successful transition still updates the keyword and
 leaves the COMMENT marker intact."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-comment-heading))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-comment-heading))
     (let ((org-todo-keywords '((sequence "TODO" "|" "DONE")))
           (org-log-done nil))
       (org-mcp-test--update-todo-state-and-check
@@ -5233,19 +4988,18 @@ legitimate keyword change as a blocker veto."
            (org-log-repeat 'time)
            (params
             `((uri . ,(format "org-headline://%s#Task" test-file))
-              (current_state . "TODO") (new_state . "DONE")))
+              (current_state . "TODO")
+              (new_state . "DONE")))
            (result
             (json-read-from-string
-             (mcp-server-lib-ert-call-tool
-              "org-update-todo-state" params))))
+             (mcp-server-lib-ert-call-tool "org-update-todo-state" params))))
       (should (equal (alist-get 'success result) t))
       (should (equal (alist-get 'previous_state result) "TODO"))
       (should (equal (alist-get 'new_state result) "TODO"))
       (org-mcp-test--verify-file-matches
        test-file org-mcp-test--expected-regex-repeater-reset))))
 
-(ert-deftest org-mcp-test-update-todo-state-empty-on-no-state-heading
-    ()
+(ert-deftest org-mcp-test-update-todo-state-empty-on-no-state-heading ()
   "Test that `current_state=\"\"' matches a heading with no TODO state.
 The documented contract -- pass `\"\"' to indicate the heading has
 no TODO state -- previously failed because `string='
@@ -5263,16 +5017,13 @@ before the state-match comparison."
                 (current_state . "")
                 (new_state . "TODO")))
              (result-text
-              (mcp-server-lib-ert-call-tool
-               "org-update-todo-state" params))
+              (mcp-server-lib-ert-call-tool "org-update-todo-state" params))
              (result (json-read-from-string result-text)))
         (should (equal (alist-get 'success result) t))
         (should (equal (alist-get 'previous_state result) ""))
         (should (equal (alist-get 'new_state result) "TODO"))))))
 
-(ert-deftest
-    org-mcp-test-update-todo-state-empty-on-with-state-mismatches
-    ()
+(ert-deftest org-mcp-test-update-todo-state-empty-on-with-state-mismatches ()
   "Test that `current_state=\"\"' against a TODO-bearing heading errors.
 The complement of `empty-on-no-state-heading': the comparison must
 remain strict when the heading actually has a TODO state, so a
@@ -5284,8 +5035,7 @@ mismatch."
   "Test updating TODO state using timestamp-format ID (not UUID)."
   (let ((test-content org-mcp-test--content-timestamp-id))
     (let ((org-todo-keywords '((sequence "TODO" "|" "DONE"))))
-      (org-mcp-test--with-id-setup test-file test-content
-        `("20240101T120000")
+      (org-mcp-test--with-id-setup test-file test-content `("20240101T120000")
         (let ((uri "org-id://20240101T120000"))
           (org-mcp-test--update-todo-state-and-check
            uri
@@ -5298,18 +5048,15 @@ mismatch."
   "Test TODO state update fails for invalid new state."
   (org-mcp-test--assert-update-todo-error "TODO" "INVALID-STATE"))
 
-(ert-deftest org-mcp-test-update-todo-state-non-string-current-state
-    ()
+(ert-deftest org-mcp-test-update-todo-state-non-string-current-state ()
   "Pin that non-string `current_state' is rejected at the tool boundary.
 `org-mcp--validate-string-field' fires before the internal `string='
 state-match comparison would signal `wrong-type-argument'."
-  (org-mcp-test--assert-update-todo-error
-   42 "DONE"
-   (org-mcp-test--field-non-string-regex "current_state" 42)))
+  (org-mcp-test--assert-update-todo-error 42 "DONE"
+                                          (org-mcp-test--field-non-string-regex
+                                           "current_state" 42)))
 
-(ert-deftest
-    org-mcp-test-update-todo-state-null-current-state-rejected
-    ()
+(ert-deftest org-mcp-test-update-todo-state-null-current-state-rejected ()
   "Pin that JSON null (nil) `current_state' is rejected at the tool boundary.
 Previously the validator was called with `allow-nil=t' and silently
 accepted nil, then coerced it to `\"\"' in the response: an
@@ -5317,9 +5064,9 @@ undocumented working path that happened to match no-TODO-state
 headings because `(string= nil nil)' returns t.  After dropping
 `allow-nil', nil takes the same rejection path as any other
 non-string."
-  (org-mcp-test--assert-update-todo-error
-   nil "DONE"
-   (org-mcp-test--field-non-string-regex "current_state" nil)))
+  (org-mcp-test--assert-update-todo-error nil "DONE"
+                                          (org-mcp-test--field-non-string-regex
+                                           "current_state" nil)))
 
 (ert-deftest org-mcp-test-update-todo-state-non-string-uri ()
   "Pin that non-string `uri' is rejected at the tool boundary.
@@ -5336,16 +5083,15 @@ parsing runs."
 The string-field guard runs ahead of the todo-state keyword check, so
 a non-string `new_state' fails as a plain type error rather than
 reaching `org-mcp--validate-todo-state'."
-  (org-mcp-test--assert-update-todo-error
-   "TODO" 42
-   (org-mcp-test--field-non-string-regex "new_state" 42)))
+  (org-mcp-test--assert-update-todo-error "TODO" 42
+                                          (org-mcp-test--field-non-string-regex
+                                           "new_state" 42)))
 
 (ert-deftest org-mcp-test-update-todo-state-with-open-buffer ()
   "Test TODO state update works when file is open in another buffer."
   (let ((test-content org-mcp-test--content-with-id-todo))
     (org-mcp-test--with-temp-org-files ((test-file test-content))
-      (let ((org-todo-keywords
-             '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
+      (let ((org-todo-keywords '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
         ;; Open the file in a buffer
         (org-mcp-test--with-file-buffer buffer test-file
           ;; Update TODO state while buffer is open
@@ -5354,9 +5100,7 @@ reaching `org-mcp--validate-todo-state'."
           (with-current-buffer buffer
             (goto-char (point-min))
             (should
-             (re-search-forward "^\\* IN-PROGRESS Task with ID"
-                                nil
-                                t))))))))
+             (re-search-forward "^\\* IN-PROGRESS Task with ID" nil t))))))))
 
 (defun org-mcp-test--assert-update-blocked-by-modified-buffer
     (buffer-file disk-file uri-file)
@@ -5382,37 +5126,30 @@ of, or identical to, DISK-FILE."
 
 (ert-deftest org-mcp-test-update-todo-state-with-modified-buffer ()
   "Test TODO state update fails when buffer has unsaved changes."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-simple-todo))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-simple-todo))
     (org-mcp-test--assert-update-blocked-by-modified-buffer
      test-file test-file test-file)))
 
-(ert-deftest
-    org-mcp-test-update-todo-state-modified-buffer-via-symlink
-    ()
+(ert-deftest org-mcp-test-update-todo-state-modified-buffer-via-symlink ()
   "Pin that the unsaved-changes guard matches buffers by file identity.
 The allowed entry reaches the file through a directory symlink while
 the user's buffer visits the real path, so a textual comparison of
 visited file names never matches and the tool would overwrite the
 user's unsaved changes on disk."
-  (org-mcp-test--with-symlinked-org-file
-      real-file alias-file
-      org-mcp-test--content-simple-todo
+  (org-mcp-test--with-symlinked-org-file real-file alias-file
+                                         org-mcp-test--content-simple-todo
     (org-mcp-test--assert-update-blocked-by-modified-buffer
      real-file real-file alias-file)))
 
-(ert-deftest
-    org-mcp-test-update-todo-state-refreshes-buffer-via-symlink
-    ()
+(ert-deftest org-mcp-test-update-todo-state-refreshes-buffer-via-symlink ()
   "Pin that the post-write refresh matches buffers by file identity.
 The tool writes through a symlinked allowed entry while the user's
 buffer visits the real path, so a textual comparison of visited file
 names would leave that buffer showing stale pre-write content."
-  (org-mcp-test--with-symlinked-org-file
-      real-file alias-file
-      org-mcp-test--content-with-id-todo
-    (let ((org-todo-keywords
-           '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
+  (org-mcp-test--with-symlinked-org-file real-file alias-file
+                                         org-mcp-test--content-with-id-todo
+    (let ((org-todo-keywords '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
       (org-mcp-test--with-file-buffer buffer real-file
         (org-mcp-test--update-todo-state-and-check
          (format "org-headline://%s#Task%%20with%%20ID" alias-file)
@@ -5421,12 +5158,9 @@ names would leave that buffer showing stale pre-write content."
          real-file
          org-mcp-test--expected-task-with-id-in-progress-regex)
         (org-mcp-test--verify-buffer-matches
-         buffer
-         org-mcp-test--expected-task-with-id-in-progress-regex)))))
+         buffer org-mcp-test--expected-task-with-id-in-progress-regex)))))
 
-(ert-deftest
-    org-mcp-test-update-todo-state-modified-buffer-via-hard-link
-    ()
+(ert-deftest org-mcp-test-update-todo-state-modified-buffer-via-hard-link ()
   "Pin that the unsaved-changes guard matches buffers by inode identity.
 The user's buffer visits the file through a hard link, whose truename
 differs from the allowed entry's, so truename matching alone would
@@ -5436,8 +5170,7 @@ miss the buffer's unsaved changes and the tool would overwrite them."
          (hard-file (expand-file-name "alias.org" dir)))
     (unwind-protect
         (progn
-          (write-region
-           org-mcp-test--content-simple-todo nil real-file)
+          (write-region org-mcp-test--content-simple-todo nil real-file)
           (add-name-to-file real-file hard-file)
           (let ((org-mcp-allowed-files (list real-file)))
             (org-mcp-test--with-enabled
@@ -5445,8 +5178,7 @@ miss the buffer's unsaved changes and the tool would overwrite them."
                hard-file real-file real-file))))
       (delete-directory dir t))))
 
-(ert-deftest
-    org-mcp-test-update-todo-state-modified-buffer-retargeted-symlink
+(ert-deftest org-mcp-test-update-todo-state-modified-buffer-retargeted-symlink
     ()
   "Pin that the guard matches a buffer by exact visited file name.
 The buffer visits the file through the allowed symlinked path, whose
@@ -5479,9 +5211,9 @@ comparison can still associate the buffer with the tool's path."
                 (make-symbolic-link new-dir link-dir)
                 (org-mcp-test--call-update-todo-state-expecting-error
                  alias-file
-                 (format "org-headline://%s#Original%%20Task"
-                         alias-file)
-                 "TODO" "IN-PROGRESS"
+                 (format "org-headline://%s#Original%%20Task" alias-file)
+                 "TODO"
+                 "IN-PROGRESS"
                  "has unsaved")
                 (with-current-buffer buffer
                   (should (buffer-modified-p)))))))
@@ -5501,8 +5233,7 @@ comparison can still associate the buffer with the tool's path."
 (ert-deftest org-mcp-test-update-todo-state-by-id ()
   "Test updating TODO state using org-id:// URI."
   (let ((test-content org-mcp-test--content-with-id-todo))
-    (let ((org-todo-keywords
-           '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
+    (let ((org-todo-keywords '((sequence "TODO" "IN-PROGRESS" "|" "DONE"))))
       (org-mcp-test--with-id-setup test-file test-content
         `(,org-mcp-test--content-with-id-id)
         (org-mcp-test--update-todo-state-and-check
@@ -5524,8 +5255,7 @@ regression that silently dropped the `org-id-add-location' call
 would still pass every existing ID-using test because they all
 pre-register IDs via `with-id-setup'."
   (org-mcp-test--with-id-fallback-scan t
-    (should-not
-     (org-id-find-id-file org-mcp-test--content-with-id-id))
+    (should-not (org-id-find-id-file org-mcp-test--content-with-id-id))
     (org-mcp-test--update-with-id-to-done)
     (should
      (equal
@@ -5533,9 +5263,7 @@ pre-register IDs via `with-id-setup'."
        (org-id-find-id-file org-mcp-test--content-with-id-id))
       (file-truename test-file)))))
 
-(ert-deftest
-    org-mcp-test-id-fallback-scan-skips-cache-when-tracking-off
-    ()
+(ert-deftest org-mcp-test-id-fallback-scan-skips-cache-when-tracking-off ()
   "Test DB-miss ID resolution skips the cache write when untracked.
 The gate is `org-id-track-globally' nil: users who have opted out of
 global ID tracking must not get implicit `org-id-locations' mutations
@@ -5543,12 +5271,9 @@ from MCP tool calls; the fallback scan still resolves the ID and the
 tool succeeds, but the DB stays untouched."
   (org-mcp-test--with-id-fallback-scan nil
     (org-mcp-test--update-with-id-to-done)
-    (should-not
-     (org-id-find-id-file org-mcp-test--content-with-id-id))))
+    (should-not (org-id-find-id-file org-mcp-test--content-with-id-id))))
 
-(ert-deftest
-    org-mcp-test-id-fallback-scan-tolerates-cache-write-failure
-    ()
+(ert-deftest org-mcp-test-id-fallback-scan-tolerates-cache-write-failure ()
   "Test a signal from `org-id-add-location' does not poison resolution.
 When the fallback scan finds the ID, the cache write into
 `org-id-locations' is best-effort.  A failing `org-id-add-location'
@@ -5556,8 +5281,7 @@ call (locked file, write error, broken DB) must not surface as a tool
 error, because the resolution semantically already succeeded by the
 time the cache write is attempted."
   (org-mcp-test--with-id-fallback-scan t
-    (should-not
-     (org-id-find-id-file org-mcp-test--content-with-id-id))
+    (should-not (org-id-find-id-file org-mcp-test--content-with-id-id))
     (cl-letf (((symbol-function 'org-id-add-location)
                #'org-mcp-test--signal-simulated-failure))
       (org-mcp-test--update-with-id-to-done))))
@@ -5568,8 +5292,7 @@ time the cache write is attempted."
     (org-mcp-test--with-temp-org-files ((test-file test-content))
       ;; Try to update a non-existent headline
       (let ((resource-uri
-             (format "org-headline://%s#Nonexistent%%20Task"
-                     test-file)))
+             (format "org-headline://%s#Nonexistent%%20Task" test-file)))
         (org-mcp-test--call-update-todo-state-expecting-error
          test-file resource-uri "TODO" "IN-PROGRESS")))))
 
@@ -5578,8 +5301,7 @@ time the cache write is attempted."
 A state change on a heading in a file whose own header block contains
 a malformed `:PROPERTIES:' drawer is rejected before any modification."
   (org-mcp-test--with-temp-org-files
-      ((test-file
-        org-mcp-test--content-malformed-header-with-todo-and-body))
+      ((test-file org-mcp-test--content-malformed-header-with-todo-and-body))
     (org-mcp-test--call-update-todo-state-expecting-error
      test-file
      (format "org-headline://%s#Existing%%20Heading" test-file)
@@ -5590,10 +5312,9 @@ a malformed `:PROPERTIES:' drawer is rejected before any modification."
 
 (ert-deftest org-mcp-test-add-todo-top-level ()
   "Test adding a top-level TODO item."
-  (org-mcp-test--add-new-task-and-check
-   org-mcp-test--content-empty
-   "org-headline://%s#"
-   org-mcp-test--regex-top-level-todo))
+  (org-mcp-test--add-new-task-and-check org-mcp-test--content-empty
+                                        "org-headline://%s#"
+                                        org-mcp-test--regex-top-level-todo))
 
 (ert-deftest org-mcp-test-add-todo-no-keyword ()
   "Passing an empty `todo_state' creates a headline with no keyword."
@@ -5619,16 +5340,14 @@ a malformed `:PROPERTIES:' drawer is rejected before any modification."
    (file-name-nondirectory test-file)
    org-mcp-test--regex-top-level-no-keyword-tag))
 
-(ert-deftest org-mcp-test-add-todo-top-level-trailing-slash-parent-uri
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-trailing-slash-parent-uri ()
   "Test top-level `parent_uri' with trailing `/' (no fragment).
 The README documents `org-headline://filename.org/' as the
 canonical top-level form; verify it parses as a no-fragment
 top-level reference equivalently to the bare and empty-`#' forms."
-  (org-mcp-test--add-new-task-and-check
-   org-mcp-test--content-empty
-   "org-headline://%s/"
-   org-mcp-test--regex-top-level-todo))
+  (org-mcp-test--add-new-task-and-check org-mcp-test--content-empty
+                                        "org-headline://%s/"
+                                        org-mcp-test--regex-top-level-todo))
 
 (ert-deftest
     org-mcp-test-add-todo-top-level-trailing-slash-before-empty-fragment
@@ -5644,31 +5363,25 @@ be called with an empty title.  Companion to
 `add-todo-top-level-trailing-slash-parent-uri' (slash, no `#')
 and `add-todo-child-parent-uri-trailing-slash-before-fragment'
 \(slash + populated fragment)."
-  (org-mcp-test--add-new-task-and-check
-   org-mcp-test--content-empty
-   "org-headline://%s/#"
-   org-mcp-test--regex-top-level-todo))
+  (org-mcp-test--add-new-task-and-check org-mcp-test--content-empty
+                                        "org-headline://%s/#"
+                                        org-mcp-test--regex-top-level-todo))
 
-(ert-deftest org-mcp-test-add-todo-top-level-position-start-empty-file
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-empty-file ()
   "Test position=\"start\" on an empty file behaves like default."
-  (org-mcp-test--add-new-task-and-check
-   org-mcp-test--content-empty
-   "org-headline://%s#"
-   org-mcp-test--regex-top-level-todo
-   :position "start"))
+  (org-mcp-test--add-new-task-and-check org-mcp-test--content-empty
+                                        "org-headline://%s#"
+                                        org-mcp-test--regex-top-level-todo
+                                        :position "start"))
 
-(ert-deftest org-mcp-test-add-todo-top-level-position-end-empty-file
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-position-end-empty-file ()
   "Test position=\"end\" on an empty file behaves like default."
-  (org-mcp-test--add-new-task-and-check
-   org-mcp-test--content-empty
-   "org-headline://%s#"
-   org-mcp-test--regex-top-level-todo
-   :position "end"))
+  (org-mcp-test--add-new-task-and-check org-mcp-test--content-empty
+                                        "org-headline://%s#"
+                                        org-mcp-test--regex-top-level-todo
+                                        :position "end"))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-position-end-paragraph-no-heading
+(ert-deftest org-mcp-test-add-todo-top-level-position-end-paragraph-no-heading
     ()
   "Test position=\"end\" on a heading-less file with a plain paragraph.
 The walker stops at the paragraph (it is neither blank, nor a
@@ -5685,8 +5398,7 @@ in `org-mcp--skip-file-header-element')."
    org-mcp-test--regex-top-level-paragraph-no-heading
    :position "end"))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-position-start-paragraph-no-heading
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-paragraph-no-heading
     ()
   "Test position=\"start\" on a heading-less file with a plain paragraph.
 With no top-level heading to insert before, `start' must coincide
@@ -5711,8 +5423,7 @@ the existing header content preserved verbatim."
    "org-headline://%s#"
    org-mcp-test--regex-top-level-todo-after-title-only))
 
-(ert-deftest org-mcp-test-add-todo-top-level-position-start-title-only
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-title-only ()
   "Test position=\"start\" on a header-only file (no headings).
 Exercises the `has-headline=nil' arm of
 `org-mcp--insert-top-level-heading' with a non-nil POSITION.
@@ -5725,8 +5436,7 @@ either (POSITION=nil); this one does."
    org-mcp-test--regex-top-level-todo-after-title-only
    :position "start"))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-position-start-drawer-only-at-top
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-drawer-only-at-top
     ()
   "Test position=\"start\" when file starts with `:PROPERTIES:' directly.
 With no `#+TITLE:' or other header line before the drawer, the walker
@@ -5750,9 +5460,7 @@ remain verbatim and the new heading must land with exactly one
    org-mcp-test--content-drawer-only-eof-no-newline
    org-mcp-test--regex-top-level-start-drawer-only-eof-no-newline))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-position-start-bare-headings
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-bare-headings ()
   "Pin that `start' insert handles a file whose first character is `*'.
 `validate-and-skip-file-header' returns `point-min' for a bare-headings file, so
 the heading-search regex must match at position 1; `ensure-line-start'
@@ -5779,8 +5487,7 @@ as a level-3 child of the new heading."
    org-mcp-test--content-orphan-deeper-before-top-level
    org-mcp-test--regex-top-level-start-orphan-deeper-before-top-level))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-position-start-orphan-deeper-only
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-orphan-deeper-only
     ()
   "Pin the `collapse to end' rule for a lone orphan level-3 heading.
 A `start' insert on a file whose only heading is an orphan level-3
@@ -5797,8 +5504,7 @@ half of the placement contract; the
    org-mcp-test--content-orphan-deeper-only
    org-mcp-test--regex-top-level-start-orphan-deeper-only))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-position-start-stacks-newest-first
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-stacks-newest-first
     ()
   "Test that consecutive position=\"start\" inserts stack newest-first.
 Two sequential `org-add-todo' calls with `position=\"start\"' must
@@ -5857,9 +5563,7 @@ paragraph would silently become the new heading's section body."
    "New Task"
    '("work")))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-position-start-after-stray-end
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-after-stray-end ()
   "Test position=\"start\" treats a bare `:END:' as ordinary content.
 A `:END:' line with no preceding drawer opener is paragraph text in
 Org's grammar, not a drawer opener.  The walker must classify it as
@@ -5901,9 +5605,7 @@ drawer."
    org-mcp-test--content-file-with-properties-after-blank-line
    org-mcp-test--regex-top-level-start-after-properties-blank-line))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-position-start-with-header
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-position-start-with-header ()
   "Test position=\"start\" at top level adds after #+TITLE before first heading."
   (org-mcp-test--add-todo-top-level-start-and-check
    org-mcp-test--content-nested-siblings
@@ -5935,8 +5637,7 @@ The bare `org-todo' in `org-add-todo' is silently vetoed by
 `org-blocker-hook' for a done initial state under an ORDERED parent
 whose earlier sibling is still open, so the tool must error rather
 than leave a keyword-less heading and report success."
-  (let ((org-blocker-hook
-         '(org-block-todo-from-children-or-siblings-or-parent))
+  (let ((org-blocker-hook '(org-block-todo-from-children-or-siblings-or-parent))
         (org-enforce-todo-dependencies t))
     (org-mcp-test--call-add-todo-expecting-error
      org-mcp-test--content-ordered-parent
@@ -5974,8 +5675,7 @@ because neither alternation matches the whole string."
 
 (ert-deftest org-mcp-test-add-todo-embedded-newline-title ()
   "Test that adding TODO with embedded newline in title throws error."
-  (org-mcp-test--assert-add-todo-invalid-title
-   "First Line\nSecond Line"))
+  (org-mcp-test--assert-add-todo-invalid-title "First Line\nSecond Line"))
 
 (ert-deftest org-mcp-test-add-todo-non-string-title ()
   "Pin that non-string `title' is rejected at the tool boundary.
@@ -6050,9 +5750,7 @@ keyword-constrained."
    org-mcp-test--content-nested-siblings
    org-mcp-test--regex-child-under-parent))
 
-(ert-deftest
-    org-mcp-test-add-todo-leading-source-block-with-drawer-syntax
-    ()
+(ert-deftest org-mcp-test-add-todo-leading-source-block-with-drawer-syntax ()
   "Walker treats `#+BEGIN_SRC' / `#+END_SRC' as a single bounded element.
 A `:LOGBOOK:'-looking line inside a leading source block is literal
 source content, not a real drawer.  Without block-pair awareness the
@@ -6071,8 +5769,7 @@ verifying the source block is preserved verbatim."
    (file-name-nondirectory test-file)
    org-mcp-test--regex-child-after-leading-source-block))
 
-(ert-deftest org-mcp-test-add-todo-leading-source-block-unterminated
-    ()
+(ert-deftest org-mcp-test-add-todo-leading-source-block-unterminated ()
   "Walker errors on an unterminated `#+BEGIN_*' block in the file header.
 A `#+BEGIN_SRC' opener with no matching `#+END_SRC' before end of
 buffer is malformed.  Locks symmetric error handling between
@@ -6089,9 +5786,7 @@ terminated."
    nil
    (format "org-headline://%s#Real%%20Heading" test-file)))
 
-(ert-deftest
-    org-mcp-test-add-todo-leading-dynamic-block-with-drawer-syntax
-    ()
+(ert-deftest org-mcp-test-add-todo-leading-dynamic-block-with-drawer-syntax ()
   "Walker treats `#+BEGIN:' / `#+END:' dynamic blocks as bounded elements.
 Org has two block syntaxes: named blocks (`#+BEGIN_SRC' /
 `#+END_SRC') and dynamic blocks (`#+BEGIN: clocktable' / `#+END:',
@@ -6152,8 +5847,7 @@ conventions."
    (file-name-nondirectory test-file)
    org-mcp-test--regex-child-under-parent))
 
-(defun org-mcp-test--assert-add-todo-error-message
-    (parent-uri expected-substr)
+(defun org-mcp-test--assert-add-todo-error-message (parent-uri expected-substr)
   "Call `org-add-todo' on an empty file and assert the tool error message.
 PARENT-URI is the parent_uri value to pass through the wire-protocol
 boundary.  EXPECTED-SUBSTR is a literal substring of the expected
@@ -6166,9 +5860,8 @@ that previously surfaced as a misleading downstream error."
       (regexp-quote expected-substr)
       (org-mcp-test--tool-call-error-message
        "org-add-todo"
-       (org-mcp-test--build-add-todo-params
-        "Task" "TODO" nil nil parent-uri
-        nil))))))
+       (org-mcp-test--build-add-todo-params "Task" "TODO" nil nil parent-uri
+                                            nil))))))
 
 (ert-deftest org-mcp-test-add-todo-bare-org-id-parent-uri-rejected ()
   "Bare `org-id://' parent_uri is rejected at the validation boundary.
@@ -6179,9 +5872,7 @@ no-meaningful-content lookup would surface."
   (org-mcp-test--assert-add-todo-error-message
    "org-id://" "Invalid resource URI format: org-id://"))
 
-(ert-deftest
-    org-mcp-test-add-todo-bare-org-headline-parent-uri-rejected
-    ()
+(ert-deftest org-mcp-test-add-todo-bare-org-headline-parent-uri-rejected ()
   "Bare `org-headline://' parent_uri is rejected at the validation boundary.
 A bare prefix carries no filename, so it cannot identify a parent.
 This locks the error class as the URI-format validation error rather
@@ -6190,9 +5881,7 @@ through `org-mcp--validate-file-access'."
   (org-mcp-test--assert-add-todo-error-message
    "org-headline://" "Invalid resource URI format: org-headline://"))
 
-(ert-deftest
-    org-mcp-test-add-todo-whitespace-org-id-parent-uri-rejected
-    ()
+(ert-deftest org-mcp-test-add-todo-whitespace-org-id-parent-uri-rejected ()
   "Whitespace-only `org-id://' parent_uri is rejected at the dispatch boundary.
 The suffix after the prefix carries no meaningful content -- semantically
 the same as a bare prefix -- so the dispatch boundary must classify it
@@ -6201,9 +5890,7 @@ as a URI-format error, not let it fall through to a downstream
   (org-mcp-test--assert-add-todo-error-message
    "org-id://   " "Invalid resource URI format: org-id://   "))
 
-(ert-deftest
-    org-mcp-test-add-todo-nbsp-org-headline-parent-uri-rejected
-    ()
+(ert-deftest org-mcp-test-add-todo-nbsp-org-headline-parent-uri-rejected ()
   "NBSP-only `org-headline://' parent_uri is rejected at the dispatch boundary.
 NBSP (U+00A0) carries no meaningful content for a URI suffix.  A
 `string-blank-p' check matches only `[ \\t\\n\\r]' and would let an
@@ -6215,8 +5902,7 @@ used."
    "org-headline://\u00A0"
    "Invalid resource URI format: org-headline://\u00A0"))
 
-(ert-deftest org-mcp-test-add-todo-doubly-prefixed-parent-uri-rejected
-    ()
+(ert-deftest org-mcp-test-add-todo-doubly-prefixed-parent-uri-rejected ()
   "Doubly-prefixed `org-id://org-headline://...' parent_uri is rejected.
 A suffix that itself contains another URI scheme separator
 indicates a doubly-prefixed (pasted-twice) URI rather than an ID
@@ -6295,9 +5981,7 @@ independent of helper shape -- a regression that tightened
 test, since none of them put nil on the wire."
   (org-mcp-test--assert-add-todo-wire-null-accepted 'position))
 
-(ert-deftest
-    org-mcp-test-add-todo-position-nil-with-after-uri-wire-accepted
-    ()
+(ert-deftest org-mcp-test-add-todo-position-nil-with-after-uri-wire-accepted ()
   "JSON `null' for `position' must not trip the mutex with `after_uri'.
 The position/after_uri mutex must read JSON `null' as equivalent
 to omitting the key, so `{\"position\": null, \"after_uri\":
@@ -6325,15 +6009,12 @@ raw `position' value (including wire null) would fail here."
              (cons 'tags '("work"))
              (cons 'body nil)
              (cons
-              'parent_uri
-              (format "org-headline://%s#Parent%%20Task" test-file))
+              'parent_uri (format "org-headline://%s#Parent%%20Task" test-file))
              (cons 'after_uri org-mcp-test--content-with-id-uri)
              (cons 'position nil)))
            (result (org-mcp-test--add-todo-result params)))
       (org-mcp-test--assert-add-todo-result-shape
-       result
-       "New Task After Second"
-       (file-name-nondirectory test-file))
+       result "New Task After Second" (file-name-nondirectory test-file))
       (org-mcp-test--verify-file-matches
        test-file org-mcp-test--regex-todo-after-second-child))))
 
@@ -6346,8 +6027,7 @@ This tests the bug where the second child was created at level 4 instead of leve
    "TODO"
    '("work")
    nil ; no body
-   (format "org-headline://%s#Top%%20Level/Review%%20the%%20package"
-           test-file)
+   (format "org-headline://%s#Top%%20Level/Review%%20the%%20package" test-file)
    (file-name-nondirectory test-file)
    org-mcp-test--regex-second-child-same-level))
 
@@ -6361,8 +6041,7 @@ at `point-max', also locking the no-body EOF path."
   (org-mcp-test--add-review-after-sibling
    nil org-mcp-test--regex-after-sibling-level3))
 
-(ert-deftest
-    org-mcp-test-add-todo-after-uri-eof-no-trailing-newline-with-body
+(ert-deftest org-mcp-test-add-todo-after-uri-eof-no-trailing-newline-with-body
     ()
   "Test body insert after_uri at parent's last child at EOF with no `\\n'.
 The fixture's parent (`Review the package') is the file's last
@@ -6388,9 +6067,7 @@ is the buffer's last char."
    (file-name-nondirectory test-file)
    org-mcp-test--regex-todo-with-body))
 
-(ert-deftest
-    org-mcp-test-add-todo-with-body-containing-deeper-headline
-    ()
+(ert-deftest org-mcp-test-add-todo-with-body-containing-deeper-headline ()
   "Test that `:ID:' lands on the new heading, not a deeper headline.
 The deeper headline is inside the body.
 `org-mcp--validate-body-no-headlines' deliberately allows headlines
@@ -6410,8 +6087,7 @@ that entry's URI instead of the new heading's."
    (file-name-nondirectory test-file)
    org-mcp-test--regex-todo-with-body-containing-deeper-heading))
 
-(ert-deftest org-mcp-test-add-todo-empty-body-no-spurious-blank-lines
-    ()
+(ert-deftest org-mcp-test-add-todo-empty-body-no-spurious-blank-lines ()
   "Test that `body=\"\"' produces the same file as `body=nil'.
 Empty string is a valid `body' value (the validator accepts both
 nil and \"\" because `allow-nil=t'), but the body-insertion block
@@ -6421,13 +6097,9 @@ that also fires -- yielding two unwanted blank lines after the
 new heading.  Locks the normalization fix that collapses an empty
 `body' to nil before the insertion block runs."
   (org-mcp-test--add-todo-and-check
-   org-mcp-test--content-empty
-   "New Task"
-   "TODO"
-   '("work" "urgent")
+   org-mcp-test--content-empty "New Task" "TODO" '("work" "urgent")
    "" ; empty body — must be treated as no-body
-   (format "org-headline://%s#" test-file)
-   (file-name-nondirectory test-file)
+   (format "org-headline://%s#" test-file) (file-name-nondirectory test-file)
    (concat
     "\\`\\* TODO New Task +:.*work.*urgent.*:\n"
     org-mcp-test--regex-id-drawer
@@ -6579,8 +6251,7 @@ This is valid Org-mode syntax and should be allowed."
    :ids org-mcp-test--ids-nested-parent-and-with-id
    :after-uri org-mcp-test--content-with-id-uri))
 
-(ert-deftest
-    org-mcp-test-add-todo-after-uri-last-child-parent-followed-by-other
+(ert-deftest org-mcp-test-add-todo-after-uri-last-child-parent-followed-by-other
     ()
   "Test after_uri at parent's last child with following top-level heading.
 The matched sibling is the parent's last (and only) child; the parent
@@ -6603,9 +6274,8 @@ no-after_uri call site through `org-mcp--position-for-new-child'."
    :tag-alist '("work")
    :ids `(,org-mcp-test--content-parent-single-child-then-other-top-id)
    :after-uri
-   (format
-    "org-id://%s"
-    org-mcp-test--content-parent-single-child-then-other-top-id)))
+   (format "org-id://%s"
+           org-mcp-test--content-parent-single-child-then-other-top-id)))
 
 (ert-deftest org-mcp-test-add-todo-after-uri-not-sibling ()
   "Test error when `after_uri's referent is not a child of `parent_uri'.
@@ -6616,13 +6286,11 @@ the file must be left unchanged."
   (org-mcp-test--assert-add-todo-after-uri-rejected
    org-mcp-test--content-two-parents-one-with-id-child
    "Childless%20Parent"
-   (format "org-id://%s"
-           org-mcp-test--content-two-parents-one-with-id-child-id)
+   (format "org-id://%s" org-mcp-test--content-two-parents-one-with-id-child-id)
    `(,org-mcp-test--content-two-parents-one-with-id-child-id)
    "not found under parent"))
 
-(ert-deftest org-mcp-test-add-todo-after-uri-id-among-children-misses
-    ()
+(ert-deftest org-mcp-test-add-todo-after-uri-id-among-children-misses ()
   "Test error when parent has children but none has the requested ID.
 Targets `Parent Task' in the nested-siblings fixture, which has three
 children.  The after_uri is an `org-id://' URI with a UUID that does
@@ -6644,10 +6312,11 @@ The walker only accepts `org-id://{uuid}' as a sibling reference; any
 other URI scheme is rejected at validation time, before the sibling
 lookup runs."
   (org-mcp-test--assert-add-todo-after-uri-rejected
-   org-mcp-test--content-nested-siblings "Parent%20Task"
-   (format "org-headline://%s#Parent%%20Task/Second%%20Child"
-           test-file)
-   nil "is not org-id://"))
+   org-mcp-test--content-nested-siblings
+   "Parent%20Task"
+   (format "org-headline://%s#Parent%%20Task/Second%%20Child" test-file)
+   nil
+   "is not org-id://"))
 
 (ert-deftest org-mcp-test-add-todo-after-uri-empty-id-after-prefix ()
   "Test that a bare `org-id://' (scheme prefix, empty UUID) is rejected.
@@ -6661,9 +6330,7 @@ let it fall through to sibling lookup."
    nil
    "is not org-id://"))
 
-(ert-deftest
-    org-mcp-test-add-todo-after-uri-whitespace-uuid-after-prefix
-    ()
+(ert-deftest org-mcp-test-add-todo-after-uri-whitespace-uuid-after-prefix ()
   "Test that `org-id://' followed by a whitespace-only UUID is rejected.
 The whole-URI whitespace guard catches `\"   \"' but not
 `\"org-id://   \"' -- the extracted UUID is non-empty and slips
@@ -6698,10 +6365,11 @@ ID never matches there; the boundary must reject the input with
 the `refers to parent_uri itself' discriminator rather than fall
 through to the sibling-lookup path."
   (org-mcp-test--assert-add-todo-after-uri-rejected
-   org-mcp-test--content-nested-siblings "Parent%20Task"
-   (format "org-id://%s"
-           org-mcp-test--content-nested-siblings-parent-id)
-   nil "refers to parent_uri itself"))
+   org-mcp-test--content-nested-siblings
+   "Parent%20Task"
+   (format "org-id://%s" org-mcp-test--content-nested-siblings-parent-id)
+   nil
+   "refers to parent_uri itself"))
 
 (ert-deftest org-mcp-test-add-todo-after-uri-top-level-parent ()
   "Test rejection when `after_uri' is paired with a top-level `parent_uri'.
@@ -6715,10 +6383,11 @@ after-sibling placement.  Uses the fixture parent's own `:ID:'
 as the after_uri value to confirm the parent-shape check fires
 before the ID lookup, independent of whether the ID exists."
   (org-mcp-test--assert-add-todo-after-uri-rejected
-   org-mcp-test--content-nested-siblings ""
-   (format "org-id://%s"
-           org-mcp-test--content-nested-siblings-parent-id)
-   nil "top-level"))
+   org-mcp-test--content-nested-siblings
+   ""
+   (format "org-id://%s" org-mcp-test--content-nested-siblings-parent-id)
+   nil
+   "top-level"))
 
 (ert-deftest org-mcp-test-add-todo-after-uri-equals-ancestor-id ()
   "Test parent-self `after_uri' check uses the parent's own `:ID:'.
@@ -6831,9 +6500,7 @@ like any other unrecognized value."
    :position "\u00A0"
    :error-message-regex "Field position must be one of"))
 
-(ert-deftest
-    org-mcp-test-add-todo-invalid-position-empty-with-after-uri
-    ()
+(ert-deftest org-mcp-test-add-todo-invalid-position-empty-with-after-uri ()
   "Test ordering: empty `position' beats the mutex when `after_uri' is set.
 With `position=\"\"' AND a valid `after_uri', two validation rules
 could fire: the per-field rejection from `org-mcp--validate-position'
@@ -6866,8 +6533,7 @@ per-field-first contract for the parent-self cross-field check."
    nil
    (format "org-headline://%s#Parent%%20Task" test-file)
    :after-uri
-   (format "org-id://%s"
-           org-mcp-test--content-nested-siblings-parent-id)
+   (format "org-id://%s" org-mcp-test--content-nested-siblings-parent-id)
    :position ""
    :ids
    (list org-mcp-test--content-nested-siblings-parent-id)
@@ -6906,8 +6572,7 @@ comparison would signal `wrong-type-argument'."
 `string-empty-p' call would signal `wrong-type-argument'."
   (org-mcp-test--assert-add-todo-non-string-after-uri 42))
 
-(ert-deftest org-mcp-test-add-todo-top-level-unterminated-drawer-start
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-unterminated-drawer-start ()
   "Test that position=\"start\" rejects an unterminated file-level drawer."
   (org-mcp-test--call-add-todo-expecting-error
    org-mcp-test--content-file-with-unterminated-drawer
@@ -6918,8 +6583,7 @@ comparison would signal `wrong-type-argument'."
    (format "org-headline://%s#" test-file)
    :position "start"))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-unterminated-logbook-names-keyword
+(ert-deftest org-mcp-test-add-todo-top-level-unterminated-logbook-names-keyword
     ()
   "Pin the walker's keyword-agnostic contract on a well-known keyword.
 An unterminated file-level `:LOGBOOK:' surfaces `:LOGBOOK:' in the
@@ -6977,8 +6641,7 @@ distinguish `[-_[:alnum:]]+' from a narrower `[[:alpha:]]+'."
    :position "start"
    :error-message-regex ":MY-DRAWER_1:"))
 
-(ert-deftest org-mcp-test-add-todo-top-level-eof-unterminated-drawer
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-eof-unterminated-drawer ()
   "Test eobp-exit drawer error uses the `Unterminated' wording.
 A drawer body that runs to end of file (no heading line, no `:END:')
 exits the walker's body-scan loop via `eobp', not via the heading
@@ -6995,8 +6658,7 @@ case (which uses the `Heading line inside' wording)."
    :position "start"
    :error-message-regex "Unterminated :PROPERTIES: drawer"))
 
-(ert-deftest org-mcp-test-add-todo-top-level-heading-in-drawer-start
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-heading-in-drawer-start ()
   "Pin that position=\"start\" rejects a heading inside a file-level drawer.
 Org's parser never recognizes a `:PROPERTIES:' drawer that contains a
 heading line; the header-skip walker matches that behaviour and errors
@@ -7029,9 +6691,7 @@ Locks in correct handling for a previously corruption-prone case."
    org-mcp-test--regex-top-level-start-after-end-typo
    :position "start"))
 
-(ert-deftest
-    org-mcp-test-add-todo-top-level-properties-opener-stray-text
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-properties-opener-stray-text ()
   "Test position=\"start\" treats only a bare `:PROPERTIES:' as a drawer opener.
 `org-element-parse-buffer' parses `:PROPERTIES: stray text\\n:END:\\n' as a
 `paragraph' (Org's drawer-opener grammar requires the line to end at the
@@ -7051,8 +6711,7 @@ than absorbing it into the new heading's body."
    org-mcp-test--regex-top-level-start-after-properties-stray
    :position "start"))
 
-(ert-deftest org-mcp-test-add-todo-top-level-unterminated-drawer-end
-    ()
+(ert-deftest org-mcp-test-add-todo-top-level-unterminated-drawer-end ()
   "Test that position=\"end\" also rejects an unterminated file-level drawer."
   (org-mcp-test--call-add-todo-expecting-error
    org-mcp-test--content-file-with-unterminated-drawer
@@ -7063,8 +6722,7 @@ than absorbing it into the new heading's body."
    (format "org-headline://%s#" test-file)
    :position "end"))
 
-(ert-deftest org-mcp-test-add-todo-parent-insert-unterminated-drawer
-    ()
+(ert-deftest org-mcp-test-add-todo-parent-insert-unterminated-drawer ()
   "Test parent-specified insert validates the file header.
 A child insert under a heading in a file whose own header block
 contains a malformed `:PROPERTIES:' drawer is rejected with the
@@ -7079,9 +6737,7 @@ per-call-path one."
    nil
    (format "org-headline://%s#Existing%%20Heading" test-file)))
 
-(ert-deftest
-    org-mcp-test-add-todo-parent-insert-unterminated-drawer-start
-    ()
+(ert-deftest org-mcp-test-add-todo-parent-insert-unterminated-drawer-start ()
   "Test child insert with `position=\"start\"' validates the file header.
 Companion to `add-todo-parent-insert-unterminated-drawer' (which
 exercises the default-position routing): pins that file-header
@@ -7098,8 +6754,7 @@ present for top-level inserts."
    (format "org-headline://%s#Existing%%20Heading" test-file)
    :position "start"))
 
-(ert-deftest org-mcp-test-add-todo-position-start-after-all-metadata
-    ()
+(ert-deftest org-mcp-test-add-todo-position-start-after-all-metadata ()
   "Test position=\"start\" with all metadata categories present.
 The parent has a planning line, a property drawer, a logbook drawer,
 and a plain-text body, plus one existing child.  Locks the documented
@@ -7116,9 +6771,7 @@ belonging to the parent, flush against the first existing child."
    org-mcp-test--regex-child-at-start-after-all-metadata
    :position "start"))
 
-(ert-deftest
-    org-mcp-test-add-todo-position-start-parent-body-no-children
-    ()
+(ert-deftest org-mcp-test-add-todo-position-start-parent-body-no-children ()
   "Test position=\"start\" on a parent with body but no children."
   (org-mcp-test--add-todo-and-check
    org-mcp-test--content-parent-with-body-no-children
@@ -7131,8 +6784,7 @@ belonging to the parent, flush against the first existing child."
    org-mcp-test--regex-child-at-start-no-children
    :position "start"))
 
-(ert-deftest org-mcp-test-add-todo-position-start-parent-drawer-only
-    ()
+(ert-deftest org-mcp-test-add-todo-position-start-parent-drawer-only ()
   "Test position=\"start\" on a parent with only a property drawer.
 Parent has neither body nor children, only a `:PROPERTIES:' drawer.
 Locks in that `org-mcp--position-for-new-child' falls through the
@@ -7157,8 +6809,7 @@ the property drawer rather than inside it."
    "TODO"
    '("work")
    nil ; no body
-   (format "org-id://%s"
-           org-mcp-test--content-nested-siblings-parent-id)
+   (format "org-id://%s" org-mcp-test--content-nested-siblings-parent-id)
    (file-name-nondirectory test-file)
    org-mcp-test--regex-child-at-start-of-parent-pinned
    :ids org-mcp-test--ids-nested-parent-and-with-id
@@ -7199,8 +6850,7 @@ first existing child."
    :position "end"
    :pin-new-heading-uuid t))
 
-(ert-deftest org-mcp-test-add-todo-child-end-parent-followed-by-other
-    ()
+(ert-deftest org-mcp-test-add-todo-child-end-parent-followed-by-other ()
   "Test child insert avoids a spurious blank line before a following heading.
 When `org-end-of-subtree' is called from a parent that has content
 following it, point lands at the `*' of the next heading; the
@@ -7256,8 +6906,7 @@ without a trailing newline (which exercise the
    org-mcp-test--regex-top-level-end-single-newline
    :position "end"))
 
-(ert-deftest org-mcp-test-add-todo-child-end-parent-trailing-newline
-    ()
+(ert-deftest org-mcp-test-add-todo-child-end-parent-trailing-newline ()
   "Test child append into a parent body ending in `\\n' at end of file.
 Exercises `ensure-line-start''s no-op branch in the child code path:
 `org-mcp--position-for-new-child' lands point at `point-max', and
@@ -7275,8 +6924,7 @@ the same `(char-before)' = `\\n' branch from the top-level path."
    (file-name-nondirectory test-file)
    org-mcp-test--regex-child-end-single-newline))
 
-(ert-deftest
-    org-mcp-test-add-todo-child-end-parent-trailing-newline-with-body
+(ert-deftest org-mcp-test-add-todo-child-end-parent-trailing-newline-with-body
     ()
   "Test body insert via `position=\"end\"' when parent is last subtree.
 Companion to `add-todo-child-end-parent-trailing-newline' (no body)
@@ -7302,10 +6950,9 @@ must fire BEFORE URI resolution — otherwise the downstream
 \"Sibling not found\" error would surface instead.  Anchors on
 `mutually exclusive' to pin both the error class and that
 ordering."
-  (org-mcp-test--assert-add-child-position-error
-   "org-id://does-not-matter"
-   "start"
-   "mutually exclusive"))
+  (org-mcp-test--assert-add-child-position-error "org-id://does-not-matter"
+                                                 "start"
+                                                 "mutually exclusive"))
 
 (ert-deftest org-mcp-test-add-todo-position-end-with-after-uri ()
   "Test that explicit `position=\"end\"' combined with `after_uri' is rejected.
@@ -7329,12 +6976,10 @@ would be indistinguishable from a nil that defaulted to it."
    "TODO"
    '("work")
    nil
-   (format "org-id://%s"
-           org-mcp-test--content-nested-siblings-parent-id)
+   (format "org-id://%s" org-mcp-test--content-nested-siblings-parent-id)
    (file-name-nondirectory test-file)
    org-mcp-test--pattern-add-todo-parent-id-uri
-   :todo-keywords
-   '((sequence "TODO(t!)" "|" "DONE(d!)"))
+   :todo-keywords '((sequence "TODO(t!)" "|" "DONE(d!)"))
    :tag-alist '("work")
    :ids org-mcp-test--ids-nested-parent-and-with-id))
 
@@ -7345,12 +6990,7 @@ would be indistinguishable from a nil that defaulted to it."
    ["work" "@office" "@home"] ; conflicting tags
    nil (format "org-headline://%s#" test-file)
    :todo-keywords '((sequence "TODO" "|" "DONE"))
-   :tag-alist
-   '(("work" . ?w)
-     :startgroup
-     ("@office" . ?o)
-     ("@home" . ?h)
-     :endgroup)))
+   :tag-alist '(("work" . ?w) :startgroup ("@office" . ?o) ("@home" . ?h) :endgroup)))
 
 (ert-deftest org-mcp-test-add-todo-mutex-tags-valid ()
   "Test that non-conflicting tags from mutex groups are accepted."
@@ -7438,10 +7078,8 @@ a malformed `:PROPERTIES:' drawer is rejected before any modification."
    "Renamed Task"
    org-mcp-test--pattern-renamed-todo-with-tags
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
-   :tag-alist
-   '("work" "urgent" "personal")
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
+   :tag-alist '("work" "urgent" "personal")
    :expected-tags ["work" "urgent"]))
 
 (ert-deftest org-mcp-test-edit-headline-no-todo ()
@@ -7620,10 +7258,8 @@ ADD-TAGS is the `add_tags' value to send (a string or a vector)."
    nil
    org-mcp-test--regex-edit-headline-added-tag
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
-   :tag-alist
-   '("work" "urgent" "personal")
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
+   :tag-alist '("work" "urgent" "personal")
    :add-tags add-tags
    :expected-tags ["work"]))
 
@@ -7640,9 +7276,7 @@ ADD-TAGS is the `add_tags' value to send (a string or a vector)."
 Guards against a malformed `:tag:tag:' write."
   (org-mcp-test--assert-edit-headline-adds-work ["work" "work"]))
 
-(ert-deftest
-    org-mcp-test-edit-headline-add-duplicate-group-tag-collapses
-    ()
+(ert-deftest org-mcp-test-edit-headline-add-duplicate-group-tag-collapses ()
   "A repeated `add_tags' entry in a mutex group of 3+ members collapses.
 The mutual-exclusion check must run on the de-duplicated list; otherwise
 `cl-intersection' double-counts the repeat (the add-list being the shorter
@@ -7654,12 +7288,9 @@ operand) and spuriously reports the tag as mutually exclusive with itself."
    nil
    org-mcp-test--regex-edit-headline-added-home
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
    :tag-alist
-   '(:startgroup
-     ("@home" . ?h) ("@work" . ?w) ("@errand" . ?e)
-     :endgroup)
+   '(:startgroup ("@home" . ?h) ("@work" . ?w) ("@errand" . ?e) :endgroup)
    :add-tags ["@home" "@home"]
    :expected-tags ["@home"]))
 
@@ -7672,10 +7303,8 @@ operand) and spuriously reports the tag as mutually exclusive with itself."
    nil
    org-mcp-test--regex-edit-headline-removed-tag
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
-   :tag-alist
-   '("work" "urgent" "personal")
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
+   :tag-alist '("work" "urgent" "personal")
    :remove-tags ["urgent"]
    :expected-tags ["work"]))
 
@@ -7690,17 +7319,14 @@ sole local tag."
    nil
    org-mcp-test--regex-edit-headline-swapped-context
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
    :tag-alist
    '(:startgroup ("@home" . ?h) ("@office" . ?o) :endgroup)
    :add-tags ["@office"]
    :remove-tags ["@home"]
    :expected-tags ["@office"]))
 
-(ert-deftest
-    org-mcp-test-edit-headline-add-mutex-member-keeping-existing
-    ()
+(ert-deftest org-mcp-test-edit-headline-add-mutex-member-keeping-existing ()
   "Adding a group member while keeping an existing one writes both.
 Pins the documented contract that mutual-exclusion groups are not
 auto-enforced across the resulting local-tag set."
@@ -7711,8 +7337,7 @@ auto-enforced across the resulting local-tag set."
    nil
    org-mcp-test--regex-edit-headline-add-keep-context
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
    :tag-alist
    '(:startgroup ("@home" . ?h) ("@office" . ?o) :endgroup)
    :add-tags ["@office"]
@@ -7732,8 +7357,7 @@ that adds two same-group tags is rejected up front."
    '((sequence "TODO" "|" "DONE"))
    :tag-alist
    '(:startgroup ("@home" . ?h) ("@office" . ?o) :endgroup)
-   :add-tags
-   ["@home" "@office"]))
+   :add-tags ["@home" "@office"]))
 
 (ert-deftest org-mcp-test-edit-headline-returns-full-node ()
   "The returned node carries the headline's todo, priority, tags, and planning."
@@ -7748,8 +7372,7 @@ that adds two same-group tags is rejected up front."
    :expected-tags ["work"]
    :expected-scheduled "<2026-06-25 Thu>"
    :expected-deadline "<2026-07-01 Wed>"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
    :tag-alist '("work")))
 
 (ert-deftest org-mcp-test-edit-headline-title-and-tags ()
@@ -7761,10 +7384,8 @@ that adds two same-group tags is rejected up front."
    "Renamed Task"
    org-mcp-test--regex-edit-headline-title-and-tag
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
-   :tag-alist
-   '("work" "urgent" "personal")
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
+   :tag-alist '("work" "urgent" "personal")
    :add-tags ["work"]
    :expected-tags ["work"]))
 
@@ -7777,10 +7398,8 @@ that adds two same-group tags is rejected up front."
    nil
    org-mcp-test--regex-edit-headline-tags-with-id
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
-   :tag-alist
-   '("work" "urgent" "personal")
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
+   :tag-alist '("work" "urgent" "personal")
    :add-tags ["work"]
    :expected-tags ["work" "urgent"]))
 
@@ -7793,10 +7412,8 @@ that adds two same-group tags is rejected up front."
    nil
    org-mcp-test--regex-edit-headline-simple-with-id
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
-   :tag-alist
-   '("work" "urgent" "personal")
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
+   :tag-alist '("work" "urgent" "personal")
    :remove-tags ["work"]
    :expected-tags []))
 
@@ -7838,8 +7455,7 @@ that adds two same-group tags is rejected up front."
    '((sequence "TODO" "|" "DONE"))
    :add-tags ["bad tag!"]))
 
-(ert-deftest org-mcp-test-edit-headline-add-tag-with-newline-rejected
-    ()
+(ert-deftest org-mcp-test-edit-headline-add-tag-with-newline-rejected ()
   "A newline-bearing `add_tags' entry is rejected; the file is unchanged.
 Pins the whole-string charset anchoring: `org-set-tags' would otherwise
 write the newline into the tag region and split the heading line, so a
@@ -7854,9 +7470,7 @@ line-anchored charset check that admits the value would corrupt the file."
    '((sequence "TODO" "|" "DONE"))
    :add-tags ["a\nb"]))
 
-(ert-deftest
-    org-mcp-test-edit-headline-non-string-tag-element-rejected
-    ()
+(ert-deftest org-mcp-test-edit-headline-non-string-tag-element-rejected ()
   "A non-string tag array element yields a clean tool error, not a raw crash.
 Without a per-element type check the integer would reach `string-match-p'
 and surface a raw `wrong-type-argument' instead of a tool validation error."
@@ -7893,8 +7507,7 @@ and surface a raw `wrong-type-argument' instead of a tool validation error."
    nil
    org-mcp-test--regex-edit-headline-legacy-removed
    :expected-todo "TODO"
-   :todo-keywords
-   '((sequence "TODO" "|" "DONE"))
+   :todo-keywords '((sequence "TODO" "|" "DONE"))
    :tag-alist '("work" "urgent")
    :remove-tags ["legacy"]
    :expected-tags []))
@@ -7946,8 +7559,7 @@ with new multiline
 content here."
     org-mcp-test--pattern-edit-body-multiline))
 
-(ert-deftest org-mcp-test-edit-body-leaves-no-modified-visiting-buffer
-    ()
+(ert-deftest org-mcp-test-edit-body-leaves-no-modified-visiting-buffer ()
   "A successful org-edit-body leaves no modified visiting buffer to kill.
 With the target file already open in a clean buffer, the write path's
 own visiting temp buffer must be unmodified before `with-temp-buffer'
@@ -7965,9 +7577,7 @@ content here."
      nil
      org-mcp-test--content-with-id-id)))
 
-(ert-deftest
-    org-mcp-test-edit-body-error-leaves-no-modified-visiting-buffer
-    ()
+(ert-deftest org-mcp-test-edit-body-error-leaves-no-modified-visiting-buffer ()
   "A failed org-edit-body leaves no modified visiting buffer to kill.
 The tool sets up and modifies its visiting temp buffer before it
 discovers `old_body' is absent and errors; the error-path teardown must
@@ -7994,17 +7604,14 @@ the BODY-path edit-body tests do not reach."
   (org-mcp-test--asserting-edit-body-kills-no-modified-buffer
     ;; A hostile `org-mode-hook' makes the macro's setup-phase `org-mode'
     ;; signal; the tool surfaces it as a JSON-RPC error.
-    (let ((org-mode-hook
-           (list #'org-mcp-test--signal-simulated-failure)))
+    (let ((org-mode-hook (list #'org-mcp-test--signal-simulated-failure)))
       (should
        (alist-get
         'error
         (mcp-server-lib-process-jsonrpc-parsed
          (mcp-server-lib-create-tools-call-request
           "org-edit-body" nil
-          `((resource_uri
-             .
-             ,(org-mcp-test--task-with-id-uri test-file))
+          `((resource_uri . ,(org-mcp-test--task-with-id-uri test-file))
             (old_body . "Second line of content.")
             (new_body . "REPLACED")))
          mcp-server-lib-ert-server-id))))))
@@ -8078,8 +7685,7 @@ would signal `wrong-type-argument'."
   "Pin that non-string `old_body' is rejected at the tool boundary.
 `org-mcp--validate-string-field' fires before the internal `string='
 or `regexp-quote' calls would signal `wrong-type-argument'."
-  (org-mcp-test--assert-edit-body-error
-      org-mcp-test--content-nested-siblings
+  (org-mcp-test--assert-edit-body-error org-mcp-test--content-nested-siblings
     42 ; non-string old_body
     "replacement"
     nil
@@ -8089,23 +7695,19 @@ or `regexp-quote' calls would signal `wrong-type-argument'."
   "Pin that non-string `resource_uri' is rejected at the tool boundary.
 `org-mcp--validate-string-field' fires before any downstream URI
 parsing runs."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-nested-siblings
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-nested-siblings
     `(,org-mcp-test--content-with-id-id)
     (org-mcp-test--call-edit-body-expecting-error
      test-file
      42 ; non-string resource_uri
-     "anything"
-     "replacement"
+     "anything" "replacement"
      nil
      (org-mcp-test--field-non-string-regex "resource_uri" 42))))
 
 (ert-deftest org-mcp-test-edit-body-not-found ()
   "Test org-edit-body tool error when text is not found."
   (org-mcp-test--assert-edit-body-error
-      org-mcp-test--content-nested-siblings
-    "nonexistent text"
-    "replacement"))
+      org-mcp-test--content-nested-siblings "nonexistent text" "replacement"))
 
 (ert-deftest org-mcp-test-edit-body-unterminated-drawer ()
   "Test that `org-edit-body' validates the file header.
@@ -8114,8 +7716,7 @@ a malformed `:PROPERTIES:' drawer is rejected with the same validation
 error that fires for `org-add-todo', so file-header integrity is a
 guarantee for every modifying tool."
   (org-mcp-test--with-temp-org-files
-      ((test-file
-        org-mcp-test--content-malformed-header-with-todo-and-body))
+      ((test-file org-mcp-test--content-malformed-header-with-todo-and-body))
     (org-mcp-test--call-edit-body-expecting-error
      test-file
      (format "org-headline://%s#Existing%%20Heading" test-file)
@@ -8125,12 +7726,11 @@ guarantee for every modifying tool."
 
 (ert-deftest org-mcp-test-edit-body-empty ()
   "Test org-edit-body tool can add content to empty body."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-nested-siblings))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-nested-siblings))
     (let ((resource-uri
-           (format
-            "org-headline://%s#Parent%%20Task/Third%%20Child%%20%%233"
-            test-file)))
+           (format "org-headline://%s#Parent%%20Task/Third%%20Child%%20%%233"
+                   test-file)))
       (org-mcp-test--call-edit-body-and-check
        test-file
        resource-uri
@@ -8140,8 +7740,7 @@ guarantee for every modifying tool."
 
 (ert-deftest org-mcp-test-edit-body-empty-old-non-empty-body ()
   "Test error when old_body is empty but body has content."
-  (org-mcp-test--assert-edit-body-error
-      org-mcp-test--content-nested-siblings
+  (org-mcp-test--assert-edit-body-error org-mcp-test--content-nested-siblings
     "" ; Empty old_body
     "replacement"))
 
@@ -8178,8 +7777,7 @@ and before the child, leaving both drawers and the child intact."
    "Some note."
    org-mcp-test--pattern-edit-body-drawers-before-child))
 
-(ert-deftest
-    org-mcp-test-edit-body-empty-with-deeper-heading-returns-target-uri
+(ert-deftest org-mcp-test-edit-body-empty-with-deeper-heading-returns-target-uri
     ()
   "Test empty-body edit with a deeper-heading body returns target URI.
 The new content contains a deeper heading; the result is the edit
@@ -8203,8 +7801,8 @@ Child' (the parent's first child) and `org-id-get-create' attached
 a fresh `:ID:' to it, returning that URI instead of the parent's
 existing one.  Save-excursion in `tool-edit-body' now preserves
 point on the parent so its existing `:ID:' is returned."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-nested-siblings))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-nested-siblings))
     (org-mcp-test--call-edit-body-and-check
      test-file
      (format "org-headline://%s#Parent%%20Task" test-file)
@@ -8242,12 +7840,11 @@ deeper heading captures the URI and a fresh `:ID:' drawer."
 (ert-deftest org-mcp-test-edit-body-reject-higher-level-headline ()
   "Test org-edit-body rejects new_body with higher-level headline.
 When editing a level 2 node, level 1 headlines should be rejected."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-nested-siblings))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-nested-siblings))
     (org-mcp-test--call-edit-body-expecting-error
      test-file
-     (format "org-headline://%s#Parent%%20Task/Second%%20Child"
-             test-file)
+     (format "org-headline://%s#Parent%%20Task/Second%%20Child" test-file)
      "Second child content."
      "New text
 * Top level heading"
@@ -8308,8 +7905,7 @@ absent, and the source still holds the subtree."
      (should-not (find-buffer-visiting default-archive-file))
      (should-not (file-exists-p default-archive-file))
      (org-mcp-test--verify-file-matches
-      test-file
-      org-mcp-test--expected-archive-simple-unchanged-source-regex)))
+      test-file org-mcp-test--expected-archive-simple-unchanged-source-regex)))
 
 (defmacro org-mcp-test--should-archive-moved (archive-file-regex)
   "Assert the source was emptied and the archive holds the moved entry.
@@ -8341,16 +7937,14 @@ unsaved-changes error and `test-file' stays unchanged."
        (should (buffer-modified-p)))
      (org-mcp-test--assert-archive-task-unsaved)))
 
-(defun org-mcp-test--write-region-source-stub
-    (orig source-file on-source)
+(defun org-mcp-test--write-region-source-stub (orig source-file on-source)
   "Return a `write-region' replacement that runs ON-SOURCE for SOURCE-FILE.
 When the write targets SOURCE-FILE (matched by absolute path), ON-SOURCE
 is called with no arguments -- it may signal to abort the write.
 Otherwise, and after ON-SOURCE returns, the original ORIG write
 proceeds."
   (lambda (start end filename &rest args)
-    (when (string=
-           (expand-file-name filename) (expand-file-name source-file))
+    (when (string= (expand-file-name filename) (expand-file-name source-file))
       (funcall on-source))
     (apply orig start end filename args)))
 
@@ -8376,9 +7970,7 @@ default `_archive' must not."
      (org-mcp-test--with-archive-file custom-archive-file
          (concat test-file ,suffix)
        (org-mcp-test--archive-subtree
-        (org-mcp-test--archive-task-uri
-         test-file)
-        custom-archive-file)
+        (org-mcp-test--archive-task-uri test-file) custom-archive-file)
        (should (file-exists-p custom-archive-file))
        (should-not (file-exists-p default-archive-file)))))
 
@@ -8390,10 +7982,9 @@ the subtree."
   (org-mcp-test--with-archive-simple
     (let ((id
            (org-mcp-test--archive-subtree-id
-            (org-mcp-test--archive-task-uri test-file)
-            default-archive-file)))
-      (org-mcp-test--should-archive-moved
-       (org-mcp-test--archive-file-regex id)))))
+            (org-mcp-test--archive-task-uri test-file) default-archive-file)))
+      (org-mcp-test--should-archive-moved (org-mcp-test--archive-file-regex
+                                           id)))))
 
 (ert-deftest org-mcp-test-archive-subtree-nested-child ()
   "Archive a nested (level-2) subtree reached via a `Parent/Child' path.
@@ -8406,8 +7997,7 @@ composition the all-top-level fixtures cannot."
       nil
     (let ((id
            (org-mcp-test--archive-subtree-id
-            (format "org-headline://%s#Parent/Child%%20to%%20Archive"
-                    test-file)
+            (format "org-headline://%s#Parent/Child%%20to%%20Archive" test-file)
             default-archive-file)))
       (org-mcp-test--verify-file-matches
        test-file org-mcp-test--expected-archive-nested-source-regex)
@@ -8420,14 +8010,10 @@ composition the all-top-level fixtures cannot."
   "Test successful subtree archiving by ID URI.
 A headline that already has an ID keeps it, and the tool returns that
 same ID as the `org-id://' URI."
-  (org-mcp-test--with-archive-setup test-file
-      org-mcp-test--content-with-id-todo
-      `(,org-mcp-test--content-with-id-id)
-    (let* ((uri
-            (format "org-id://%s" org-mcp-test--content-with-id-id))
-           (id
-            (org-mcp-test--archive-subtree-id
-             uri default-archive-file)))
+  (org-mcp-test--with-archive-setup test-file org-mcp-test--content-with-id-todo
+                                    `(,org-mcp-test--content-with-id-id)
+    (let* ((uri (format "org-id://%s" org-mcp-test--content-with-id-id))
+           (id (org-mcp-test--archive-subtree-id uri default-archive-file)))
       (should (string= org-mcp-test--content-with-id-id id))
       (org-mcp-test--verify-file-matches
        test-file org-mcp-test--expected-archive-source-regex)
@@ -8438,8 +8024,8 @@ same ID as the `org-id://' URI."
 (ert-deftest org-mcp-test-archive-subtree-modified-buffer-error ()
   "Test archive fails when file has unsaved changes."
   ;; No archive bindings needed: this aborts before any archive logic runs.
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-archive-simple))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-archive-simple))
     (org-mcp-test--with-file-buffer buffer test-file
       (with-current-buffer buffer
         (goto-char (point-max))
@@ -8456,9 +8042,7 @@ created."
   (org-mcp-test--assert-archive-to-custom
    org-mcp-test--content-archive-custom-location "_custom"))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-guard-fires-on-custom-location
-    ()
+(ert-deftest org-mcp-test-archive-subtree-guard-fires-on-custom-location ()
   "Pin that the unsaved guard checks the resolved archive file.
 It does not check the default `_archive' when a per-headline
 `:ARCHIVE:' property redirects the destination.  This catches drift
@@ -8471,8 +8055,7 @@ pre-flight `org-archive--compute-location' call and the file
       nil
     (org-mcp-test--with-archive-file custom-archive-file
         (concat test-file "_custom")
-      (org-mcp-test--assert-archive-unsaved-dest
-       custom-archive-file))))
+      (org-mcp-test--assert-archive-unsaved-dest custom-archive-file))))
 
 (ert-deftest org-mcp-test-archive-subtree-honors-archive-keyword ()
   "Pin that a file-level `#+ARCHIVE:' keyword selects the archive location.
@@ -8488,8 +8071,8 @@ preference to the default `org-archive-location', so the default
 `org-mcp--validate-string-field' fires before any downstream URI
 parsing runs."
   ;; No archive bindings needed: this aborts before any archive logic runs.
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-archive-simple))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-archive-simple))
     (org-mcp-test--assert-archive-error test-file 42
       (org-mcp-test--field-non-string-regex "uri" 42))))
 
@@ -8498,11 +8081,9 @@ parsing runs."
 `org-mcp--goto-headline-from-uri' runs before any archive logic, so a
 missing headline aborts the tool with no write."
   ;; No archive bindings needed: this aborts before any archive logic runs.
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-archive-simple))
-    (let ((uri
-           (format "org-headline://%s#Nonexistent%%20Task"
-                   test-file)))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-archive-simple))
+    (let ((uri (format "org-headline://%s#Nonexistent%%20Task" test-file)))
       (org-mcp-test--assert-archive-error test-file uri
         "Cannot find headline: Nonexistent Task"))))
 
@@ -8512,8 +8093,8 @@ Such a URI identifies a file but no headline, so the tool must reject
 it through the `mcp-server-lib-tool-error' channel rather than archive
 at point-min before the first heading."
   ;; No archive bindings needed: this aborts before any archive logic runs.
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-archive-simple))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-archive-simple))
     (let ((uri (format "org-headline://%s/" test-file)))
       (org-mcp-test--assert-archive-error test-file uri
         "URI must identify a headline to archive"))))
@@ -8542,17 +8123,14 @@ list."
   (org-mcp-test--with-archive-simple
     (let* ((id
             (org-mcp-test--archive-subtree-id
-             (org-mcp-test--archive-task-uri test-file)
-             default-archive-file))
+             (org-mcp-test--archive-task-uri test-file) default-archive-file))
            (returned-uri (concat "org-id://" id)))
       ;; Archive file not allowed: the returned URI is unresolvable.
       (org-mcp-test--read-resource-expecting-error
        returned-uri
-       (format "ID '%s' resolves to a file not in the allowed list"
-               id))
+       (format "ID '%s' resolves to a file not in the allowed list" id))
       ;; Archive file allowed: the URI resolves to the moved entry.
-      (let ((org-mcp-allowed-files
-             (list test-file default-archive-file)))
+      (let ((org-mcp-allowed-files (list test-file default-archive-file)))
         (org-mcp-test--verify-resource-text-matches
          returned-uri (concat ":ID:[ \t]+" (regexp-quote id)))))))
 
@@ -8608,8 +8186,7 @@ part is LOCATION, evaluated with REAL-VAR and ALIAS-VAR in scope."
   `(org-mcp-test--with-archive-defaults
      (org-mcp-test--with-symlinked-org-file
          ,real-var ,alias-var
-         (format org-mcp-test--content-archive-explicit-file-location
-                 ,location)
+         (format org-mcp-test--content-archive-explicit-file-location ,location)
        ,@body)))
 
 (ert-deftest org-mcp-test-archive-subtree-alias-of-source-location ()
@@ -8619,24 +8196,20 @@ The `:ARCHIVE:' file part names the source file under another path
 location resolves to the source itself and archiving stays in-file.
 A textual path comparison would treat the location as a separate
 archive file."
-  (org-mcp-test--with-symlinked-archive-location real-file alias-file
-                                                 real-file
+  (org-mcp-test--with-symlinked-archive-location real-file alias-file real-file
     (org-mcp-test--archive-subtree
      (org-mcp-test--archive-task-uri alias-file) real-file)
     (org-mcp-test--verify-file-matches
      real-file org-mcp-test--expected-archive-infile-source-regex)))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-alias-of-source-with-open-buffer
-    ()
+(ert-deftest org-mcp-test-archive-subtree-alias-of-source-with-open-buffer ()
   "Pin aliased in-file archiving with the real path open in a buffer.
 The `:ARCHIVE:' file part names the source's real path while the tool
 works through the symlinked alias; a paste target resolved by visited
 file name would find the user's real-path buffer instead of the
 tool's own, and the archived copy would be lost when the source is
 written."
-  (org-mcp-test--with-symlinked-archive-location real-file alias-file
-                                                 real-file
+  (org-mcp-test--with-symlinked-archive-location real-file alias-file real-file
     (org-mcp-test--with-file-buffer buffer real-file
       (org-mcp-test--archive-subtree
        (org-mcp-test--archive-task-uri alias-file) real-file)
@@ -8658,8 +8231,7 @@ force-save over its edits."
                                                   (file-name-directory
                                                    alias-file))
     (org-mcp-test--with-file-buffer buffer
-        (expand-file-name "archive.org"
-                          (file-name-directory real-file))
+        (expand-file-name "archive.org" (file-name-directory real-file))
       (with-current-buffer buffer
         (insert "* Unsaved archive note")
         (should (buffer-modified-p)))
@@ -8668,8 +8240,7 @@ force-save over its edits."
         (org-mcp-test--archive-task-uri alias-file)
         org-mcp-test--archive-unsaved-error-regex))))
 
-(ert-deftest org-mcp-test-archive-subtree-kills-opened-archive-buffer
-    ()
+(ert-deftest org-mcp-test-archive-subtree-kills-opened-archive-buffer ()
   "Pin that archiving leaves no buffer visiting a tool-opened archive.
 The tool itself opened it.  `org-archive-subtree' opens the archive
 file via `find-file-noselect'; the tool kills that buffer so a
@@ -8680,9 +8251,7 @@ files."
      (org-mcp-test--archive-task-uri test-file) default-archive-file)
     (should-not (find-buffer-visiting default-archive-file))))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-keeps-preexisting-archive-buffer
-    ()
+(ert-deftest org-mcp-test-archive-subtree-keeps-preexisting-archive-buffer ()
   "Pin that archiving preserves a user's pre-opened archive buffer.
 It kills only buffers the tool opened itself, leaving a buffer the
 user already had open on the archive file."
@@ -8692,9 +8261,7 @@ user already had open on the archive file."
       (org-mcp-test--archive-subtree uri default-archive-file)
       (should (buffer-live-p buffer)))))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-refreshes-other-archive-buffers
-    ()
+(ert-deftest org-mcp-test-archive-subtree-refreshes-other-archive-buffers ()
   "Pin that archiving reverts every buffer visiting the archive file.
 Each reverts to the freshly written on-disk content, not only the one
 `org-archive-subtree' filled and the tool saved.  When two buffers
@@ -8713,9 +8280,7 @@ pre-archive content while disk holds the archived subtree."
       (org-mcp-test--verify-buffer-matches
        buffer-b org-mcp-test--expected-archive-simple-file-regex))))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-saves-archive-when-save-disabled
-    ()
+(ert-deftest org-mcp-test-archive-subtree-saves-archive-when-save-disabled ()
   "Pin that the archive is written to disk when saving is disabled.
 The guard is `org-archive-subtree-save-file-p' nil.  The tool persists
 the archive itself rather than relying on org-archive's save policy,
@@ -8728,9 +8293,7 @@ drop the archived entry while the source is emptied."
       (org-mcp-test--should-archive-moved
        org-mcp-test--expected-archive-simple-file-regex))))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-modified-archive-buffer-error
-    ()
+(ert-deftest org-mcp-test-archive-subtree-modified-archive-buffer-error ()
   "Pin that archiving fails on an unsaved destination archive buffer.
 A visiting buffer with unsaved changes blocks archiving, mirroring the
 source-file guard.  Without this guard `org-archive-subtree' would
@@ -8753,8 +8316,7 @@ archive file."
        test-file org-mcp-test--expected-archive-source-regex)
       (should (file-exists-p default-archive-file)))))
 
-(ert-deftest org-mcp-test-archive-subtree-no-id-leak-on-archive-guard
-    ()
+(ert-deftest org-mcp-test-archive-subtree-no-id-leak-on-archive-guard ()
   "Pin that a failed archive-file guard registers no Org ID.
 When the destination archive file has unsaved changes the guard
 aborts before `org-id-get-create' runs, so nothing is added to the
@@ -8770,9 +8332,7 @@ aborted path never receives it on disk -- a stale location entry."
     ;; would mean the ID was created before the guard fired.
     (should (null org-id-locations))))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-persists-archive-before-source
-    ()
+(ert-deftest org-mcp-test-archive-subtree-persists-archive-before-source ()
   "Pin that the archive is saved to disk before the source is emptied.
 With `org-archive-subtree-save-file-p' nil the tool is the only thing
 that persists the archive.  Simulating a failure of the source write
@@ -8787,14 +8347,12 @@ entry from both files."
         (org-mcp-test--archive-tool-error uri))
       (should (file-exists-p default-archive-file))
       (org-mcp-test--verify-file-matches
-       default-archive-file
-       org-mcp-test--expected-archive-simple-file-regex)
+       default-archive-file org-mcp-test--expected-archive-simple-file-regex)
       (org-mcp-test--verify-file-matches
        test-file
        org-mcp-test--expected-archive-simple-unchanged-source-regex))))
 
-(ert-deftest org-mcp-test-archive-subtree-kills-opened-buffer-on-error
-    ()
+(ert-deftest org-mcp-test-archive-subtree-kills-opened-buffer-on-error ()
   "Pin buffer cleanup and entry survival when the source refresh fails.
 `org-mcp--refresh-file-buffers' is stubbed to signal only for the
 source file, so it fires after both the archive and source files have
@@ -8804,13 +8362,11 @@ archive file), the source is emptied on disk, and the archived entry
 survives on disk in the archive file rather than being lost."
   (org-mcp-test--with-archive-simple
     (let ((uri (org-mcp-test--archive-task-uri test-file))
-          (orig-refresh
-           (symbol-function 'org-mcp--refresh-file-buffers)))
+          (orig-refresh (symbol-function 'org-mcp--refresh-file-buffers)))
       (cl-letf (((symbol-function 'org-mcp--refresh-file-buffers)
                  (lambda (file &rest args)
                    (if (string=
-                        (expand-file-name file)
-                        (expand-file-name test-file))
+                        (expand-file-name file) (expand-file-name test-file))
                        (error "Simulated refresh failure")
                      (apply orig-refresh file args)))))
         (org-mcp-test--archive-tool-error uri))
@@ -8818,9 +8374,7 @@ survives on disk in the archive file rather than being lost."
       (org-mcp-test--should-archive-moved
        org-mcp-test--expected-archive-simple-file-regex))))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-kills-opened-buffer-on-save-failure
-    ()
+(ert-deftest org-mcp-test-archive-subtree-kills-opened-buffer-on-save-failure ()
   "Pin cleanup and source safety when the archive `save-buffer' fails.
 With `org-archive-subtree-save-file-p' nil the tool performs the only
 save of the tool-opened archive buffer, so stubbing `save-buffer' to
@@ -8835,9 +8389,7 @@ and no archive file is written -- so the entry is never lost."
         (org-mcp-test--archive-tool-error uri))
       (org-mcp-test--should-archive-aborted))))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-tolerates-killed-archive-buffer
-    ()
+(ert-deftest org-mcp-test-archive-subtree-tolerates-killed-archive-buffer ()
   "Pin that cleanup tolerates a tool-opened archive buffer already killed.
 If a hook kills the archive buffer after it is saved but before the
 unwind cleanup runs, the liveness guard keeps `with-current-buffer'
@@ -8848,13 +8400,11 @@ reproducing that ordering deterministically."
     (let ((uri (org-mcp-test--archive-task-uri test-file)))
       (org-mcp-test--with-source-write-stub
           (lambda ()
-            (org-mcp-test--discard-buffer-visiting
-             default-archive-file))
+            (org-mcp-test--discard-buffer-visiting default-archive-file))
         (org-mcp-test--archive-subtree uri default-archive-file)
         (should-not (find-buffer-visiting default-archive-file))))))
 
-(ert-deftest
-    org-mcp-test-archive-subtree-kills-opened-buffer-on-archive-throw
+(ert-deftest org-mcp-test-archive-subtree-kills-opened-buffer-on-archive-throw
     ()
   "Pin buffer cleanup when `org-archive-subtree' itself throws mid-move.
 `org-archive-subtree' opens the archive buffer with `find-file-noselect'
@@ -8874,11 +8424,10 @@ source so the entry is never lost."
 
 (ert-deftest org-mcp-test-tool-read-file ()
   "Test org-read-file tool returns same content as file resource."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-nested-siblings))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-nested-siblings))
     (let ((result-text (org-mcp-test--call-read-file test-file)))
-      (should
-       (string= result-text org-mcp-test--content-nested-siblings)))))
+      (should (string= result-text org-mcp-test--content-nested-siblings)))))
 
 (ert-deftest org-mcp-test-tool-read-file-non-string-file ()
   "Pin that non-string `file' is rejected at the tool boundary.
@@ -8896,8 +8445,8 @@ file-path predicates run."
 The single parent node has an ID, so its URI is `org-id://'; it
 carries no keyword, priority, tags, or planning, so those fields
 are null/empty."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-nested-siblings))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-nested-siblings))
     (let* ((result (org-mcp-test--call-read-outline test-file))
            (headings (alist-get 'headings result))
            (parent (aref headings 0)))
@@ -8906,9 +8455,7 @@ are null/empty."
       (org-mcp-test--should-node-metadata
        parent
        :uri
-       (concat
-        "org-id://"
-        org-mcp-test--content-nested-siblings-parent-id)))))
+       (concat "org-id://" org-mcp-test--content-nested-siblings-parent-id)))))
 
 (ert-deftest org-mcp-test-tool-read-outline-non-string-file ()
   "Pin that non-string `file' is rejected at the tool boundary.
@@ -8959,19 +8506,13 @@ Present planning yields the raw timestamp string; absence yields null."
 A node with an ID gets `org-id://'; otherwise `org-headline://'
 with the URL-encoded ancestor path as the fragment."
   (org-mcp-test--with-outline-metadata-nodes
+    (should (equal (alist-get 'uri parent) org-mcp-test--content-with-id-uri))
+    (should (string-prefix-p "org-headline://" (alist-get 'uri child)))
     (should
-     (equal
-      (alist-get 'uri parent) org-mcp-test--content-with-id-uri))
-    (should
-     (string-prefix-p "org-headline://" (alist-get 'uri child)))
-    (should
-     (string-suffix-p
-      "#Parent%20task/Child%20task" (alist-get 'uri child)))
-    (should
-     (string-suffix-p "#Plain%20heading" (alist-get 'uri plain)))))
+     (string-suffix-p "#Parent%20task/Child%20task" (alist-get 'uri child)))
+    (should (string-suffix-p "#Plain%20heading" (alist-get 'uri plain)))))
 
-(defconst org-mcp-test--content-setupfile-keyword
-  "#+TODO: TODO FROB | DONE\n"
+(defconst org-mcp-test--content-setupfile-keyword "#+TODO: TODO FROB | DONE\n"
   "A setup file defining a custom in-progress TODO keyword FROB.")
 
 (defconst org-mcp-test--content-relative-setupfile
@@ -9000,12 +8541,10 @@ against the temp buffer's inherited `default-directory'."
                 (default-directory cwd-dir)
                 (org-todo-keywords '((sequence "TODO" "|" "DONE"))))
             (org-mcp-test--with-enabled
-              (let* ((result
-                      (org-mcp-test--call-read-outline org-file))
+              (let* ((result (org-mcp-test--call-read-outline org-file))
                      (node (aref (alist-get 'headings result) 0)))
                 (should (equal (alist-get 'todo node) "FROB"))
-                (should
-                 (equal (alist-get 'title node) "do a thing"))))))
+                (should (equal (alist-get 'title node) "do a thing"))))))
       (delete-directory org-dir t)
       (delete-directory cwd-dir t))))
 
@@ -9038,7 +8577,8 @@ wire-protocol error contract is locked: a regression that
 reintroduces the legacy `Parameter X must ...' shape or drops the
 recovery hint surfaces as a test failure."
   (org-mcp-test--assert-tool-error-message-regex
-   "org-read-headline" '((file . "/tmp/x.org") (headline_path . ""))
+   "org-read-headline"
+   '((file . "/tmp/x.org") (headline_path . ""))
    (regexp-quote
     "Field headline_path must be non-empty; use \
 org-read-file tool to read entire files")))
@@ -9051,8 +8591,7 @@ slash of the title."
   (org-mcp-test--with-temp-org-files
       ((test-file org-mcp-test--content-slash-not-nested-before))
     (let* ((result
-            (org-mcp-test--call-read-headline
-             test-file "Parent%2FChild"))
+            (org-mcp-test--call-read-headline test-file "Parent%2FChild"))
            (path (alist-get 'headline_path result)))
       (org-mcp-test--should-read-result
        result
@@ -9073,12 +8612,11 @@ slash of the title."
 The chain lists the ancestors root-first, ending with the read
 headline itself; a node carries an org-id:// URI when its heading
 has an ID property and an org-headline:// URI otherwise."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-nested-siblings))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-nested-siblings))
     (let* ((result
             (org-mcp-test--call-read-headline
-             test-file
-             "Parent%20Task/First%20Child%2050%25%20Complete"))
+             test-file "Parent%20Task/First%20Child%2050%25%20Complete"))
            (path (alist-get 'headline_path result)))
       (org-mcp-test--should-read-result
        result
@@ -9102,11 +8640,10 @@ Each path segment's percent-escapes decode as UTF-8 before matching
 the multibyte headline text, so a non-ASCII title under a non-ASCII
 ancestor resolves rather than erroring; regression for comparing raw
 undecoded bytes against multibyte Org text."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-non-ascii-titles))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-non-ascii-titles))
     (let* ((result
-            (org-mcp-test--call-read-headline
-             test-file "Caf%C3%A9/Na%C3%AFve"))
+            (org-mcp-test--call-read-headline test-file "Caf%C3%A9/Na%C3%AFve"))
            (path (alist-get 'headline_path result)))
       (org-mcp-test--should-read-result
        result "** Naïve\nBody line." '("Café" "Naïve"))
@@ -9116,8 +8653,7 @@ undecoded bytes against multibyte Org text."
       (should
        (equal
         (alist-get 'uri (nth 1 path))
-        (format "org-headline://%s#Caf%%C3%%A9/Na%%C3%%AFve"
-                test-file))))))
+        (format "org-headline://%s#Caf%%C3%%A9/Na%%C3%%AFve" test-file))))))
 
 (ert-deftest org-mcp-test-read-headline-path-matches-grep ()
   "Pin that org-read-headline's `headline_path' equals org-grep's.
@@ -9126,11 +8662,10 @@ For the same nested item, the read result's chain is `equal' to the
 consumers can share the \"every entry except the last is an
 ancestor\" logic across both tools; `content' carries the raw
 subtree text."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-outline-metadata))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-outline-metadata))
     (let ((org-todo-keywords '((sequence "TODO" "WAIT" "|" "DONE"))))
-      (let* ((groups
-              (org-mcp-test--grep-groups "Child body" test-file))
+      (let* ((groups (org-mcp-test--grep-groups "Child body" test-file))
              (read-result
               (org-mcp-test--call-read-headline
                test-file "Parent%20task/Child%20task")))
@@ -9150,8 +8685,7 @@ subtree text."
   "Test org-read-by-id tool returns headline content by ID.
 The chain lists the parent then the read child, both with their
 org-id:// URIs since both headings carry ID properties."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-nested-siblings
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-nested-siblings
     `(,org-mcp-test--content-with-id-id)
     (let* ((result
             (org-mcp-test--call-read-by-id-and-check
@@ -9168,9 +8702,7 @@ org-id:// URIs since both headings carry ID properties."
        :tags nil
        :uri org-mcp-test--content-with-id-uri))))
 
-(ert-deftest
-    org-mcp-test-tool-read-by-id-falls-back-to-allowed-files-scan
-    ()
+(ert-deftest org-mcp-test-tool-read-by-id-falls-back-to-allowed-files-scan ()
   "Test `org-read-by-id' resolves an ID absent from `org-id-locations'.
 Locks the read-only side of the ID-resolution contract: when
 `org-id-find-id-file' misses but the ID is present in an allowed
@@ -9181,14 +8713,13 @@ of every modifying tool.  Without this regression test, a fix that
 only routes one of the two paths through the shared lookup helper
 would still let every existing read-by-id test pass because they
 all pre-register the ID via `with-id-setup'."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-with-id-todo))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-with-id-todo))
     (let ((org-id-track-globally t)
           (org-id-locations-file nil)
           (org-id-locations nil)
           (org-mcp-allowed-files (list test-file)))
-      (should-not
-       (org-id-find-id-file org-mcp-test--content-with-id-id))
+      (should-not (org-id-find-id-file org-mcp-test--content-with-id-id))
       (let* ((result
               (org-mcp-test--call-read-by-id-and-check
                org-mcp-test--content-with-id-id
@@ -9220,45 +8751,34 @@ lookup runs."
 
 ;;; org-find-tagged-ancestor tests
 
-(ert-deftest
-    org-mcp-test-find-tagged-ancestor-null-when-no-ancestor-tagged
-    ()
+(ert-deftest org-mcp-test-find-tagged-ancestor-null-when-no-ancestor-tagged ()
   "Pin that `found' is null when no enclosing headline carries the tag."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-tagged-levels))
-    (org-mcp-test--should-find-tagged-ancestor-null
-     test-file "missing" nil)))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-tagged-levels))
+    (org-mcp-test--should-find-tagged-ancestor-null test-file "missing" nil)))
 
 (ert-deftest org-mcp-test-find-tagged-ancestor-include-self-matches ()
   "Pin that include_self=true checks the headline at the URI first.
 `Child' declares `childtag'; with include_self the child itself is
 returned, with its org-headline:// URI since it carries no ID."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-tagged-levels))
-    (let* ((uri
-            (format "org-headline://%s#Grandparent/Parent/Child"
-                    test-file))
-           (found
-            (org-mcp-test--find-tagged-ancestor uri "childtag" t)))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-tagged-levels))
+    (let* ((uri (format "org-headline://%s#Grandparent/Parent/Child" test-file))
+           (found (org-mcp-test--find-tagged-ancestor uri "childtag" t)))
       (should (equal (alist-get 'title found) "Child"))
-      (org-mcp-test--should-node-metadata
-       found
-       :tags '("childtag")
-       :uri uri))))
+      (org-mcp-test--should-node-metadata found :tags '("childtag") :uri uri))))
 
-(ert-deftest org-mcp-test-find-tagged-ancestor-include-self-json-false
-    ()
+(ert-deftest org-mcp-test-find-tagged-ancestor-include-self-json-false ()
   "Pin that JSON false for include_self behaves like the default.
 `json.el' decodes JSON `false' to `:json-false', which is truthy in
 Elisp; without normalization the tagged `Child' itself would match."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-tagged-levels))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-tagged-levels))
     (org-mcp-test--should-find-tagged-ancestor-null
      test-file "childtag"
      :json-false)))
 
-(ert-deftest org-mcp-test-find-tagged-ancestor-filetags-not-considered
-    ()
+(ert-deftest org-mcp-test-find-tagged-ancestor-filetags-not-considered ()
   "Pin that a tag declared only in #+FILETAGS never matches.
 File-level tags have no declaring headline to return, so even with
 include_self the result is null although both headlines inherit
@@ -9272,13 +8792,12 @@ include_self the result is null although both headlines inherit
        t)
       :null))))
 
-(ert-deftest org-mcp-test-find-tagged-ancestor-whole-file-uri-rejected
-    ()
+(ert-deftest org-mcp-test-find-tagged-ancestor-whole-file-uri-rejected ()
   "Pin that a whole-file URI is a validation error, not a null result.
 Without the guard the nil headline path would silently \"navigate\"
 to the start of the file and report no match."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-tagged-levels))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-tagged-levels))
     (org-mcp-test--should-find-tagged-ancestor-error
      (format "org-headline://%s/" test-file)
      "URI must identify a headline, not a whole file")))
@@ -9287,8 +8806,8 @@ to the start of the file and report no match."
   "Pin that navigation failure is a tool error, not a null result.
 Null is reserved for a resolved headline with no tagged ancestor; a
 URI that does not resolve errors like in the other read tools."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-tagged-levels))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-tagged-levels))
     (org-mcp-test--should-find-tagged-ancestor-error
      (format "org-headline://%s#Missing" test-file)
      "Cannot find headline: Missing")))
@@ -9298,8 +8817,7 @@ URI that does not resolve errors like in the other read tools."
 The tagged `Parent task' matches itself under include_self; the
 returned node carries its TODO state, priority, planning, and an
 org-id:// URI since the headline has an ID property."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-outline-metadata
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-outline-metadata
     (list org-mcp-test--content-with-id-id)
     (let ((found
            (org-mcp-test--find-tagged-ancestor
@@ -9315,33 +8833,30 @@ org-id:// URI since the headline has an ID property."
        :deadline "<2026-07-01 Wed>"
        :uri org-mcp-test--content-with-id-uri))))
 
-(ert-deftest org-mcp-test-find-tagged-ancestor-skips-self-by-default
-    ()
+(ert-deftest org-mcp-test-find-tagged-ancestor-skips-self-by-default ()
   "Pin that the headline at the URI itself is not checked by default.
 `Child' declares `childtag' and no ancestor does, so without
 include_self the result is null."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-tagged-levels))
-    (org-mcp-test--should-find-tagged-ancestor-null
-     test-file "childtag" nil)))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-tagged-levels))
+    (org-mcp-test--should-find-tagged-ancestor-null test-file "childtag" nil)))
 
 (ert-deftest org-mcp-test-find-tagged-ancestor-local-tags-only ()
   "Pin that each level is tested against its own tags, not inherited ones.
 `Parent' inherits `top' from `Grandparent' but must not match; the
 declaring `Grandparent' is returned.  Also pins that a match on the
 second tag of a multi-tag headline (`:proj:top:') counts."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-tagged-levels))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-tagged-levels))
     (org-mcp-test--should-find-tagged-ancestor-title
      test-file "top" nil "Grandparent")))
 
-(ert-deftest org-mcp-test-find-tagged-ancestor-nearest-of-two-tagged
-    ()
+(ert-deftest org-mcp-test-find-tagged-ancestor-nearest-of-two-tagged ()
   "Pin that the innermost of two tagged ancestors wins.
 Both `Grandparent' and `Parent' declare `proj'; the nearer `Parent'
 is returned."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-tagged-levels))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-tagged-levels))
     (org-mcp-test--should-find-tagged-ancestor-title
      test-file "proj" nil "Parent")))
 
@@ -9375,8 +8890,7 @@ bug rather than a legitimate no-match query."
   "Test that file template appears in resources/templates/list."
   (let ((org-mcp-allowed-files '("test.org")))
     (org-mcp-test--with-enabled
-      (let ((templates
-             (mcp-server-lib-ert-get-resource-templates-list)))
+      (let ((templates (mcp-server-lib-ert-get-resource-templates-list)))
         ;; Check that we have four templates now
         (should (= (length templates) 4))
         ;; Check that we have all templates
@@ -9413,19 +8927,17 @@ bug rather than a legitimate no-match query."
 
 (ert-deftest org-mcp-test-outline-resource-returns-structure ()
   "Test that outline resource returns document structure."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-headline-resource))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-headline-resource))
     (let* ((uri (format "org-outline://%s" test-file))
            (response (org-mcp-test--read-resource-response uri))
            (result (alist-get 'result response))
            (contents (alist-get 'contents result)))
       (when (alist-get 'error response)
-        (error
-         "Resource request failed: %s"
-         (alist-get 'message (alist-get 'error response))))
+        (error "Resource request failed: %s"
+               (alist-get 'message (alist-get 'error response))))
       (let* ((outline-json (alist-get 'text (aref contents 0)))
-             (outline
-              (json-parse-string outline-json :object-type 'alist))
+             (outline (json-parse-string outline-json :object-type 'alist))
              (headings (alist-get 'headings outline)))
         (should (= (length headings) 2))
         (let ((first (aref headings 0)))
@@ -9434,36 +8946,27 @@ bug rather than a legitimate no-match query."
           ;; Plain heading (no ID): null/empty metadata and an
           ;; org-headline:// URI carrying the title as its fragment.
           (org-mcp-test--should-node-metadata first)
-          (should
-           (string-prefix-p "org-headline://" (alist-get 'uri first)))
-          (should
-           (string-suffix-p
-            "#First%20Section" (alist-get 'uri first)))
+          (should (string-prefix-p "org-headline://" (alist-get 'uri first)))
+          (should (string-suffix-p "#First%20Section" (alist-get 'uri first)))
           (let ((children (alist-get 'children first)))
             (should (= (length children) 2))
             (should
-             (equal
-              (alist-get 'title (aref children 0)) "Subsection 1.1"))
+             (equal (alist-get 'title (aref children 0)) "Subsection 1.1"))
+            (should (= (length (alist-get 'children (aref children 0))) 0))
             (should
-             (= (length (alist-get 'children (aref children 0))) 0))
-            (should
-             (equal
-              (alist-get 'title (aref children 1)) "Subsection 1.2"))
-            (should
-             (= (length (alist-get 'children (aref children 1))) 0))))
+             (equal (alist-get 'title (aref children 1)) "Subsection 1.2"))
+            (should (= (length (alist-get 'children (aref children 1))) 0))))
         (let ((second (aref headings 1)))
           (should (equal (alist-get 'title second) "Second Section"))
           (should (= (alist-get 'level second) 1))
           ;; Deep subsection is empty (level 3 under level 1)
           (should (= (length (alist-get 'children second)) 0)))))))
 
-(ert-deftest org-mcp-test-headline-resource-returns-top-level-content
-    ()
+(ert-deftest org-mcp-test-headline-resource-returns-top-level-content ()
   "Test that headline resource returns top-level headline content."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-headline-resource))
-    (let ((uri
-           (format "org-headline://%s#First%%20Section" test-file)))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-headline-resource))
+    (let ((uri (format "org-headline://%s#First%%20Section" test-file)))
       (org-mcp-test--should-read-result
        (org-mcp-test--read-json-resource uri)
        org-mcp-test--expected-first-section
@@ -9492,12 +8995,11 @@ no-fragment URI keeps returning the file text as-is."
 
 (ert-deftest org-mcp-test-headline-resource-returns-nested-content ()
   "Test that headline resource returns nested headline content."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-headline-resource))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-headline-resource))
     (let ((uri
            (format (concat
-                    "org-headline://%s#"
-                    "First%%20Section/Subsection%%201.1")
+                    "org-headline://%s#" "First%%20Section/Subsection%%201.1")
                    test-file)))
       (org-mcp-test--should-read-result
        (org-mcp-test--read-json-resource uri)
@@ -9514,9 +9016,9 @@ no-fragment URI keeps returning the file text as-is."
 
 (ert-deftest org-mcp-test-headline-resource-file-with-hash ()
   "Test headline resource with # in filename."
-  (org-mcp-test--with-temp-org-files
-      ((file
-        org-mcp-test--content-nested-siblings "org-mcp-test-file#"))
+  (org-mcp-test--with-temp-org-files ((file
+                                       org-mcp-test--content-nested-siblings
+                                       "org-mcp-test-file#"))
     ;; Test accessing the file with # encoded as %23
     (let*
         ((encoded-path (replace-regexp-in-string "#" "%23" file))
@@ -9534,30 +9036,24 @@ no-fragment URI keeps returning the file text as-is."
   (let ((test-content org-mcp-test--content-nested-siblings))
     (org-mcp-test--with-temp-org-files ((file test-content))
       ;; Test accessing headline with # encoded as %23
-      (let
-          ((uri
-            (format
-             "org-headline://%s#Parent%%20Task/Third%%20Child%%20%%233"
-             file)))
+      (let ((uri
+             (format "org-headline://%s#Parent%%20Task/Third%%20Child%%20%%233"
+                     file)))
         (org-mcp-test--should-read-result
          (org-mcp-test--read-json-resource uri)
          "** Third Child #3"
          '("Parent Task" "Third Child #3"))))))
 
-(ert-deftest
-    org-mcp-test-headline-resource-file-and-headline-with-hash
-    ()
+(ert-deftest org-mcp-test-headline-resource-file-and-headline-with-hash ()
   "Test headline resource with # in both filename and headline."
-  (org-mcp-test--with-temp-org-files
-      ((file
-        org-mcp-test--content-nested-siblings "org-mcp-test-file#"))
+  (org-mcp-test--with-temp-org-files ((file
+                                       org-mcp-test--content-nested-siblings
+                                       "org-mcp-test-file#"))
     ;; Test with both file and headline containing #
-    (let*
-        ((encoded-path (replace-regexp-in-string "#" "%23" file))
-         (uri
-          (format
-           "org-headline://%s#Parent%%20Task/Third%%20Child%%20%%233"
-           encoded-path)))
+    (let* ((encoded-path (replace-regexp-in-string "#" "%23" file))
+           (uri
+            (format "org-headline://%s#Parent%%20Task/Third%%20Child%%20%%233"
+                    encoded-path)))
       (org-mcp-test--should-read-result
        (org-mcp-test--read-json-resource uri)
        "** Third Child #3"
@@ -9573,8 +9069,8 @@ no-fragment URI keeps returning the file text as-is."
 
 (ert-deftest org-mcp-test-headline-resource-path-traversal ()
   "Test that path traversal with ../ in org-headline URIs is rejected."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-nested-siblings))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-nested-siblings))
     ;; Test with ../ in the filename part
     (let ((uri
            (format "org-headline://../%s#Parent%%20Task"
@@ -9586,8 +9082,8 @@ no-fragment URI keeps returning the file text as-is."
 
 (ert-deftest org-mcp-test-headline-resource-encoded-path-traversal ()
   "Test that URL-encoded path traversal in org-headline URIs is rejected."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-nested-siblings))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-nested-siblings))
     ;; Test with URL-encoded ../ (%2E%2E%2F) in the filename part
     ;; The encoding is NOT decoded, so %2E%2E%2F remains literal
     (let ((uri
@@ -9600,14 +9096,13 @@ no-fragment URI keeps returning the file text as-is."
 
 (ert-deftest org-mcp-test-headline-resource-navigation ()
   "Test that headline navigation respects structure."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-wrong-levels))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-wrong-levels))
     ;; Test accessing "Target Headline" under "First Parent"
     ;; Should get the level-2 headline, NOT the level-3 one
     (let ((uri
-           (format
-            "org-headline://%s#First%%20Parent/Target%%20Headline"
-            test-file)))
+           (format "org-headline://%s#First%%20Parent/Target%%20Headline"
+                   test-file)))
       ;; This SHOULD throw an error because First Parent has no such child
       ;; But the bug causes it to return the wrong headline
       (org-mcp-test--read-resource-expecting-error
@@ -9617,22 +9112,14 @@ no-fragment URI keeps returning the file text as-is."
   "Test that ID resource returns content for valid ID.
 The resource declares mime type application/json and returns the
 same {headline_path, content} object as the org-read-by-id tool."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-id-resource
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-id-resource
     `(,org-mcp-test--content-id-resource-id)
-    (let* ((uri
-            (format "org-id://%s"
-                    org-mcp-test--content-id-resource-id))
-           (result
-            (org-mcp-test--read-json-resource uri
-                                              "application/json")))
+    (let* ((uri (format "org-id://%s" org-mcp-test--content-id-resource-id))
+           (result (org-mcp-test--read-json-resource uri "application/json")))
       (org-mcp-test--should-read-result
        result org-mcp-test--content-id-resource '("Section with ID"))
       (should
-       (equal
-        (alist-get
-         'uri (car (alist-get 'headline_path result)))
-        uri)))))
+       (equal (alist-get 'uri (car (alist-get 'headline_path result))) uri)))))
 
 (ert-deftest org-mcp-test-id-resource-not-found ()
   "Test ID resource error for non-existent ID."
@@ -9645,14 +9132,12 @@ same {headline_path, content} object as the org-read-by-id tool."
 (ert-deftest org-mcp-test-id-resource-file-not-allowed ()
   "Test ID resource validates file is in allowed list."
   ;; Create two files - one allowed, one not
-  (org-mcp-test--with-temp-org-files
-      ((allowed-file "* Allowed\n")
-       (other-file org-mcp-test--content-id-resource))
+  (org-mcp-test--with-temp-org-files ((allowed-file "* Allowed\n")
+                                      (other-file
+                                       org-mcp-test--content-id-resource))
     (org-mcp-test--with-id-tracking (list allowed-file)
         `((,org-mcp-test--content-id-resource-id . ,other-file))
-      (let ((uri
-             (format "org-id://%s"
-                     org-mcp-test--content-id-resource-id)))
+      (let ((uri (format "org-id://%s" org-mcp-test--content-id-resource-id)))
         ;; Should get an error for ID resolving to a non-allowed file
         (org-mcp-test--read-resource-expecting-error
          uri
@@ -9686,29 +9171,25 @@ release time, to changelog/release-state confusion, and to a stale
 version in the MCP `initialize' result.  Pinning the source literal
 also locks in the hardcoded-string contract: `org-mcp--version' must
 be a plain literal, not a value derived at load time."
-  (let*
-      ((eask-content (org-mcp-test--read-repo-file "Eask"))
-       (el-content (org-mcp-test--read-repo-file "org-mcp.el"))
-       (news-content (org-mcp-test--read-repo-file "NEWS"))
-       (eask-version
-        (and (string-match
-              "(package[ \t\n]+\"[^\"]+\"[ \t\n]+\"\\([^\"]+\\)\""
-              eask-content)
-             (match-string 1 eask-content)))
-       (el-version
-        (and (string-match
-              "^;;[ \t]+Version:[ \t]+\\(\\S-+\\)" el-content)
-             (match-string 1 el-content)))
-       (const-version
-        (and
-         (string-match
-          "(defconst[ \t\n]+org-mcp--version[ \t\n]+\"\\([^\"]+\\)\""
-          el-content)
-         (match-string 1 el-content)))
-       (news-version
-        (and (string-match
-              "^\\* Changes in org-mcp \\(\\S-+\\)" news-content)
-             (match-string 1 news-content))))
+  (let* ((eask-content (org-mcp-test--read-repo-file "Eask"))
+         (el-content (org-mcp-test--read-repo-file "org-mcp.el"))
+         (news-content (org-mcp-test--read-repo-file "NEWS"))
+         (eask-version
+          (and
+           (string-match
+            "(package[ \t\n]+\"[^\"]+\"[ \t\n]+\"\\([^\"]+\\)\"" eask-content)
+           (match-string 1 eask-content)))
+         (el-version
+          (and (string-match "^;;[ \t]+Version:[ \t]+\\(\\S-+\\)" el-content)
+               (match-string 1 el-content)))
+         (const-version
+          (and (string-match
+                "(defconst[ \t\n]+org-mcp--version[ \t\n]+\"\\([^\"]+\\)\""
+                el-content)
+               (match-string 1 el-content)))
+         (news-version
+          (and (string-match "^\\* Changes in org-mcp \\(\\S-+\\)" news-content)
+               (match-string 1 news-content))))
     (should (stringp eask-version))
     (should (stringp el-version))
     (should (stringp const-version))
@@ -9726,21 +9207,17 @@ PATTERN is the search string, FILE limits search to one file,
 CASE-SENSITIVE controls case matching."
   (let ((params
          `((pattern . ,pattern)
-           ,@
-           (when file
-             `((file . ,file)))
-           ,@
-           (when case-sensitive
-             `((case_sensitive . t))))))
+           ,@(when file
+               `((file . ,file)))
+           ,@(when case-sensitive
+               `((case_sensitive . t))))))
     (org-mcp-test--parse-json-list
      (mcp-server-lib-ert-call-tool "org-grep" params))))
 
-(defun org-mcp-test--grep-groups
-    (pattern &optional file case-sensitive)
+(defun org-mcp-test--grep-groups (pattern &optional file case-sensitive)
   "Call org-grep with PATTERN (optional FILE, CASE-SENSITIVE); return groups.
 Returns the `groups' list of the parsed org-grep result."
-  (alist-get
-   'groups (org-mcp-test--call-grep pattern file case-sensitive)))
+  (alist-get 'groups (org-mcp-test--call-grep pattern file case-sensitive)))
 
 (defun org-mcp-test--grep-case-sensitive-groups (file case-sensitive)
   "Search `hello' in FILE sending CASE-SENSITIVE verbatim; return groups.
@@ -9760,17 +9237,14 @@ normalisation of the `case_sensitive' argument."
 Matches are taken from the first result group."
   (mapcar
    (lambda (m) (alist-get 'line m))
-   (alist-get
-    'matches (car (org-mcp-test--grep-groups pattern file)))))
+   (alist-get 'matches (car (org-mcp-test--grep-groups pattern file)))))
 
 (defun org-mcp-test--should-single-group-path (groups titles)
   "Assert GROUPS holds exactly one group whose headline path equals TITLES."
   (should (= (length groups) 1))
-  (should
-   (equal (org-mcp-test--headline-path-titles (car groups)) titles)))
+  (should (equal (org-mcp-test--headline-path-titles (car groups)) titles)))
 
-(defun org-mcp-test--should-single-group-headline-uri
-    (groups pattern-regex)
+(defun org-mcp-test--should-single-group-headline-uri (groups pattern-regex)
   "Assert GROUPS has one group with an org-headline:// URI matching PATTERN-REGEX."
   (should (= (length groups) 1))
   (let ((uri (alist-get 'uri (car groups))))
@@ -9781,14 +9255,11 @@ Matches are taken from the first result group."
   "Return the list of titles from RESULT's headline_path entries.
 RESULT is a parsed org-grep group or a read-tool/resource result."
   (mapcar
-   (lambda (entry) (alist-get 'title entry))
-   (alist-get 'headline_path result)))
+   (lambda (entry) (alist-get 'title entry)) (alist-get 'headline_path result)))
 
 ;;; org-grep tests
 
-(ert-deftest
-    org-mcp-test-grep-column-zero-star-non-heading-not-a-boundary
-    ()
+(ert-deftest org-mcp-test-grep-column-zero-star-non-heading-not-a-boundary ()
   "Pin that a column-0 `*bold*' line is not a pre-heading boundary.
 Matches after it (up to the first real heading) must still appear in
 the pre-heading group.
@@ -9803,11 +9274,9 @@ dropping matches that followed."
       (should (equal (alist-get 'headline_path (car groups)) nil))
       (should (= (length (alist-get 'matches (car groups))) 1))
       (should
-       (= (alist-get 'line (car (alist-get 'matches (car groups))))
-          2)))))
+       (= (alist-get 'line (car (alist-get 'matches (car groups)))) 2)))))
 
-(ert-deftest org-mcp-test-grep-column-zero-star-in-body-not-a-boundary
-    ()
+(ert-deftest org-mcp-test-grep-column-zero-star-in-body-not-a-boundary ()
   "Pin that a column-0 `*bold*' line in a body does not truncate it.
 Matches after it (before the next real heading) must still appear in
 the same section group.
@@ -9816,8 +9285,7 @@ Regression for the `^\\*' vs `^\\*+ ' boundary-regex bug: the bare
 `^\\*' matched `*bold*' and set section-end there, dropping the
 subsequent match."
   (org-mcp-test--with-temp-org-files
-      ((test-file
-        "* Section\n*bold* line\ntoken found here\n* Next\n"))
+      ((test-file "* Section\n*bold* line\ntoken found here\n* Next\n"))
     (let ((groups (org-mcp-test--grep-groups "token" test-file)))
       (org-mcp-test--should-single-group-path groups '("Section"))
       (should (= (length (alist-get 'matches (car groups))) 1)))))
@@ -9841,8 +9309,8 @@ must match only lines that contain the literal characters."
   "Pin that org-grep reports one entry per source line.
 This holds even when the pattern appears multiple times on the same
 line."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* Section\ntoken token on one line\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* Section\ntoken token on one line\n"))
     (let ((groups (org-mcp-test--grep-groups "token" test-file)))
       (should (= (length groups) 1))
       (should (= (length (alist-get 'matches (car groups))) 1)))))
@@ -9860,11 +9328,10 @@ line."
 (ert-deftest org-mcp-test-grep-case-sensitive-string-false ()
   "Pin that case_sensitive:\"false\" (LLM-client typo) is treated as false.
 Mirrors the same normalisation done for `replace_all'."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* Section\nHello World content\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* Section\nHello World content\n"))
     (should
-     (= (length
-         (org-mcp-test--grep-case-sensitive-groups test-file "false"))
+     (= (length (org-mcp-test--grep-case-sensitive-groups test-file "false"))
         1))))
 
 (ert-deftest org-mcp-test-grep-no-allowed-files-returns-empty ()
@@ -9881,30 +9348,24 @@ Mirrors the same normalisation done for `replace_all'."
   "Pin that case_sensitive:false (JSON boolean) is treated as false.
 `:json-false' is truthy in Elisp but must be normalised to nil so
 the search is case-insensitive."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* Section\nHello World content\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* Section\nHello World content\n"))
     (should
      (= (length
-         (org-mcp-test--grep-case-sensitive-groups
-          test-file
-          :json-false))
+         (org-mcp-test--grep-case-sensitive-groups test-file :json-false))
         1))))
 
 (ert-deftest org-mcp-test-grep-multi-file-no-file-param ()
   "Pin that org-grep searches all allowed files when file is omitted."
-  (org-mcp-test--with-temp-org-files ((file-a
-                                       "* A\ntoken in file A\n")
-                                      (file-b
-                                       "* B\ntoken in file B\n"))
+  (org-mcp-test--with-temp-org-files ((file-a "* A\ntoken in file A\n")
+                                      (file-b "* B\ntoken in file B\n"))
     (let ((groups (org-mcp-test--grep-groups "token")))
       (should (= (length groups) 2)))))
 
 (ert-deftest org-mcp-test-grep-file-param-limits-search ()
   "Pin that org-grep only searches the given file when file is provided."
-  (org-mcp-test--with-temp-org-files ((file-a
-                                       "* A\ntoken in file A\n")
-                                      (file-b
-                                       "* B\ntoken in file B\n"))
+  (org-mcp-test--with-temp-org-files ((file-a "* A\ntoken in file A\n")
+                                      (file-b "* B\ntoken in file B\n"))
     (let ((groups (org-mcp-test--grep-groups "token" file-a)))
       (should (= (length groups) 1))
       (should (string= (alist-get 'file (car groups)) file-a)))))
@@ -9916,17 +9377,15 @@ matches from present files are still returned.
 
 Regression for the missing `file-exists-p' guard in the multi-file branch
 of `org-mcp--tool-grep'."
-  (org-mcp-test--with-temp-org-files
-      ((present-file "* Section\ntoken found here\n"))
+  (org-mcp-test--with-temp-org-files ((present-file
+                                       "* Section\ntoken found here\n"))
     (let* ((missing-file
             (make-temp-name
-             (concat
-              temporary-file-directory "org-mcp-test-missing-")))
+             (concat temporary-file-directory "org-mcp-test-missing-")))
            (org-mcp-allowed-files (list present-file missing-file)))
       (let ((groups (org-mcp-test--grep-groups "token")))
         (should (= (length groups) 1))
-        (should
-         (string= (alist-get 'file (car groups)) present-file))))))
+        (should (string= (alist-get 'file (car groups)) present-file))))))
 
 (ert-deftest org-mcp-test-grep-uri-prefers-org-id-when-available ()
   "Pin that org-grep returns org-id:// URI when section has an ID."
@@ -9938,39 +9397,36 @@ of `org-mcp--tool-grep'."
       (should (= (length groups) 1))
       (should
        (string=
-        (alist-get 'uri (car groups))
-        org-mcp-test--content-with-id-uri)))))
+        (alist-get 'uri (car groups)) org-mcp-test--content-with-id-uri)))))
 
 (ert-deftest org-mcp-test-grep-uri-org-headline-when-no-id ()
   "Pin that org-grep returns a fully URL-encoded org-headline:// URI.
 Spaces must appear as `%20' and `/' in titles as `%2F', so the URI
 round-trips through `url-unhex-string' back to the original title."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* No ID Heading\nbody here\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* No ID Heading\nbody here\n"))
     (org-mcp-test--should-single-group-headline-uri
-     (org-mcp-test--grep-groups "body" test-file)
-     "No%20ID%20Heading")))
+     (org-mcp-test--grep-groups "body" test-file) "No%20ID%20Heading")))
 
 (ert-deftest org-mcp-test-grep-uri-percent-in-title-round-trips ()
   "Pin that a title containing `%' is fully encoded so it round-trips.
 `%20' in a title must become `%2520' in the URI (not stay as `%20'),
 otherwise `url-unhex-string' in the read path would corrupt it."
-  (org-mcp-test--with-temp-org-files ((test-file
-                                       "* 50%20done\nbody here\n"))
+  (org-mcp-test--with-temp-org-files ((test-file "* 50%20done\nbody here\n"))
     (org-mcp-test--should-single-group-headline-uri
      (org-mcp-test--grep-groups "body" test-file) "50%2520done")))
 
 (ert-deftest org-mcp-test-grep-case-insensitive-default ()
   "Pin that org-grep is case-insensitive by default."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* Section\nHello World content\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* Section\nHello World content\n"))
     (let ((groups (org-mcp-test--grep-groups "hello" test-file)))
       (should (= (length groups) 1)))))
 
 (ert-deftest org-mcp-test-grep-case-sensitive-opt-in ()
   "Pin that case_sensitive:true rejects case mismatches."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* Section\nHello World content\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* Section\nHello World content\n"))
     (let* ((result (org-mcp-test--call-grep "hello" test-file t))
            (groups (alist-get 'groups result)))
       (should (equal groups nil)))))
@@ -9978,19 +9434,14 @@ otherwise `url-unhex-string' in the read path would corrupt it."
 (ert-deftest org-mcp-test-grep-different-sections-separate-groups ()
   "Pin that matches in different sections produce separate groups."
   (org-mcp-test--with-temp-org-files
-      ((test-file
-        "* Section A\ntoken here\n* Section B\ntoken here\n"))
+      ((test-file "* Section A\ntoken here\n* Section B\ntoken here\n"))
     (let ((groups (org-mcp-test--grep-groups "token" test-file)))
       (should (= (length groups) 2))
       (should
-       (equal
-        (org-mcp-test--headline-path-titles (car groups))
-        '("Section A")))
+       (equal (org-mcp-test--headline-path-titles (car groups)) '("Section A")))
       (should
        (equal
-        (org-mcp-test--headline-path-titles
-         (cadr groups))
-        '("Section B"))))))
+        (org-mcp-test--headline-path-titles (cadr groups)) '("Section B"))))))
 
 (ert-deftest org-mcp-test-grep-multiple-matches-one-section ()
   "Pin that consecutive matches in the same section form one group."
@@ -10007,9 +9458,7 @@ past the matched line, making every match after the first report the
 first match's line number instead of its own."
   (org-mcp-test--with-temp-org-files
       ((test-file "* Section\nfirst match here\nsecond match here\n"))
-    (should
-     (equal
-      (org-mcp-test--grep-match-lines "match" test-file) '(2 3)))))
+    (should (equal (org-mcp-test--grep-match-lines "match" test-file) '(2 3)))))
 
 (ert-deftest org-mcp-test-grep-gapped-match-line-numbers ()
   "Pin that line numbers are absolute even when matches are not adjacent.
@@ -10018,9 +9467,7 @@ delta that would drift differently for non-consecutive matches."
   (org-mcp-test--with-temp-org-files
       ((test-file
         "* Section\nfirst match here\nskip this\nskip this too\nfifth match\n"))
-    (should
-     (equal
-      (org-mcp-test--grep-match-lines "match" test-file) '(2 5)))))
+    (should (equal (org-mcp-test--grep-match-lines "match" test-file) '(2 5)))))
 
 (ert-deftest org-mcp-test-grep-nested-headline-path ()
   "Pin that org-grep returns the full ancestor path in headline_path.
@@ -10028,23 +9475,22 @@ A match in a nested section lists all ancestor titles in order."
   (org-mcp-test--with-temp-org-files
       ((test-file "* Parent\n** Child\ndeep content here\n"))
     (let ((groups (org-mcp-test--grep-groups "deep" test-file)))
-      (org-mcp-test--should-single-group-path
-       groups '("Parent" "Child")))))
+      (org-mcp-test--should-single-group-path groups '("Parent" "Child")))))
 
 (ert-deftest org-mcp-test-grep-headline-path-entries-are-objects ()
   "Pin that each org-grep headline_path entry is a metadata object.
 Entries carry all seven per-node fields (title, todo, priority, tags,
 scheduled, deadline, uri); local tags distinguish the tagged ancestor
 from its descendants; the deepest entry's uri equals the group uri."
-  (org-mcp-test--with-temp-org-files
-      ((test-file
-        (format (concat
-                 "* Work :work:\n"
-                 "** TODO Big Project :project:\n"
-                 ":PROPERTIES:\n:ID: %s\n:END:\n"
-                 "*** WAIT Subtask\n"
-                 "findme here\n")
-                org-mcp-test--content-with-id-id)))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       (format
+                                        (concat
+                                         "* Work :work:\n"
+                                         "** TODO Big Project :project:\n"
+                                         ":PROPERTIES:\n:ID: %s\n:END:\n"
+                                         "*** WAIT Subtask\n"
+                                         "findme here\n")
+                                        org-mcp-test--content-with-id-id)))
     (let ((org-todo-keywords '((sequence "TODO" "WAIT" "|" "DONE"))))
       (let* ((result (org-mcp-test--call-grep "findme" test-file))
              (groups (alist-get 'groups result))
@@ -10055,24 +9501,17 @@ from its descendants; the deepest entry's uri equals the group uri."
          (equal
           (org-mcp-test--headline-path-titles group)
           '("Work" "Big Project" "Subtask")))
-        (org-mcp-test--should-node-metadata
-         (nth 0 path)
-         :tags '("work"))
+        (org-mcp-test--should-node-metadata (nth 0 path) :tags '("work"))
         (org-mcp-test--should-node-metadata
          (nth 1 path)
          :todo "TODO"
          :tags '("project")
          :uri org-mcp-test--content-with-id-uri)
-        (org-mcp-test--should-node-metadata
-         (nth 2 path)
-         :todo "WAIT"
-         :tags nil)
+        (org-mcp-test--should-node-metadata (nth 2 path) :todo "WAIT" :tags nil)
         (should
-         (string-prefix-p
-          "org-headline://" (alist-get 'uri (nth 0 path))))
+         (string-prefix-p "org-headline://" (alist-get 'uri (nth 0 path))))
         (should
-         (equal
-          (alist-get 'uri (nth 2 path)) (alist-get 'uri group)))))))
+         (equal (alist-get 'uri (nth 2 path)) (alist-get 'uri group)))))))
 
 (ert-deftest org-mcp-test-grep-match-in-pre-heading-content ()
   "Pin that org-grep matches lines before the first heading.
@@ -10080,13 +9519,11 @@ Such matches appear in a group with headline_path [] and a
 file-level URI (the trailing-slash org-headline:// form)."
   (org-mcp-test--with-temp-org-files
       ((test-file "This is pre-heading content\n* My Heading\n"))
-    (let ((groups
-           (org-mcp-test--grep-groups "pre-heading" test-file)))
+    (let ((groups (org-mcp-test--grep-groups "pre-heading" test-file)))
       (should (= (length groups) 1))
       (let ((group (car groups)))
         (should (equal (alist-get 'headline_path group) nil))
-        (should
-         (string-prefix-p "org-headline://" (alist-get 'uri group)))
+        (should (string-prefix-p "org-headline://" (alist-get 'uri group)))
         (should (string-suffix-p "/" (alist-get 'uri group)))
         (let ((matches (alist-get 'matches group)))
           (should (= (length matches) 1))
@@ -10101,32 +9538,28 @@ It returns the correct headline_path and match text."
       (should (= (length groups) 1))
       (let ((group (car groups)))
         (should
-         (equal
-          (org-mcp-test--headline-path-titles group) '("My Heading")))
+         (equal (org-mcp-test--headline-path-titles group) '("My Heading")))
         (let ((matches (alist-get 'matches group)))
           (should (= (length matches) 1))
           (should (= (alist-get 'line (car matches)) 2))
           (should
            (string=
-            (alist-get 'text (car matches))
-            "This is some body text")))))))
+            (alist-get 'text (car matches)) "This is some body text")))))))
 
 (ert-deftest org-mcp-test-grep-no-matches ()
   "Pin that org-grep returns {\"groups\":[]} when pattern is absent."
-  (org-mcp-test--with-temp-org-files ((test-file
-                                       "* Heading\nSome body text\n"))
-    (let ((result
-           (org-mcp-test--call-grep "XYZZY_NOT_IN_FILE" test-file)))
+  (org-mcp-test--with-temp-org-files ((test-file "* Heading\nSome body text\n"))
+    (let ((result (org-mcp-test--call-grep "XYZZY_NOT_IN_FILE" test-file)))
       (should (equal (alist-get 'groups result) nil)))))
 
 (ert-deftest org-mcp-test-grep-file-not-in-allowed-list ()
   "Pin that a `file' not in `org-mcp-allowed-files' is rejected.
 The file-access check fires before any search I/O, so the pattern
 and the file contents are irrelevant."
-  (org-mcp-test--assert-tool-error-message-regex
-   "org-grep"
-   '((pattern . "x") (file . "/not/allowed.org"))
-   "not in allowed"))
+  (org-mcp-test--assert-tool-error-message-regex "org-grep"
+                                                 '((pattern . "x")
+                                                   (file . "/not/allowed.org"))
+                                                 "not in allowed"))
 
 (ert-deftest org-mcp-test-grep-non-string-file ()
   "Pin that non-string `file' is rejected at the tool boundary.
@@ -10160,20 +9593,17 @@ physical lines, reporting only the end line and skipping occurrences
 on the second matched line -- violating the one-match-per-source-line
 contract.  Reject at the boundary to avoid silent wrong output."
   (org-mcp-test--assert-tool-error-message-regex
-   "org-grep"
-   '((pattern . "foo\nbar")) "single line"))
+   "org-grep" '((pattern . "foo\nbar")) "single line"))
 
-(ert-deftest
-    org-mcp-test-grep-file-field-is-canonical-for-relative-arg
-    ()
+(ert-deftest org-mcp-test-grep-file-field-is-canonical-for-relative-arg ()
   "Pin that the file field is the canonical absolute path.
 This holds even when a relative `file' arg resolves to an allowed
 file.
 The validation accepts a relative path (truename comparison), but the
 emitted `file' field and URI must use the canonical allowed-list form
 so follow-up reads (which require absolute paths) succeed."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* Heading\nbody token here\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* Heading\nbody token here\n"))
     (let* ((default-directory (file-name-directory test-file))
            (relative-file (file-name-nondirectory test-file))
            (result (org-mcp-test--call-grep "token" relative-file))
@@ -10186,11 +9616,10 @@ so follow-up reads (which require absolute paths) succeed."
 `org-get-outline-path' strips `[n/m]' and `[n%]' cookies; the grep
 path must use the same raw title `org-mcp--navigate-to-headline' matches
 on, so the emitted URI round-trips through `org-read-headline'."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* Tasks [1/3]\nbody token here\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* Tasks [1/3]\nbody token here\n"))
     (let ((groups (org-mcp-test--grep-groups "token" test-file)))
-      (org-mcp-test--should-single-group-path
-       groups '("Tasks [1/3]")))))
+      (org-mcp-test--should-single-group-path groups '("Tasks [1/3]")))))
 
 (ert-deftest org-mcp-test-grep-headline-path-raw-for-bracket-link ()
   "Pin that headline_path contains the raw bracket-link markup.
@@ -10198,22 +9627,19 @@ on, so the emitted URI round-trips through `org-read-headline'."
 the grep path must preserve raw markup so it matches
 `org-mcp--navigate-to-headline' which uses `org-get-heading t t t t'."
   (org-mcp-test--with-temp-org-files
-      ((test-file
-        "* See [[https://example.com][docs]]\nbody token here\n"))
+      ((test-file "* See [[https://example.com][docs]]\nbody token here\n"))
     (let ((groups (org-mcp-test--grep-groups "token" test-file)))
       (org-mcp-test--should-single-group-path
        groups '("See [[https://example.com][docs]]")))))
 
-(ert-deftest org-mcp-test-grep-uri-encodes-raw-title-with-stats-cookie
-    ()
+(ert-deftest org-mcp-test-grep-uri-encodes-raw-title-with-stats-cookie ()
   "Pin that the org-headline:// URI fragment encodes the raw cookie title.
 The fragment must contain `Tasks%20%5B1%2F3%5D' (raw), not the
 stripped `Tasks', so it round-trips through `org-read-headline'."
-  (org-mcp-test--with-temp-org-files
-      ((test-file "* Tasks [1/3]\nbody token here\n"))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       "* Tasks [1/3]\nbody token here\n"))
     (org-mcp-test--should-single-group-headline-uri
-     (org-mcp-test--grep-groups "token" test-file)
-     "Tasks%20%5B1%2F3%5D")))
+     (org-mcp-test--grep-groups "token" test-file) "Tasks%20%5B1%2F3%5D")))
 
 ;;; org-refile-headline tests
 
@@ -10240,8 +9666,7 @@ and POSITION are included only when non-nil."
    (when position
      `((position . ,position)))))
 
-(defun org-mcp-test--refile-and-verify
-    (test-file params expected-regex)
+(defun org-mcp-test--refile-and-verify (test-file params expected-regex)
   "Refile with PARAMS, assert success, and check TEST-FILE.
 TEST-FILE must match EXPECTED-REGEX after the move."
   (let ((result (org-mcp-test--refile-headline-result params)))
@@ -10255,10 +9680,8 @@ Success is reported, the returned URI is MOVER-ID's `org-id://' URI, and
 TEST-FILE still equals EXPECTED-CONTENT."
   (let ((result (org-mcp-test--refile-headline-result params)))
     (should (equal (alist-get 'success result) t))
-    (should
-     (equal (alist-get 'uri result) (concat "org-id://" mover-id)))
-    (should
-     (string= (org-mcp-test--read-file test-file) expected-content))))
+    (should (equal (alist-get 'uri result) (concat "org-id://" mover-id)))
+    (should (string= (org-mcp-test--read-file test-file) expected-content))))
 
 (defconst org-mcp-test--content-refile-two-tops
   "* Target\n* Mover\nBody line.\n"
@@ -10278,8 +9701,7 @@ Locks in the core same-file move: the subtree is re-leveled under the
 new parent, gets a minted ID, and the source copy is gone.  Also pins
 that a same-file refile leaves the user's kill ring untouched -- the
 deletion uses `delete-region', not `org-cut-subtree'."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-refile-two-tops
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-refile-two-tops
     '()
     (let ((kill-ring nil)
           (kill-ring-yank-pointer nil)
@@ -10294,22 +9716,18 @@ deletion uses `delete-region', not `org-cut-subtree'."
         (should (string-match-p "\\`org-id://" uri))
         (should (equal kill-ring '("SENTINEL")))
         (org-mcp-test--verify-file-matches
-         test-file
-         org-mcp-test--expected-refile-same-file-child-end-regex)))))
+         test-file org-mcp-test--expected-refile-same-file-child-end-regex)))))
 
-(defconst org-mcp-test--refile-sibling-id
-  "11111111-1111-1111-1111-111111111111"
+(defconst org-mcp-test--refile-sibling-id "11111111-1111-1111-1111-111111111111"
   "Stable UUID for a sibling headline that needs a pre-existing ID.")
 
-(defconst org-mcp-test--content-refile-lone-mover
-  "* Mover\nBody line.\n"
+(defconst org-mcp-test--content-refile-lone-mover "* Mover\nBody line.\n"
   "A single top-level `Mover' headline with a body line.")
 
 (defconst org-mcp-test--content-refile-lone-target "* Target\n"
   "A single top-level `Target' headline with no children.")
 
-(defconst org-mcp-test--content-refile-lone-target-no-newline
-  "* Target"
+(defconst org-mcp-test--content-refile-lone-target-no-newline "* Target"
   "A single top-level `Target' that ends mid-line (no trailing newline).")
 
 (defconst org-mcp-test--content-refile-siblings-target
@@ -10385,8 +9803,7 @@ fragment) and promotion of the subtree to level 1."
       (format "org-headline://%s/" test-file))
      org-mcp-test--expected-refile-nested-to-top-regex)))
 
-(defconst org-mcp-test--expected-refile-empty-source-regex
-  "\\`\\s-*\\'"
+(defconst org-mcp-test--expected-refile-empty-source-regex "\\`\\s-*\\'"
   "Regex matching a source file emptied of content after a move.")
 
 (defconst org-mcp-test--expected-refile-cross-target-regex
@@ -10413,22 +9830,20 @@ passed to `org-mcp-test--with-id-tracking'."
     (source-file target-file &optional after-uri)
   "Build params moving `Mover' in SOURCE-FILE under `Target' in TARGET-FILE.
 AFTER-URI, if non-nil, places the node after that sibling."
-  (org-mcp-test--refile-params
-   (format "org-headline://%s#Mover" source-file)
-   "Mover"
-   (format "org-headline://%s#Target" target-file)
-   after-uri))
+  (org-mcp-test--refile-params (format "org-headline://%s#Mover" source-file)
+                               "Mover"
+                               (format "org-headline://%s#Target" target-file)
+                               after-uri))
 
 (defun org-mcp-test--same-mover-target-params
     (test-file &optional after-uri position)
   "Build params moving `Mover' under `Target', both in TEST-FILE.
 AFTER-URI and POSITION, if non-nil, are forwarded to the move."
-  (org-mcp-test--refile-params
-   (format "org-headline://%s#Mover" test-file)
-   "Mover"
-   (format "org-headline://%s#Target" test-file)
-   after-uri
-   position))
+  (org-mcp-test--refile-params (format "org-headline://%s#Mover" test-file)
+                               "Mover"
+                               (format "org-headline://%s#Target" test-file)
+                               after-uri
+                               position))
 
 (defun org-mcp-test--verify-cross-refile (source-file target-file)
   "Assert SOURCE-FILE was emptied and TARGET-FILE got `Mover' under `Target'."
@@ -10437,11 +9852,9 @@ AFTER-URI and POSITION, if non-nil, are forwarded to the move."
   (org-mcp-test--verify-file-matches
    target-file org-mcp-test--expected-refile-cross-target-regex))
 
-(defun org-mcp-test--should-refile-no-id-leak
-    (target-file target-before)
+(defun org-mcp-test--should-refile-no-id-leak (target-file target-before)
   "Assert TARGET-FILE still equals TARGET-BEFORE and no Org ID was minted."
-  (should
-   (string= (org-mcp-test--read-file target-file) target-before))
+  (should (string= (org-mcp-test--read-file target-file) target-before))
   (should (null org-id-locations)))
 
 (defun org-mcp-test--cross-refile-and-verify (source-file target-file)
@@ -10449,8 +9862,7 @@ AFTER-URI and POSITION, if non-nil, are forwarded to the move."
 Asserts success and the standard cross-file layout."
   (let ((result
          (org-mcp-test--refile-headline-result
-          (org-mcp-test--cross-mover-target-params
-           source-file target-file))))
+          (org-mcp-test--cross-mover-target-params source-file target-file))))
     (should (equal (alist-get 'success result) t))
     (org-mcp-test--verify-cross-refile source-file target-file)))
 
@@ -10462,18 +9874,15 @@ TARGET-FILE must stay unchanged and `org-id-locations' must stay nil."
   `(let ((target-before (org-mcp-test--read-file target-file)))
      (org-mcp-test--assert-refile-error source-file ,params
        ,error-regex)
-     (org-mcp-test--should-refile-no-id-leak
-      target-file target-before)))
+     (org-mcp-test--should-refile-no-id-leak target-file target-before)))
 
-(defmacro org-mcp-test--with-cross-refile-no-id-leak
-    (params error-regex)
+(defmacro org-mcp-test--with-cross-refile-no-id-leak (params error-regex)
   "On a lone-`Mover' source and a siblings `Target', assert a clean failure.
 Refiling with PARAMS (evaluated with `source-file' and `target-file'
 bound) must error with ERROR-REGEX, mint no Org ID, and leave the
 target file unchanged."
   (declare (debug (form form)))
-  `(org-mcp-test--with-refile-files
-       org-mcp-test--content-refile-lone-mover
+  `(org-mcp-test--with-refile-files org-mcp-test--content-refile-lone-mover
        org-mcp-test--content-refile-siblings-target
        nil
      (org-mcp-test--assert-refile-no-id-leak ,params ,error-regex)))
@@ -10484,8 +9893,7 @@ Locks in the cross-file path: the subtree leaves the source file and
 lands under the target parent in the destination file.  Also pins that
 a cross-file refile leaves the user's kill ring untouched -- the
 source-side deletion uses `delete-region', not `org-cut-subtree'."
-  (org-mcp-test--with-refile-files
-      org-mcp-test--content-refile-lone-mover
+  (org-mcp-test--with-refile-files org-mcp-test--content-refile-lone-mover
       org-mcp-test--content-refile-lone-target
       nil
     (let ((kill-ring nil)
@@ -10496,22 +9904,19 @@ source-side deletion uses `delete-region', not `org-cut-subtree'."
       (org-mcp-test--cross-refile-and-verify source-file target-file)
       (should (equal kill-ring '("SENTINEL"))))))
 
-(ert-deftest
-    org-mcp-test-refile-headline-cross-file-target-no-trailing-newline
+(ert-deftest org-mcp-test-refile-headline-cross-file-target-no-trailing-newline
     ()
   "Refile into a target file that ends mid-line at `point-max'.
 The moved subtree lands on its own line below the target heading and
 the target's last line is not corrupted, even though the target file
 lacks a trailing newline (the insertion point is repaired during
 paste)."
-  (org-mcp-test--with-refile-files
-      org-mcp-test--content-refile-lone-mover
+  (org-mcp-test--with-refile-files org-mcp-test--content-refile-lone-mover
       org-mcp-test--content-refile-lone-target-no-newline
       nil
     (org-mcp-test--cross-refile-and-verify source-file target-file)))
 
-(ert-deftest
-    org-mcp-test-refile-cross-file-leaves-no-modified-visiting-buffer
+(ert-deftest org-mcp-test-refile-cross-file-leaves-no-modified-visiting-buffer
     ()
   "A cross-file refile leaves neither visiting temp buffer modified to kill.
 Cross-file `org-refile-headline' nests two `org-mcp--with-visiting-org-file'
@@ -10521,15 +9926,13 @@ temp buffers end up modified and must each be cleared before their own
 neither may be killed while modified; otherwise a live Emacs raises the
 stray modified-buffer kill prompt.  Guards the nested two-buffer
 cleanup that the single-buffer edit-body tests do not exercise."
-  (org-mcp-test--with-refile-files
-      org-mcp-test--content-refile-lone-mover
+  (org-mcp-test--with-refile-files org-mcp-test--content-refile-lone-mover
       org-mcp-test--content-refile-lone-target
       nil
     (org-mcp-test--with-file-buffer src-buf source-file
       (org-mcp-test--with-file-buffer tgt-buf target-file
         (org-mcp-test--asserting-no-modified-buffer-killed
-          (org-mcp-test--cross-refile-and-verify
-           source-file target-file))))))
+          (org-mcp-test--cross-refile-and-verify source-file target-file))))))
 
 (defmacro org-mcp-test--assert-refile-error
     (test-file params &optional error-regex)
@@ -10552,24 +9955,21 @@ stay unchanged."
      (org-mcp-test--assert-refile-error test-file ,params
        ,error-regex)))
 
-(defconst org-mcp-test--content-refile-parent-child
-  "* Parent\n** Child\n"
+(defconst org-mcp-test--content-refile-parent-child "* Parent\n** Child\n"
   "A `Parent' headline with a single nested `Child'.")
 
-(ert-deftest org-mcp-test-refile-headline-into-own-descendant-rejected
-    ()
+(ert-deftest org-mcp-test-refile-headline-into-own-descendant-rejected ()
   "Refiling a node under its own child is rejected; file unchanged.
 Guards against creating a cycle (a node becoming its own descendant)."
   (org-mcp-test--assert-same-file-refile-error
-      org-mcp-test--content-refile-parent-child
-      '()
+      org-mcp-test--content-refile-parent-child '()
     (org-mcp-test--refile-params
-     (format "org-headline://%s#Parent" test-file) "Parent"
+     (format "org-headline://%s#Parent" test-file)
+     "Parent"
      (format "org-headline://%s#Parent/Child" test-file))
     "itself or its own subtree"))
 
-(defconst org-mcp-test--refile-mover-id
-  "22222222-2222-2222-2222-222222222222"
+(defconst org-mcp-test--refile-mover-id "22222222-2222-2222-2222-222222222222"
   "Stable UUID assigned to the `Mover' headline.
 Used in fixtures that need a pre-existing node ID.")
 
@@ -10585,8 +9985,7 @@ POSITION, if non-nil, are forwarded to the move."
    after-uri
    position))
 
-(defmacro org-mcp-test--assert-refile-noop
-    (content id-locations params)
+(defmacro org-mcp-test--assert-refile-noop (content id-locations params)
   "Set up CONTENT under `test-file' and assert refiling with PARAMS is a no-op.
 ID-LOCATIONS registers the pre-existing node IDs; PARAMS is evaluated
 with `test-file' bound.  The move returns the `Mover' node's existing
@@ -10633,35 +10032,33 @@ existing URI is returned."
   (org-mcp-test--assert-same-file-refile-error
       org-mcp-test--content-refile-after-sibling
       (list org-mcp-test--refile-sibling-id)
-    (org-mcp-test--same-mover-target-params
-     test-file
-     (concat "org-id://" org-mcp-test--refile-sibling-id) "end")
+    (org-mcp-test--same-mover-target-params test-file
+                                            (concat
+                                             "org-id://"
+                                             org-mcp-test--refile-sibling-id)
+                                            "end")
     "mutually exclusive"))
 
-(ert-deftest org-mcp-test-refile-headline-after-uri-top-level-rejected
-    ()
+(ert-deftest org-mcp-test-refile-headline-after-uri-top-level-rejected ()
   "After_uri combined with a top-level target is rejected."
   (org-mcp-test--assert-same-file-refile-error
       org-mcp-test--content-refile-after-sibling
       (list org-mcp-test--refile-sibling-id)
-    (org-mcp-test--refile-params (format "org-headline://%s#Mover"
-                                         test-file)
-                                 "Mover"
-                                 (format "org-headline://%s/"
-                                         test-file)
-                                 (concat
-                                  "org-id://"
-                                  org-mcp-test--refile-sibling-id))
+    (org-mcp-test--refile-params
+     (format "org-headline://%s#Mover" test-file)
+     "Mover"
+     (format "org-headline://%s/" test-file)
+     (concat "org-id://" org-mcp-test--refile-sibling-id))
     "top-level target_parent_uri"))
 
 (ert-deftest org-mcp-test-refile-headline-after-uri-self-rejected ()
   "After_uri referring to the node being refiled is rejected."
   (org-mcp-test--assert-same-file-refile-error
-      org-mcp-test--content-refile-noop
-      (list org-mcp-test--refile-mover-id)
-    (org-mcp-test--id-mover-target-params
-     test-file
-     (concat "org-id://" org-mcp-test--refile-mover-id))
+      org-mcp-test--content-refile-noop (list org-mcp-test--refile-mover-id)
+    (org-mcp-test--id-mover-target-params test-file
+                                          (concat
+                                           "org-id://"
+                                           org-mcp-test--refile-mover-id))
     "being refiled"))
 
 (defconst org-mcp-test--content-refile-preserve
@@ -10702,8 +10099,7 @@ Its `Subchild' moves too, re-leveled by one.")
 It keeps TODO state, priority, tags, properties, body, and child
 structure."
   (let ((org-todo-keywords '((sequence "TODO" "DONE"))))
-    (org-mcp-test--with-id-setup test-file
-        org-mcp-test--content-refile-preserve
+    (org-mcp-test--with-id-setup test-file org-mcp-test--content-refile-preserve
       (list org-mcp-test--refile-mover-id)
       (org-mcp-test--refile-and-verify
        test-file
@@ -10716,8 +10112,7 @@ structure."
 (ert-deftest org-mcp-test-refile-headline-title-mismatch-rejected ()
   "Refile fails when current_title does not match; file unchanged."
   (org-mcp-test--assert-same-file-refile-error
-      org-mcp-test--content-refile-two-tops
-      '()
+      org-mcp-test--content-refile-two-tops '()
     (org-mcp-test--refile-params
      (format "org-headline://%s#Mover" test-file)
      "Wrong Title"
@@ -10727,8 +10122,7 @@ structure."
 (ert-deftest org-mcp-test-refile-headline-whole-file-uri-rejected ()
   "A source URI identifying a whole file (no headline) is rejected."
   (org-mcp-test--assert-same-file-refile-error
-      org-mcp-test--content-refile-two-tops
-      '()
+      org-mcp-test--content-refile-two-tops '()
     (org-mcp-test--refile-params
      (format "org-headline://%s/" test-file)
      "Mover"
@@ -10770,14 +10164,12 @@ Pins both that the pre-existing ID is carried across files unchanged,
 not re-minted -- the returned URI equals the original `org-id://' URI
 -- and the `org-id-locations' repair: the moved node is read back via
 that URI and yields the destination content."
-  (org-mcp-test--with-refile-files
-      org-mcp-test--content-refile-mover-with-id
+  (org-mcp-test--with-refile-files org-mcp-test--content-refile-mover-with-id
       org-mcp-test--content-refile-lone-target
       `((,org-mcp-test--refile-mover-id . ,source-file))
     (let ((result
            (org-mcp-test--refile-headline-result
-            (org-mcp-test--cross-mover-target-params
-             source-file target-file))))
+            (org-mcp-test--cross-mover-target-params source-file target-file))))
       (should
        (equal
         (alist-get 'uri result)
@@ -10785,9 +10177,7 @@ that URI and yields the destination content."
       (org-mcp-test--call-read-by-id-and-check
        org-mcp-test--refile-mover-id "Body line"))))
 
-(ert-deftest
-    org-mcp-test-refile-headline-cross-file-resolves-no-tracking
-    ()
+(ert-deftest org-mcp-test-refile-headline-cross-file-resolves-no-tracking ()
   "Cross-file move's URI resolves with global ID tracking off.
 Resolution falls back to scanning the allowed files."
   (org-mcp-test--with-temp-org-files
@@ -10805,24 +10195,22 @@ Resolution falls back to scanning the allowed files."
         (org-mcp-test--call-read-by-id-and-check
          (match-string 1 uri) "Body line")))))
 
-(ert-deftest
-    org-mcp-test-refile-headline-cross-file-bad-parent-no-id-leak
-    ()
+(ert-deftest org-mcp-test-refile-headline-cross-file-bad-parent-no-id-leak ()
   "A cross-file refile to a missing target parent registers no Org ID.
 The source headline has no ID; the target-parent lookup fails, so this
 pins that the ID is minted only after the target is validated -- a
 rejected move leaves `org-id-locations' untouched and both files
 unchanged."
-  (org-mcp-test--with-cross-refile-no-id-leak
-   (org-mcp-test--refile-params
-    (format "org-headline://%s#Mover" source-file)
-    "Mover"
-    (format "org-headline://%s#Nonexistent" target-file))
-   "Cannot find headline"))
+  (org-mcp-test--with-cross-refile-no-id-leak (org-mcp-test--refile-params
+                                               (format "org-headline://%s#Mover"
+                                                       source-file)
+                                               "Mover"
+                                               (format
+                                                "org-headline://%s#Nonexistent"
+                                                target-file))
+                                              "Cannot find headline"))
 
-(ert-deftest
-    org-mcp-test-refile-headline-cross-file-bad-after-uri-no-id-leak
-    ()
+(ert-deftest org-mcp-test-refile-headline-cross-file-bad-after-uri-no-id-leak ()
   "A cross-file refile after a missing sibling registers no Org ID.
 The `after_uri' sibling is absent under the target parent, so sibling
 resolution fails before the ID is minted -- `org-id-locations' stays
@@ -10839,8 +10227,7 @@ The node lands among the target's children, not the source's,
 immediately after the named sibling in the destination file, and the
 source is emptied.  Pins that `after_uri' resolves against the target
 buffer."
-  (org-mcp-test--with-refile-files
-      org-mcp-test--content-refile-lone-mover
+  (org-mcp-test--with-refile-files org-mcp-test--content-refile-lone-mover
       org-mcp-test--content-refile-siblings-target
       nil
     (let ((result
@@ -10852,12 +10239,9 @@ buffer."
       (org-mcp-test--verify-file-matches
        target-file org-mcp-test--expected-refile-after-sibling-regex)
       (org-mcp-test--verify-file-matches
-       source-file
-       org-mcp-test--expected-refile-empty-source-regex))))
+       source-file org-mcp-test--expected-refile-empty-source-regex))))
 
-(ert-deftest
-    org-mcp-test-refile-headline-same-file-bad-after-uri-no-id-leak
-    ()
+(ert-deftest org-mcp-test-refile-headline-same-file-bad-after-uri-no-id-leak ()
   "A same-file refile after a missing sibling registers no Org ID.
 The source headline has no ID and the `after_uri' sibling is absent
 under the target parent, so sibling resolution fails -- the rejected
@@ -10867,9 +10251,10 @@ unchanged."
       org-mcp-test--content-refile-after-sibling
     '()
     (org-mcp-test--assert-refile-error test-file
-      (org-mcp-test--same-mover-target-params
-       test-file
-       (concat "org-id://" org-mcp-test--refile-mover-id))
+      (org-mcp-test--same-mover-target-params test-file
+                                              (concat
+                                               "org-id://"
+                                               org-mcp-test--refile-mover-id))
       "not found under parent")
     (should (null org-id-locations))))
 
@@ -10888,8 +10273,7 @@ With `org-adapt-indentation' non-nil, the body is indented.  The tool
 does not override the user's setting, so this pins the indented output
 under the pre-Org-9.5 default that the other refile tests (which bind
 the setting to nil) do not exercise."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-refile-two-tops
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-refile-two-tops
     '()
     (let* ((org-adapt-indentation t)
            (result
@@ -10899,8 +10283,7 @@ the setting to nil) do not exercise."
               (org-mcp-test--same-mover-target-params test-file)))))
       (should (equal (alist-get 'success result) t))
       (org-mcp-test--verify-file-matches
-       test-file
-       org-mcp-test--expected-refile-adapt-indentation-regex))))
+       test-file org-mcp-test--expected-refile-adapt-indentation-regex))))
 
 (defconst org-mcp-test--content-refile-start
   "* Target\n** Existing\n* Mover\nBody line.\n"
@@ -10917,17 +10300,14 @@ the setting to nil) do not exercise."
 
 (ert-deftest org-mcp-test-refile-headline-position-start ()
   "Refile with position=start places the node as the first child."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-refile-start
-    '()
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-refile-start '()
     (org-mcp-test--refile-and-verify
      test-file
-     (org-mcp-test--refile-params
-      (format "org-headline://%s#Mover" test-file)
-      "Mover"
-      (format "org-headline://%s#Target" test-file)
-      nil
-      "start")
+     (org-mcp-test--refile-params (format "org-headline://%s#Mover" test-file)
+                                  "Mover"
+                                  (format "org-headline://%s#Target" test-file)
+                                  nil
+                                  "start")
      org-mcp-test--expected-refile-start-regex)))
 
 (defconst org-mcp-test--content-refile-promote
@@ -10946,8 +10326,7 @@ the setting to nil) do not exercise."
 
 (ert-deftest org-mcp-test-refile-headline-promote-to-top-level ()
   "Refiling a deep subtree to top level promotes it and its children."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-refile-promote
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-refile-promote
     '()
     (org-mcp-test--refile-and-verify
      test-file
@@ -10988,8 +10367,7 @@ the setting to nil) do not exercise."
   "Reorder a child within its own parent via after_uri.
 Exercises insertion-marker stability when the cut source precedes the
 insertion point (the marker must shift back over the removed text)."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-refile-reorder
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-refile-reorder
     (list org-mcp-test--refile-sibling-id)
     (org-mcp-test--refile-and-verify
      test-file
@@ -11023,7 +10401,8 @@ reach."
       org-mcp-test--content-refile-noop-top-level
       (list org-mcp-test--refile-mover-id)
     (org-mcp-test--refile-params
-     (concat "org-id://" org-mcp-test--refile-mover-id) "Mover"
+     (concat "org-id://" org-mcp-test--refile-mover-id)
+     "Mover"
      (format "org-headline://%s/" test-file))))
 
 (defconst org-mcp-test--content-refile-noop-after
@@ -11050,11 +10429,11 @@ The node is already in that slot and has an ID.  Exercises the
 `after-id' branch of `org-mcp--refile-noop-p'."
   (org-mcp-test--assert-refile-noop
       org-mcp-test--content-refile-noop-after
-      (list
-       org-mcp-test--refile-sibling-id org-mcp-test--refile-mover-id)
-    (org-mcp-test--id-mover-target-params
-     test-file
-     (concat "org-id://" org-mcp-test--refile-sibling-id))))
+      (list org-mcp-test--refile-sibling-id org-mcp-test--refile-mover-id)
+    (org-mcp-test--id-mover-target-params test-file
+                                          (concat
+                                           "org-id://"
+                                           org-mcp-test--refile-sibling-id))))
 
 (ert-deftest org-mcp-test-refile-headline-noop-position-start ()
   "Refiling a first child with position=start is a no-op.
@@ -11075,8 +10454,7 @@ drawer land at column 0 regardless of the Org default."
     (json-read-from-string
      (mcp-server-lib-ert-call-tool "org-set-planning" params))))
 
-(defmacro org-mcp-test--with-set-planning
-    (content planning-params &rest body)
+(defmacro org-mcp-test--with-set-planning (content planning-params &rest body)
   "Run BODY after calling org-set-planning on the bare `Task' headline.
 CONTENT is written to a temp file bound to `test-file'.  PLANNING-PARAMS
 is an alist of org-set-planning arguments without `uri' (values must be
@@ -11182,8 +10560,7 @@ resulting timestamps are returned."
   "Clear an existing SCHEDULED entry.
 Pins that clear_scheduled removes the planning line entirely and the
 returned scheduled value is null."
-  (org-mcp-test--with-set-planning
-      org-mcp-test--content-planning-scheduled
+  (org-mcp-test--with-set-planning org-mcp-test--content-planning-scheduled
       '((clear_scheduled . t))
     (org-mcp-test--should-planning-cleared test-file result)))
 
@@ -11199,8 +10576,7 @@ returned scheduled value is null."
   "A JSON `false' clear_scheduled must not clear the entry.
 Elisp treats `:json-false' as truthy, so a naive `when' would wrongly
 clear; this pins the boolean normalization at the tool boundary."
-  (org-mcp-test--with-set-planning
-      org-mcp-test--content-planning-scheduled
+  (org-mcp-test--with-set-planning org-mcp-test--content-planning-scheduled
       '((deadline . "2026-06-26") (clear_scheduled . :json-false))
     (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat>"))
     (should (equal (alist-get 'deadline result) "<2026-06-26 Fri>"))
@@ -11211,8 +10587,7 @@ clear; this pins the boolean normalization at the tool boundary."
   "* TODO Task\nDEADLINE: <2026-06-25 Thu> SCHEDULED: <2026-06-20 Sat>\n"
   "TODO headline with both DEADLINE and SCHEDULED on one planning line.")
 
-(ert-deftest org-mcp-test-set-planning-clear-deadline-keeps-scheduled
-    ()
+(ert-deftest org-mcp-test-set-planning-clear-deadline-keeps-scheduled ()
   "Clear DEADLINE from a shared planning line, keeping SCHEDULED.
 Pins clear_deadline and that the surviving keyword collapses onto its
 own line."
@@ -11236,18 +10611,14 @@ own line."
   "Set SCHEDULED on a headline addressed by an org-id:// URI.
 Pins that the ID form resolves, the body and existing ID drawer are
 preserved, and the returned URI is the same org-id:// URI."
-  (org-mcp-test--with-id-setup test-file
-      org-mcp-test--content-with-id-todo
+  (org-mcp-test--with-id-setup test-file org-mcp-test--content-with-id-todo
     `(,org-mcp-test--content-with-id-id)
     (let ((result
            (org-mcp-test--set-planning-result
             `((uri . ,org-mcp-test--content-with-id-uri)
               (scheduled . "2026-06-20")))))
-      (should
-       (equal (alist-get 'scheduled result) "<2026-06-20 Sat>"))
-      (should
-       (equal
-        (alist-get 'uri result) org-mcp-test--content-with-id-uri))
+      (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat>"))
+      (should (equal (alist-get 'uri result) org-mcp-test--content-with-id-uri))
       (org-mcp-test--verify-file-matches
        test-file org-mcp-test--expected-planning-by-id-regex))))
 
@@ -11285,8 +10656,7 @@ Pins the hybrid splice: Org resolves the date, then the -3d warning is
 spliced into the timestamp (org-read-date alone would drop it)."
   (org-mcp-test--with-set-planning org-mcp-test--content-planning-bare
       '((scheduled . "2026-06-20 -3d"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat -3d>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat -3d>"))
     (org-mcp-test--verify-file-matches
      test-file org-mcp-test--expected-planning-warning-regex)))
 
@@ -11298,18 +10668,15 @@ spliced into the timestamp (org-read-date alone would drop it)."
    "\\'")
   "Regex: `Task' scheduled with both repeater and warning cookies.")
 
-(ert-deftest org-mcp-test-set-planning-scheduled-repeater-and-warning
-    ()
+(ert-deftest org-mcp-test-set-planning-scheduled-repeater-and-warning ()
   "Set SCHEDULED with both a repeater and a warning cookie.
 Pins Org's canonical repeater-then-warning order in the spliced
 timestamp."
   (org-mcp-test--with-set-planning org-mcp-test--content-planning-bare
       '((scheduled . "2026-06-20 +1w -3d"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat +1w -3d>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat +1w -3d>"))
     (org-mcp-test--verify-file-matches
-     test-file
-     org-mcp-test--expected-planning-repeater-warning-regex)))
+     test-file org-mcp-test--expected-planning-repeater-warning-regex)))
 
 (defconst org-mcp-test--expected-planning-time-regex
   (concat
@@ -11323,8 +10690,7 @@ timestamp."
   "Set SCHEDULED with a time-of-day (no cookies)."
   (org-mcp-test--with-set-planning org-mcp-test--content-planning-bare
       '((scheduled . "2026-06-20 14:00"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat 14:00>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat 14:00>"))
     (org-mcp-test--verify-file-matches
      test-file org-mcp-test--expected-planning-time-regex)))
 
@@ -11332,13 +10698,11 @@ timestamp."
   "* TODO Task\nSCHEDULED: <2026-06-13 Sat +1w>\n"
   "TODO headline scheduled with a weekly repeater, no properties.")
 
-(ert-deftest org-mcp-test-set-planning-reschedule-preserves-repeater
-    ()
+(ert-deftest org-mcp-test-set-planning-reschedule-preserves-repeater ()
   "Re-scheduling without a cookie preserves an existing repeater.
 Pins that Org's repeater preservation is left intact when the client
 supplies a plain date."
-  (org-mcp-test--with-set-planning
-      org-mcp-test--content-planning-repeating
+  (org-mcp-test--with-set-planning org-mcp-test--content-planning-repeating
       '((scheduled . "2026-06-20"))
     (org-mcp-test--should-scheduled
      test-file
@@ -11358,14 +10722,11 @@ supplies a plain date."
   "Re-scheduling with a cookie replaces the existing repeater.
 Pins the strip-then-append rule: Org first preserves +1w on the new
 date, then the splice removes it and applies the requested +2w."
-  (org-mcp-test--with-set-planning
-      org-mcp-test--content-planning-repeating
+  (org-mcp-test--with-set-planning org-mcp-test--content-planning-repeating
       '((scheduled . "2026-06-20 +2w"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat +2w>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat +2w>"))
     (org-mcp-test--verify-file-matches
-     test-file
-     org-mcp-test--expected-planning-replaced-repeater-regex)))
+     test-file org-mcp-test--expected-planning-replaced-repeater-regex)))
 
 (defun org-mcp-test--set-planning-expecting-error
     (test-file params &optional error-message-regex)
@@ -11386,20 +10747,22 @@ headline URI is prepended.  ERROR-MESSAGE-REGEX, if non-nil, must match
 the signalled error's message string."
   (declare (indent 2) (debug (form form &optional form)))
   `(org-mcp-test--with-temp-org-files ((test-file ,content))
-     (org-mcp-test--set-planning-expecting-error
-      test-file
-      (cons
-       (cons 'uri (format "org-headline://%s#Task" test-file))
-       ,extra-params)
-      ,error-message-regex)))
+     (org-mcp-test--set-planning-expecting-error test-file
+                                                 (cons
+                                                  (cons
+                                                   'uri
+                                                   (format
+                                                    "org-headline://%s#Task"
+                                                    test-file))
+                                                  ,extra-params)
+                                                 ,error-message-regex)))
 
 (ert-deftest org-mcp-test-set-planning-requires-an-action ()
   "Providing none of the four planning arguments is a validation error."
   (org-mcp-test--assert-set-planning-error
       org-mcp-test--content-planning-bare nil))
 
-(ert-deftest org-mcp-test-set-planning-rejects-set-and-clear-conflict
-    ()
+(ert-deftest org-mcp-test-set-planning-rejects-set-and-clear-conflict ()
   "Setting and clearing the same field in one call is a validation error."
   (org-mcp-test--assert-set-planning-error
       org-mcp-test--content-planning-bare
@@ -11412,8 +10775,8 @@ the signalled error's message string."
 
 (ert-deftest org-mcp-test-set-planning-with-modified-buffer ()
   "Setting planning fails when a visiting buffer has unsaved changes."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-planning-bare))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-planning-bare))
     (org-mcp-test--with-file-buffer buffer test-file
       (with-current-buffer buffer
         (goto-char (point-max))
@@ -11440,16 +10803,12 @@ Pins that two cookie splices on the same planning line do not disturb
 each other's timestamp."
   (org-mcp-test--with-set-planning org-mcp-test--content-planning-bare
       '((scheduled . "2026-06-20 +1w") (deadline . "2026-06-25 -3d"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat +1w>"))
-    (should
-     (equal (alist-get 'deadline result) "<2026-06-25 Thu -3d>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat +1w>"))
+    (should (equal (alist-get 'deadline result) "<2026-06-25 Thu -3d>"))
     (org-mcp-test--verify-file-matches
      test-file org-mcp-test--expected-planning-both-cookies-regex)))
 
-(ert-deftest
-    org-mcp-test-set-planning-rejects-deadline-and-clear-conflict
-    ()
+(ert-deftest org-mcp-test-set-planning-rejects-deadline-and-clear-conflict ()
   "Setting and clearing deadline in the same call is a validation error."
   (org-mcp-test--assert-set-planning-error
       org-mcp-test--content-planning-bare
@@ -11468,8 +10827,7 @@ each other's timestamp."
   "Clear a lone DEADLINE, removing the whole planning line.
 Pins that `(org-deadline (4))' on a deadline-only entry leaves no
 residual planning line."
-  (org-mcp-test--with-set-planning
-      org-mcp-test--content-planning-deadline
+  (org-mcp-test--with-set-planning org-mcp-test--content-planning-deadline
       '((clear_deadline . t))
     (should (null (alist-get 'deadline result)))
     (should (null (alist-get 'scheduled result)))
@@ -11489,16 +10847,17 @@ succeed, leaving no planning line."
 Pins that `org-set-planning' refuses a fragment-less `org-headline://'
 URI with a clean validation error, rather than silently applying the
 planning change to the file's first heading."
-  (org-mcp-test--with-temp-org-files
-      ((test-file org-mcp-test--content-planning-bare))
-    (org-mcp-test--set-planning-expecting-error
-     test-file
-     `((uri . ,(format "org-headline://%s/" test-file))
-       (scheduled . "2026-06-20"))
-     "not a whole file")))
+  (org-mcp-test--with-temp-org-files ((test-file
+                                       org-mcp-test--content-planning-bare))
+    (org-mcp-test--set-planning-expecting-error test-file
+                                                `((uri
+                                                   .
+                                                   ,(format "org-headline://%s/"
+                                                            test-file))
+                                                  (scheduled . "2026-06-20"))
+                                                "not a whole file")))
 
-(ert-deftest org-mcp-test-set-planning-rejects-invalid-repeater-prefix
-    ()
+(ert-deftest org-mcp-test-set-planning-rejects-invalid-repeater-prefix ()
   "A `.++' repeater prefix is not spliced as a cookie.
 Pins the tightened repeater grammar: `.++1w' is not a valid Org
 repeater, so it is left in the date chunk (where Org discards it)
@@ -11523,8 +10882,7 @@ Pins that the `/M' habit interval is recognized as part of the repeater
 and spliced into the timestamp, not dropped along with the date chunk."
   (org-mcp-test--with-set-planning org-mcp-test--content-planning-bare
       '((scheduled . "2026-06-20 .+1d/2d"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat .+1d/2d>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat .+1d/2d>"))
     (org-mcp-test--verify-file-matches
      test-file org-mcp-test--expected-planning-habit-regex)))
 
@@ -11532,21 +10890,16 @@ and spliced into the timestamp, not dropped along with the date chunk."
   "* TODO Task\nSCHEDULED: <2026-06-13 Sat +1w/2w>\n"
   "TODO headline scheduled with a habit-style repeater interval.")
 
-(ert-deftest
-    org-mcp-test-set-planning-reschedule-replaces-habit-repeater
-    ()
+(ert-deftest org-mcp-test-set-planning-reschedule-replaces-habit-repeater ()
   "Re-scheduling with a cookie replaces an existing habit repeater.
 Pins that the strip step removes a `+1w/2w' habit repeater that Org
 preserves across the reschedule, so the requested `+2w' replaces it
 instead of duplicating onto it."
-  (org-mcp-test--with-set-planning
-      org-mcp-test--content-planning-habit
+  (org-mcp-test--with-set-planning org-mcp-test--content-planning-habit
       '((scheduled . "2026-06-20 +2w"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat +2w>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat +2w>"))
     (org-mcp-test--verify-file-matches
-     test-file
-     org-mcp-test--expected-planning-replaced-repeater-regex)))
+     test-file org-mcp-test--expected-planning-replaced-repeater-regex)))
 
 (defconst org-mcp-test--regex-planning-relative-resolved
   (concat
@@ -11568,8 +10921,7 @@ and leave today's date with a spurious cookie)."
     (should
      (string-match-p
       (concat
-       "\\`<[0-9]\\{4\\}-[0-9]\\{2\\}-[0-9]\\{2\\}"
-       " [A-Z][a-z][a-z]>\\'")
+       "\\`<[0-9]\\{4\\}-[0-9]\\{2\\}-[0-9]\\{2\\}" " [A-Z][a-z][a-z]>\\'")
       (alist-get 'scheduled result)))
     (org-mcp-test--verify-file-matches
      test-file org-mcp-test--regex-planning-relative-resolved)))
@@ -11587,11 +10939,9 @@ and leave today's date with a spurious cookie)."
 Pins that the doubled-plus repeater prefix is recognized and spliced."
   (org-mcp-test--with-set-planning org-mcp-test--content-planning-bare
       '((scheduled . "2026-06-20 ++2w"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat ++2w>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat ++2w>"))
     (org-mcp-test--verify-file-matches
-     test-file
-     org-mcp-test--expected-planning-cumulative-repeater-regex)))
+     test-file org-mcp-test--expected-planning-cumulative-repeater-regex)))
 
 (defconst org-mcp-test--expected-planning-restart-repeater-regex
   (concat
@@ -11606,11 +10956,9 @@ Pins that the doubled-plus repeater prefix is recognized and spliced."
 Pins that the dot-plus repeater prefix is recognized and spliced."
   (org-mcp-test--with-set-planning org-mcp-test--content-planning-bare
       '((scheduled . "2026-06-20 .+2w"))
-    (should
-     (equal (alist-get 'scheduled result) "<2026-06-20 Sat .+2w>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat .+2w>"))
     (org-mcp-test--verify-file-matches
-     test-file
-     org-mcp-test--expected-planning-restart-repeater-regex)))
+     test-file org-mcp-test--expected-planning-restart-repeater-regex)))
 
 (ert-deftest org-mcp-test-set-planning-clear-absent-scheduled ()
   "Clearing a SCHEDULED that is absent is a benign no-op success.
@@ -11644,9 +10992,7 @@ first two tokens) while the +1w repeater is peeled and spliced, so the
 two do not interfere."
   (org-mcp-test--with-set-planning org-mcp-test--content-planning-bare
       '((scheduled . "2026-06-20 14:00 +1w"))
-    (should
-     (equal
-      (alist-get 'scheduled result) "<2026-06-20 Sat 14:00 +1w>"))
+    (should (equal (alist-get 'scheduled result) "<2026-06-20 Sat 14:00 +1w>"))
     (org-mcp-test--verify-file-matches
      test-file org-mcp-test--expected-planning-time-repeater-regex)))
 

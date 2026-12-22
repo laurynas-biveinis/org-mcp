@@ -136,8 +136,7 @@ no-meaningful-content lookup downstream."
   "Throw validation error MESSAGE with ARGS for tool operations."
   (mcp-server-lib-tool-throw (apply #'format message args)))
 
-(defun org-mcp--validate-string-field
-    (value field-name &optional allow-nil)
+(defun org-mcp--validate-string-field (value field-name &optional allow-nil)
   "Validate VALUE is a string and signal a tool error if not.
 FIELD-NAME is the wire-protocol parameter name embedded into the
 error message so the caller can pinpoint which input to fix.  When
@@ -168,16 +167,14 @@ to nil so callers can test the result with ordinary truthiness."
 (defun org-mcp--resource-validation-error (message &rest args)
   "Signal validation error MESSAGE with ARGS for resource operations."
   (mcp-server-lib-resource-signal-error
-   mcp-server-lib-jsonrpc-error-invalid-params
-   (apply #'format message args)))
+   mcp-server-lib-jsonrpc-error-invalid-params (apply #'format message args)))
 
 (defun org-mcp--state-mismatch-error (expected found context)
   "Throw state mismatch error.
 EXPECTED is the expected value, FOUND is the actual value,
 CONTEXT describes what is being compared."
   (mcp-server-lib-tool-throw
-   (format "%s mismatch: expected '%s', found '%s'"
-           context expected found)))
+   (format "%s mismatch: expected '%s', found '%s'" context expected found)))
 
 (defun org-mcp--resource-not-found-error (resource-type identifier)
   "Signal resource not found error.
@@ -267,8 +264,7 @@ items -- it still appears in the raw agenda text."
           (save-excursion
             (goto-char marker)
             (when (org-at-heading-p)
-              (car
-               (last (org-mcp--headline-path-nodes allowed))))))))))
+              (car (last (org-mcp--headline-path-nodes allowed))))))))))
 
 (defun org-mcp--agenda-blocks ()
   "Walk the current agenda buffer into a list of block alists.
@@ -296,9 +292,8 @@ contribute no item but remain in the agenda text."
      ((flush
        ()
        (when (or in-block items)
-         (push `((header . ,header)
-                 (items . ,(vconcat (nreverse items))))
-               blocks))))
+         (push
+          `((header . ,header) (items . ,(vconcat (nreverse items)))) blocks))))
      (goto-char (point-min))
      (while (not (eobp))
        (let ((bol (line-beginning-position)))
@@ -314,12 +309,9 @@ contribute no item but remain in the agenda text."
            (clrhash seen))
           ((get-text-property bol 'org-hd-marker)
            (let* ((marker (get-text-property bol 'org-hd-marker))
-                  (key
-                   (cons
-                    (marker-buffer marker) (marker-position marker))))
+                  (key (cons (marker-buffer marker) (marker-position marker))))
              (when-let* ((fresh (not (gethash key seen)))
-                         (node
-                          (org-mcp--agenda-node-at-marker marker)))
+                         (node (org-mcp--agenda-node-at-marker marker)))
                (puthash key t seen)
                (push node items))))))
        (forward-line 1))
@@ -372,34 +364,33 @@ must ensure AGENDA-FILES is non-nil."
   (cl-assert agenda-files)
   (let ((modified-buffers nil))
     (unwind-protect
-        (let*
-            ((buffer-name
-              (generate-new-buffer-name org-mcp--agenda-buffer-name))
-             (org-agenda-files agenda-files)
-             (org-agenda-buffer-tmp-name buffer-name)
-             ;; Single-command dispatch names its buffer from the
-             ;; tmp-name above, but the composite path
-             ;; (`org-agenda-run-series') names it from
-             ;; `org-agenda-buffer-name', so bind that to the private
-             ;; name too or a composite view escapes into the user's
-             ;; real "*Org Agenda*" buffer.
-             (org-agenda-buffer-name buffer-name)
-             (org-agenda-buffer org-agenda-buffer)
-             (org-agenda-pre-window-conf nil)
-             (org-agenda-window-setup 'current-window)
-             (org-agenda-sticky nil)
-             (org-agenda-markers nil)
-             (org-agenda-this-buffer-name nil)
-             (org-agenda-last-prefix-arg nil)
-             (org-todo-keywords-for-agenda nil)
-             (org-done-keywords-for-agenda nil)
-             (org-agenda-start-day nil)
-             (org-agenda-contributing-files nil)
-             (org-agenda-restrict nil)
-             (org-agenda-overriding-restriction nil)
-             (org-agenda-compact-blocks nil)
-             (org-agenda-new-buffers nil)
-             (saved-restrict (get 'org-agenda-files 'org-restrict)))
+        (let* ((buffer-name
+                (generate-new-buffer-name org-mcp--agenda-buffer-name))
+               (org-agenda-files agenda-files)
+               (org-agenda-buffer-tmp-name buffer-name)
+               ;; Single-command dispatch names its buffer from the
+               ;; tmp-name above, but the composite path
+               ;; (`org-agenda-run-series') names it from
+               ;; `org-agenda-buffer-name', so bind that to the private
+               ;; name too or a composite view escapes into the user's
+               ;; real "*Org Agenda*" buffer.
+               (org-agenda-buffer-name buffer-name)
+               (org-agenda-buffer org-agenda-buffer)
+               (org-agenda-pre-window-conf nil)
+               (org-agenda-window-setup 'current-window)
+               (org-agenda-sticky nil)
+               (org-agenda-markers nil)
+               (org-agenda-this-buffer-name nil)
+               (org-agenda-last-prefix-arg nil)
+               (org-todo-keywords-for-agenda nil)
+               (org-done-keywords-for-agenda nil)
+               (org-agenda-start-day nil)
+               (org-agenda-contributing-files nil)
+               (org-agenda-restrict nil)
+               (org-agenda-overriding-restriction nil)
+               (org-agenda-compact-blocks nil)
+               (org-agenda-new-buffers nil)
+               (saved-restrict (get 'org-agenda-files 'org-restrict)))
           (save-window-excursion
             (unwind-protect
                 (progn
@@ -415,8 +406,7 @@ must ensure AGENDA-FILES is non-nil."
                         (point-min) (point-max))
                        org-starting-day (org-mcp--agenda-blocks)))))
               (put 'org-agenda-files 'org-restrict saved-restrict)
-              (setq modified-buffers
-                    (org-mcp--agenda-release-new-buffers))
+              (setq modified-buffers (org-mcp--agenda-release-new-buffers))
               (when-let* ((buf (get-buffer buffer-name)))
                 (kill-buffer buf)))))
       ;; Runs after the `let*' unwinds, so `org-agenda-new-buffers' is
@@ -457,8 +447,7 @@ DATE is returned unchanged for `org-agenda-list' to resolve."
             (nth 0 gregorian)
             (nth 1 gregorian))))
 
-(defun org-mcp--buffer-visits-file-p
-    (buf visited-name truename attributes)
+(defun org-mcp--buffer-visits-file-p (buf visited-name truename attributes)
   "Return non-nil when BUF visits the file TRUENAME identifies.
 VISITED-NAME is the file's expanded path, TRUENAME its abbreviated
 truename, and ATTRIBUTES its `file-attributes'.  Matches by exact
@@ -473,8 +462,7 @@ by the file's inode and device numbers -- the identity tiers
            (or (equal visited-name buffer-file-name)
                (equal truename buffer-file-truename)
                (and buffer-file-numbers-unique
-                    (car-safe number)
-                    (equal buffer-file-number number)
+                    (car-safe number) (equal buffer-file-number number)
                     ;; The cached number can be stale (the inode
                     ;; reused by another file after deletion), so
                     ;; require the buffer's file to still carry the
@@ -482,8 +470,7 @@ by the file's inode and device numbers -- the identity tiers
                     ;; does.
                     (file-exists-p buffer-file-name)
                     (equal
-                     (file-attributes buffer-file-truename)
-                     attributes)))))))
+                     (file-attributes buffer-file-truename) attributes)))))))
 
 (defun org-mcp--buffers-visiting-file (file-path)
   "Return all live buffers visiting FILE-PATH, under any name.
@@ -496,13 +483,11 @@ buffer, not only the first."
          (attributes (file-attributes truename))
          (buffers nil))
     (dolist (buf (buffer-list))
-      (when (org-mcp--buffer-visits-file-p
-             buf visited-name truename attributes)
+      (when (org-mcp--buffer-visits-file-p buf visited-name truename attributes)
         (push buf buffers)))
     (nreverse buffers)))
 
-(defun org-mcp--refresh-file-buffers
-    (file-path &optional except-buffer)
+(defun org-mcp--refresh-file-buffers (file-path &optional except-buffer)
   "Refresh all buffers visiting FILE-PATH.
 Buffers visiting FILE-PATH under a different name (e.g. through a
 symlink) are matched by `org-mcp--buffers-visiting-file'.
@@ -566,9 +551,7 @@ RESPONSE-ALIST is an alist of response fields."
 OPERATION is a string describing the operation for error messages.
 Buffers visiting FILE-PATH under a different name (e.g. through a
 symlink) are matched by `org-mcp--buffers-visiting-file'."
-  (when (cl-some
-         #'buffer-modified-p
-         (org-mcp--buffers-visiting-file file-path))
+  (when (cl-some #'buffer-modified-p (org-mcp--buffers-visiting-file file-path))
     (org-mcp--tool-validation-error
      (concat
       "Cannot %s: an Emacs buffer visiting this file has unsaved "
@@ -591,8 +574,7 @@ symlink) are matched by `org-mcp--buffers-visiting-file'."
          (goto-char (point-min))
          ,@body))))
 
-(defmacro org-mcp--with-visiting-org-file
-    (file-path operation &rest body)
+(defmacro org-mcp--with-visiting-org-file (file-path operation &rest body)
   "Execute BODY in a temp buffer visiting Org FILE-PATH.
 OPERATION is a string describing the operation for error messages.
 
@@ -724,8 +706,7 @@ includes the fallback scan of `org-mcp-allowed-files')."
       (:disallowed (org-mcp--tool-id-disallowed-error id))
       (:missing (org-mcp--id-not-found-error id)))))
 
-(defmacro org-mcp--with-uri-prefix-dispatch
-    (uri headline-body id-body)
+(defmacro org-mcp--with-uri-prefix-dispatch (uri headline-body id-body)
   "Dispatch tool URI handling based on prefix.
 URI is the URI string to dispatch on.
 HEADLINE-BODY is executed when URI starts with
@@ -735,25 +716,21 @@ ID-BODY is executed when URI starts with `org-mcp--uri-id-prefix',
 with the URI after the prefix bound to `id'.
 Throws an error if neither prefix matches."
   (declare (indent 1))
-  `(if-let* ((id
-              (org-mcp--extract-uri-suffix
-               ,uri org-mcp--uri-id-prefix)))
+  `(if-let* ((id (org-mcp--extract-uri-suffix ,uri org-mcp--uri-id-prefix)))
        ,id-body
      (if-let* ((headline
                 (org-mcp--extract-uri-suffix
                  ,uri org-mcp--uri-headline-prefix)))
          ,headline-body
-       (org-mcp--tool-validation-error
-        "Invalid resource URI format: %s"
-        ,uri))))
+       (org-mcp--tool-validation-error "Invalid resource URI format: %s"
+                                       ,uri))))
 
 (defun org-mcp--validate-file-access (filename)
   "Validate that FILENAME is in the allowed list.
 FILENAME must be an absolute path.
 Returns the full path if allowed, signals an error otherwise."
   (unless (file-name-absolute-p filename)
-    (org-mcp--resource-validation-error "Path must be absolute: %s"
-                                        filename))
+    (org-mcp--resource-validation-error "Path must be absolute: %s" filename))
   (let ((allowed-file (org-mcp--find-allowed-file filename)))
     (unless allowed-file
       (org-mcp--resource-file-access-error filename))
@@ -826,8 +803,7 @@ moved."
      collect
      (org-mcp--heading-node file-path title-path raw))))
 
-(defun org-mcp--extract-children
-    (target-level parent-title-path file-path)
+(defun org-mcp--extract-children (target-level parent-title-path file-path)
   "Extract children at TARGET-LEVEL until next lower level heading.
 PARENT-TITLE-PATH is the list of ancestor titles above TARGET-LEVEL
 and FILE-PATH is the Org file; both are used to build each child's
@@ -839,12 +815,9 @@ URI."
         (when (= (org-current-level) target-level)
           (let* ((raw (org-mcp--heading-raw-fields))
                  (title-path
-                  (append
-                   parent-title-path (list (plist-get raw :title))))
-                 (node
-                  (org-mcp--heading-node file-path title-path raw)))
-            (push (append
-                   node `((level . ,target-level) (children . [])))
+                  (append parent-title-path (list (plist-get raw :title))))
+                 (node (org-mcp--heading-node file-path title-path raw)))
+            (push (append node `((level . ,target-level) (children . [])))
                   children)))))
     (vconcat (nreverse children))))
 
@@ -858,10 +831,8 @@ FILE-PATH is the Org file, used to build each node's URI."
              (title-path (list (plist-get raw :title)))
              (node (org-mcp--heading-node file-path title-path raw))
              ;; Get level 2 children
-             (children
-              (org-mcp--extract-children 2 title-path file-path)))
-        (push
-         (append node `((level . 1) (children . ,children))) result)))
+             (children (org-mcp--extract-children 2 title-path file-path)))
+        (push (append node `((level . 1) (children . ,children))) result)))
     (vconcat (nreverse result))))
 
 (defun org-mcp--generate-outline (file-path)
@@ -898,15 +869,12 @@ resolve to equivalent (FILE . HEADLINE) pairs."
          ;; `> 1' leaves "/" alone — never collapse it to "".
          (file
           (if (and (> (length file-decoded) 1)
-                   (eq
-                    (aref file-decoded (1- (length file-decoded)))
-                    ?/))
+                   (eq (aref file-decoded (1- (length file-decoded))) ?/))
               (substring file-decoded 0 -1)
             file-decoded))
          (headline
           (and hash-pos
-               (let ((fragment
-                      (substring path-after-protocol (1+ hash-pos))))
+               (let ((fragment (substring path-after-protocol (1+ hash-pos))))
                  (and (> (length fragment) 0) fragment)))))
     (cons file headline)))
 
@@ -921,8 +889,7 @@ required so a non-ASCII title round-trips against multibyte Org text."
 Validates file access and returns expanded file path."
   (let (file-path
         headline-path)
-    (org-mcp--with-uri-prefix-dispatch
-        uri
+    (org-mcp--with-uri-prefix-dispatch uri
       ;; Handle org-headline:// URIs
       (let* ((split-result (org-mcp--split-headline-uri headline))
              (filename (car split-result))
@@ -964,8 +931,7 @@ file is not in the allowed list."
   (let (file-path
         parent-path
         parent-id)
-    (org-mcp--with-uri-prefix-dispatch
-        parent-uri
+    (org-mcp--with-uri-prefix-dispatch parent-uri
       ;; Handle org-headline:// URIs
       (let* ((split-result (org-mcp--split-headline-uri headline))
              (filename (car split-result))
@@ -975,8 +941,7 @@ file is not in the allowed list."
         (when path-str
           (setq parent-path
                 (mapcar
-                 #'org-mcp--unhex-path-segment
-                 (split-string path-str "/")))))
+                 #'org-mcp--unhex-path-segment (split-string path-str "/")))))
       ;; Handle org-id:// URIs
       (progn
         (setq file-path (org-mcp--find-allowed-file-with-id id))
@@ -996,13 +961,11 @@ Returns t if found, nil otherwise.  Point is left at the headline."
       (dolist (target-title headline-path)
         (setq found nil)
         (goto-char search-start)
-        (while (and (not found)
-                    (re-search-forward "^\\*+ " search-end t))
+        (while (and (not found) (re-search-forward "^\\*+ " search-end t))
           (let ((title (org-get-heading t t t t))
                 (level (org-current-level)))
             (when (and (string= title target-title)
-                       (or (= current-level 0)
-                           (= level (1+ current-level))))
+                       (or (= current-level 0) (= level (1+ current-level))))
               (setq found t)
               (setq current-level level)
               ;; Limit search to this subtree for nesting
@@ -1083,11 +1046,10 @@ to fix."
             (org-remove-keyword-keys
              (apply #'append (mapcar #'cdr org-todo-keywords))))))
       (unless (member state valid-states)
-        (org-mcp--tool-validation-error
-         "Field %s must be one of %s, got: '%s'"
-         field-name
-         (mapconcat #'identity valid-states ", ")
-         state)))))
+        (org-mcp--tool-validation-error "Field %s must be one of %s, got: '%s'"
+                                        field-name
+                                        (mapconcat #'identity valid-states ", ")
+                                        state)))))
 
 (defun org-mcp--validate-tag-charset (tag-list)
   "Signal a tool error if any tag in TAG-LIST violates Org's name charset.
@@ -1109,34 +1071,28 @@ Validates:
 - Tags don't violate mutual exclusivity groups in either alist
 Duplicate tags are collapsed so the caller never writes `:tag:tag:'.
 Signals error for invalid tags."
-  (let ((tag-list
-         (delete-dups (org-mcp--normalize-tags-to-list tags)))
+  (let ((tag-list (delete-dups (org-mcp--normalize-tags-to-list tags)))
         (allowed-tags
          (append
+          (mapcar #'org-mcp--extract-tag-from-alist-entry org-tag-alist)
           (mapcar
-           #'org-mcp--extract-tag-from-alist-entry org-tag-alist)
-          (mapcar
-           #'org-mcp--extract-tag-from-alist-entry
-           org-tag-persistent-alist))))
+           #'org-mcp--extract-tag-from-alist-entry org-tag-persistent-alist))))
     ;; Remove special keywords like :startgroup
     (setq allowed-tags
-          (cl-remove-if
-           #'org-mcp--is-tag-group-keyword-p allowed-tags))
+          (cl-remove-if #'org-mcp--is-tag-group-keyword-p allowed-tags))
     ;; If tag alists are configured, validate against them
     (when allowed-tags
       (dolist (tag tag-list)
         (unless (member tag allowed-tags)
-          (org-mcp--tool-validation-error
-           "Tag not in configured tag alist: %s"
-           tag))))
+          (org-mcp--tool-validation-error "Tag not in configured tag alist: %s"
+                                          tag))))
     ;; Always validate tag names follow Org's rules
     (org-mcp--validate-tag-charset tag-list)
     ;; Validate mutual exclusivity if tag-alist is configured
     (when org-tag-alist
       (org-mcp--validate-mutex-tag-groups tag-list org-tag-alist))
     (when org-tag-persistent-alist
-      (org-mcp--validate-mutex-tag-groups
-       tag-list org-tag-persistent-alist))
+      (org-mcp--validate-mutex-tag-groups tag-list org-tag-persistent-alist))
     tag-list))
 
 (defun org-mcp--extract-tag-from-alist-entry (entry)
@@ -1182,8 +1138,7 @@ TAGS is a list of tag strings.
 Errors if multiple tags from same mutex group."
   (let ((mutex-groups (org-mcp--parse-mutex-tag-groups tag-alist)))
     (dolist (group mutex-groups)
-      (let ((tags-in-group
-             (cl-intersection tags group :test #'string=)))
+      (let ((tags-in-group (cl-intersection tags group :test #'string=)))
         (when (> (length tags-in-group) 1)
           (org-mcp--tool-validation-error
            "Tags %s are mutually exclusive (cannot use together)"
@@ -1197,8 +1152,7 @@ Throws an MCP tool error if validation fails."
     (org-mcp--tool-validation-error
      "Headline title cannot be empty or contain only whitespace"))
   (when (string-match-p "[\n\r]" title)
-    (org-mcp--tool-validation-error
-     "Headline title cannot contain newlines")))
+    (org-mcp--tool-validation-error "Headline title cannot contain newlines")))
 
 (defun org-mcp--validate-body-no-headlines (body level)
   "Validate that BODY doesn't contain headlines at LEVEL or shallower.
@@ -1258,9 +1212,9 @@ Throws an MCP tool error if unbalanced blocks are found."
             (cond
              ;; Not in any block - this END is orphaned
              ((null current-block)
-              (org-mcp--tool-validation-error
-               "Orphaned END_%s without BEGIN_%s"
-               block-type block-type))
+              (org-mcp--tool-validation-error "Orphaned END_%s without BEGIN_%s"
+                                              block-type
+                                              block-type))
              ;; In matching block - exit the block
              ((string= current-block block-type)
               (setq current-block nil))
@@ -1269,9 +1223,8 @@ Throws an MCP tool error if unbalanced blocks are found."
               nil))))))
       ;; After scanning, check if we're still in a block
       (when current-block
-        (org-mcp--tool-validation-error
-         "Body contains unclosed %s block"
-         current-block)))))
+        (org-mcp--tool-validation-error "Body contains unclosed %s block"
+                                        current-block)))))
 
 (defun org-mcp--normalize-tags-to-list (tags)
   "Normalize JSON-decoded TAGS parameter to a list of tag strings.
@@ -1338,16 +1291,12 @@ with no matching `:END:' or with a heading inside it, a
    ;; named-block name; nil iff the opener is the colon form.
    ((let ((case-fold-search t))
       (looking-at
-       (concat
-        "^[ \t]*#\\+begin\\(?::\\|_"
-        org-mcp--block-name-regex
-        "\\)")))
+       (concat "^[ \t]*#\\+begin\\(?::\\|_" org-mcp--block-name-regex "\\)")))
     (let* ((block-name (match-string 1))
            (case-fold-search t)
            (end-regex
             (if block-name
-                (format "^[ \t]*#\\+end_%s[ \t]*$"
-                        (regexp-quote block-name))
+                (format "^[ \t]*#\\+end_%s[ \t]*$" (regexp-quote block-name))
               "^[ \t]*#\\+end:[ \t]*$"))
            (error-msg
             (if block-name
@@ -1452,12 +1401,11 @@ either way, leaving the tick to reflect only the transition."
           (org-toggle-comment))
         (when blocked
           (mcp-server-lib-tool-throw
-           (format
-            "TODO state change to %s blocked%s"
-            state
-            (if org-block-entry-blocking
-                (format " by \"%s\"" org-block-entry-blocking)
-              " (checkbox or other org-blocker-hook member)"))))))))
+           (format "TODO state change to %s blocked%s"
+                   state
+                   (if org-block-entry-blocking
+                       (format " by \"%s\"" org-block-entry-blocking)
+                     " (checkbox or other org-blocker-hook member)"))))))))
 
 (defun org-mcp--goto-headline-for-modify (headline-path uri)
   "Validate the file header, then move point to HEADLINE-PATH's line start.
@@ -1485,8 +1433,7 @@ Caller preconditions, NOT re-checked here:
   (org-mcp--goto-headline-from-uri
    (or (and parent-id (list parent-id)) parent-path) parent-id)
   (org-back-to-heading t)
-  (cl-assert
-   (or (null parent-id) (string= (org-entry-get nil "ID") parent-id)))
+  (cl-assert (or (null parent-id) (string= (org-entry-get nil "ID") parent-id)))
   (org-current-level))
 
 ;; The two `org-mcp--position-*' helpers below are positioners, not
@@ -1602,8 +1549,7 @@ top-level heading returns the position of the first one."
   (or (and (eq position 'start)
            (save-excursion
              (goto-char header-end)
-             (and (re-search-forward "^\\* " nil t)
-                  (match-beginning 0))))
+             (and (re-search-forward "^\\* " nil t) (match-beginning 0))))
       (point-max)))
 
 (defun org-mcp--insert-top-level-heading (title position header-end)
@@ -1618,8 +1564,7 @@ apply `org-todo' and `org-set-tags'.
 
 Manual `(insert ...)' throughout, not `org-insert-heading' -- see
 `org-mcp--insert-heading-line' for the rationale."
-  (goto-char
-   (org-mcp--point-for-top-level-insert position header-end))
+  (goto-char (org-mcp--point-for-top-level-insert position header-end))
   (if (looking-at-p "\\* ")
       (org-mcp--insert-heading-line 1 title)
     (org-mcp--ensure-line-start)
@@ -1678,14 +1623,12 @@ BODY-END is the buffer position where body ends."
                ;; The caller has already verified `old-body' occurs at
                ;; least once under the same `case-fold-search' regime,
                ;; so `string-match' is guaranteed to find a hit.
-               (let ((pos
-                      (string-match
-                       (regexp-quote old-body) body-content)))
+               (let ((pos (string-match (regexp-quote old-body) body-content)))
                  (cl-assert pos)
                  (concat
-                  (substring body-content 0 pos) new-body
-                  (substring body-content
-                             (+ pos (length old-body)))))))))))
+                  (substring body-content 0 pos)
+                  new-body
+                  (substring body-content (+ pos (length old-body)))))))))))
 
     ;; Replace the body content
     (if (< body-begin body-end)
@@ -1703,8 +1646,7 @@ BODY-END is the buffer position where body ends."
     ;; with `\n' so the file ends cleanly even when `new-body' does
     ;; not.  Skip when the next char is already `\n' to avoid
     ;; doubling up before a following heading.
-    (unless (or (string-suffix-p "\n" new-body-content)
-                (eq (char-after) ?\n))
+    (unless (or (string-suffix-p "\n" new-body-content) (eq (char-after) ?\n))
       (insert "\n"))))
 
 ;; Tool handlers
@@ -1727,16 +1669,12 @@ BODY-END is the buffer position where body ends."
                    (and before-bar (equal kw (car (last keywords))))))
               (when is-last-no-bar
                 (setq keyword-vec (vconcat keyword-vec ["|"])))
-              (push `((state
-                       .
-                       ,(car (org-remove-keyword-keys (list kw))))
-                      (isFinal
-                       . ,(or is-last-no-bar (not before-bar)))
+              (push `((state . ,(car (org-remove-keyword-keys (list kw))))
+                      (isFinal . ,(or is-last-no-bar (not before-bar)))
                       (sequenceType . ,type-str))
                     sem-list)))
           (setq keyword-vec (vconcat keyword-vec (vector kw))))
-        (push
-         `((type . ,type-str) (keywords . ,keyword-vec)) seq-list)))
+        (push `((type . ,type-str) (keywords . ,keyword-vec)) seq-list)))
     (json-encode
      `((sequences . ,(vconcat (nreverse seq-list)))
        (semantics . ,(vconcat (nreverse sem-list)))))))
@@ -1750,8 +1688,7 @@ BODY-END is the buffer position where body ends."
      (org-tags-exclude-from-inheritance
       . ,(prin1-to-string org-tags-exclude-from-inheritance))
      (org-tag-alist . ,(prin1-to-string org-tag-alist))
-     (org-tag-persistent-alist
-      . ,(prin1-to-string org-tag-persistent-alist)))))
+     (org-tag-persistent-alist . ,(prin1-to-string org-tag-persistent-alist)))))
 
 (defun org-mcp--tool-get-allowed-files ()
   "Return the list of allowed Org files."
@@ -1834,8 +1771,7 @@ blank check as the `date' field is applied.  Match-free listing types
     "builds an in-buffer sparse tree, not an agenda listing")
    ((and (memq type '(tags tags-todo search))
          (or (null match)
-             (and (stringp match)
-                  (org-mcp--blank-or-nbsp-only-p match))))
+             (and (stringp match) (org-mcp--blank-or-nbsp-only-p match))))
     "prompts for a match that the command does not specify")))
 
 (defun org-mcp--agenda-subblock-unrunnable-reason (block)
@@ -1843,8 +1779,7 @@ blank check as the `date' field is applied.  Match-free listing types
 BLOCK is a (TYPE MATCH SETTINGS) list from a composite command's block
 list; delegates to `org-mcp--agenda-block-unrunnable-reason'."
   (and (consp block)
-       (org-mcp--agenda-block-unrunnable-reason
-        (car block) (nth 1 block))))
+       (org-mcp--agenda-block-unrunnable-reason (car block) (nth 1 block))))
 
 (defun org-mcp--agenda-unrunnable-reason (entry)
   "Return why custom-command ENTRY can't run non-interactively, or nil.
@@ -1858,13 +1793,11 @@ caught after dispatch by `org-mcp--agenda-collect'."
      ((string= type "prefix")
       "is a prefix key with no command to run")
      ((string= type "composite")
-      (cl-some
-       #'org-mcp--agenda-subblock-unrunnable-reason (nth 2 entry)))
+      (cl-some #'org-mcp--agenda-subblock-unrunnable-reason (nth 2 entry)))
      ((string= type "function")
       nil)
      (t
-      (org-mcp--agenda-block-unrunnable-reason
-       (nth 2 entry) (nth 3 entry))))))
+      (org-mcp--agenda-block-unrunnable-reason (nth 2 entry) (nth 3 entry))))))
 
 (defun org-mcp--agenda-span (view)
   "Return the reserved span symbol for VIEW, or nil.
@@ -1890,8 +1823,7 @@ view."
     (json-encode
      `((view . ,view-name)
        (date . ,(or date "today"))
-       (start_day
-        . ,(and starting-day (org-mcp--agenda-iso-date starting-day)))
+       (start_day . ,(and starting-day (org-mcp--agenda-iso-date starting-day)))
        (agenda . ,(nth 0 result))
        (blocks . ,(vconcat (nth 2 result)))))))
 
@@ -1931,8 +1863,7 @@ MCP Parameters:
     (if span
         (let* ((start-day (org-mcp--agenda-start-day date span))
                (result
-                (org-mcp--agenda-buffer-text
-                 agenda-files start-day span)))
+                (org-mcp--agenda-buffer-text agenda-files start-day span)))
           (org-mcp--agenda-response (symbol-name span) date result))
       (let ((entry (assoc view org-agenda-custom-commands)))
         (unless entry
@@ -1944,8 +1875,7 @@ MCP Parameters:
                           org-agenda-custom-commands
                           ", ")
              "(none)")))
-        (when-let* ((reason
-                     (org-mcp--agenda-unrunnable-reason entry)))
+        (when-let* ((reason (org-mcp--agenda-unrunnable-reason entry)))
           (org-mcp--tool-validation-error
            "Agenda view \"%s\" %s; only fully-specified listing custom commands are supported"
            view reason))
@@ -1978,24 +1908,22 @@ MCP Parameters:
   (pcase-let ((`(,file-path . ,headline-path)
                (org-mcp--parse-resource-uri uri)))
     (org-mcp--validate-todo-state new_state "new_state")
-    (org-mcp--modify-and-save file-path
-        "update"
-        ;; Report the actual post-`org-todo' state,
-        ;; not the request: a repeating entry marked
-        ;; DONE is reset back to its not-done keyword
-        ;; by `org-auto-repeat-maybe'.  The macro
-        ;; evaluates this alist after BODY, with point
-        ;; still on the heading.
-        `((previous_state . ,current_state)
-          (new_state . ,(or (org-get-todo-state) "")))
+    (org-mcp--modify-and-save file-path "update"
+                              ;; Report the actual post-`org-todo' state,
+                              ;; not the request: a repeating entry marked
+                              ;; DONE is reset back to its not-done keyword
+                              ;; by `org-auto-repeat-maybe'.  The macro
+                              ;; evaluates this alist after BODY, with point
+                              ;; still on the heading.
+                              `((previous_state . ,current_state)
+                                (new_state . ,(or (org-get-todo-state) "")))
       (org-mcp--goto-headline-for-modify headline-path uri)
 
       ;; Treat "" and nil as the same "no TODO state":
       ;; `org-get-todo-state' returns nil; the wire protocol uses "".
       (let ((actual-state (org-get-todo-state))
             (expected-state
-             (and (not (string-empty-p current_state))
-                  current_state)))
+             (and (not (string-empty-p current_state)) current_state)))
         (unless (equal actual-state expected-state)
           (org-mcp--state-mismatch-error
            (if (string-empty-p current_state)
@@ -2032,13 +1960,11 @@ Caller preconditions, NOT re-checked here:
     (when (org-mcp--blank-or-nbsp-only-p after-uri)
       (org-mcp--tool-validation-error
        "Field after_uri must not be empty or whitespace-only"))
-    (let ((id
-           (org-mcp--extract-uri-suffix
-            after-uri org-mcp--uri-id-prefix)))
+    (let ((id (org-mcp--extract-uri-suffix after-uri org-mcp--uri-id-prefix)))
       (when (or (null id) (org-mcp--blank-or-nbsp-only-p id))
-        (org-mcp--tool-validation-error
-         "Field after_uri is not %s: %s"
-         org-mcp--uri-id-prefix after-uri))
+        (org-mcp--tool-validation-error "Field after_uri is not %s: %s"
+                                        org-mcp--uri-id-prefix
+                                        after-uri))
       id)))
 
 (defun org-mcp--validate-position (position)
@@ -2106,8 +2032,7 @@ supplies the parsed parent shape."
       " (no fragment)"))))
 
 (defun org-mcp--tool-add-todo
-    (title
-     todo_state tags body parent_uri &optional after_uri position)
+    (title todo_state tags body parent_uri &optional after_uri position)
   "Add a new TODO item to an Org file.
 Creates an Org ID for the new headline and returns its ID-based URI.
 TITLE is the headline text.
@@ -2173,8 +2098,7 @@ MCP Parameters:
       (org-mcp--validate-body-no-unbalanced-blocks effective-body))
     (let ((after-id (org-mcp--validate-after-uri after_uri))
           (position-sym (org-mcp--validate-position position)))
-      (pcase-let ((tag-list
-                   (org-mcp--validate-and-normalize-tags tags))
+      (pcase-let ((tag-list (org-mcp--validate-and-normalize-tags tags))
                   (`(,file-path ,parent-path ,parent-id)
                    (org-mcp--parse-parent-uri parent_uri)))
         ;; Cross-field placement checks, both after per-field
@@ -2182,15 +2106,11 @@ MCP Parameters:
         ;; raw `position' (not `position-sym'): absent and
         ;; explicit "end" both normalise to `'end'.
         (org-mcp--check-position-after-uri-mutex position after-id)
-        (org-mcp--check-after-uri-not-top-level
-         after-id parent-path parent-id)
+        (org-mcp--check-after-uri-not-top-level after-id parent-path parent-id)
 
         ;; Add the TODO item
         (org-mcp--modify-and-save file-path "add TODO"
-                                  `((file
-                                     .
-                                     ,(file-name-nondirectory
-                                       file-path))
+                                  `((file . ,(file-name-nondirectory file-path))
                                     (title . ,title))
           ;; Bound on every call path so the child-insert path also
           ;; picks up file-header validation; the value itself is only
@@ -2198,8 +2118,7 @@ MCP Parameters:
           (let ((header-end (org-mcp--validate-and-skip-file-header))
                 (parent-level
                  (and (or parent-path parent-id)
-                      (org-mcp--navigate-to-parent
-                       parent-path parent-id))))
+                      (org-mcp--navigate-to-parent parent-path parent-id))))
             (when parent-level
               ;; The `after-id' branch ignores `position-sym': the
               ;; mutex guarantees `position' was nil (so
@@ -2213,8 +2132,7 @@ MCP Parameters:
                        (1+ parent-level)
                      1)))
               (when effective-body
-                (org-mcp--validate-body-no-headlines
-                 effective-body new-level))
+                (org-mcp--validate-body-no-headlines effective-body new-level))
 
               (if parent-level
                   (org-mcp--insert-heading-line new-level title)
@@ -2253,9 +2171,7 @@ MCP Parameters:
 PARAMS is an alist containing the filename parameter."
   (let* ((filename (alist-get "filename" params nil nil #'string=))
          (allowed-file (org-mcp--validate-file-access filename))
-         (outline
-          (org-mcp--generate-outline
-           (expand-file-name allowed-file))))
+         (outline (org-mcp--generate-outline (expand-file-name allowed-file))))
     (json-encode outline)))
 
 (defun org-mcp--handle-file-resource (params)
@@ -2282,8 +2198,7 @@ The filename parameter includes both file and headline path."
              (split-string headline-path-str "/")))))
     (if headline-path
         (let ((content
-               (org-mcp--get-headline-content
-                allowed-file headline-path)))
+               (org-mcp--get-headline-content allowed-file headline-path)))
           (unless content
             (org-mcp--resource-not-found-error
              "Headline" (mapconcat #'identity headline-path "/")))
@@ -2340,11 +2255,7 @@ MCP Parameters:
     (unless (or new_title add-list remove-list)
       (org-mcp--tool-validation-error
        "Provide at least one of new_title, add_tags, remove_tags"))
-    (when-let* ((dup
-                 (cl-intersection
-                  add-list
-                  remove-list
-                  :test #'string=)))
+    (when-let* ((dup (cl-intersection add-list remove-list :test #'string=)))
       (org-mcp--tool-validation-error
        "Tags cannot be in both add_tags and remove_tags: %s"
        (mapconcat #'identity dup ", ")))
@@ -2358,8 +2269,7 @@ MCP Parameters:
         ;; Verify current title matches
         (let ((actual-title (org-get-heading t t t t)))
           (unless (string= actual-title current_title)
-            (org-mcp--state-mismatch-error
-             current_title actual-title "Title")))
+            (org-mcp--state-mismatch-error current_title actual-title "Title")))
 
         (when new_title
           (org-edit-headline new_title))
@@ -2371,8 +2281,7 @@ MCP Parameters:
                  (final
                   (append
                    kept
-                   (cl-remove-if
-                    (lambda (tag) (member tag kept)) add-list))))
+                   (cl-remove-if (lambda (tag) (member tag kept)) add-list))))
             (org-set-tags final)))))))
 
 (defun org-mcp--tool-edit-body
@@ -2415,11 +2324,9 @@ MCP Parameters:
       (org-mcp--modify-and-save file-path "edit body" nil
         (org-mcp--validate-and-skip-file-header)
         (org-mcp--goto-headline-from-uri
-         headline-path
-         (string-prefix-p org-mcp--uri-id-prefix resource_uri))
+         headline-path (string-prefix-p org-mcp--uri-id-prefix resource_uri))
 
-        (org-mcp--validate-body-no-headlines
-         new_body (org-current-level))
+        (org-mcp--validate-body-no-headlines new_body (org-current-level))
 
         ;; Compute the node's own section end from its heading BEFORE
         ;; `org-end-of-meta-data' moves point: for a drawer-only node
@@ -2450,8 +2357,7 @@ MCP Parameters:
 
           ;; Trim leading newline if present
           ;; (`org-end-of-meta-data' includes it)
-          (when (and (> (length body-content) 0)
-                     (= (aref body-content 0) ?\n))
+          (when (and (> (length body-content) 0) (= (aref body-content 0) ?\n))
             (setq body-content (substring body-content 1))
             (setq body-begin (1+ body-begin)))
 
@@ -2461,32 +2367,27 @@ MCP Parameters:
             (if (string= old_body "")
                 ;; Treat as single replacement
                 (setq occurrence-count 1)
-              (org-mcp--tool-validation-error
-               "Node has no body content")))
+              (org-mcp--tool-validation-error "Node has no body content")))
 
           ;; Count occurrences (unless already handled above)
           (unless (= occurrence-count 1)
             ;; Empty old_body with non-empty body is an error
             (if (and (string= old_body "")
-                     (not
-                      (string-match-p
-                       "\\`[[:space:]]*\\'" body-content)))
+                     (not (string-match-p "\\`[[:space:]]*\\'" body-content)))
                 (org-mcp--tool-validation-error
                  "Cannot use empty old_body with non-empty body")
               ;; Normal occurrence counting
               (let ((case-fold-search nil)
                     (search-pos 0))
-                (while (string-match
-                        (regexp-quote old_body) body-content
-                        search-pos)
+                (while (string-match (regexp-quote old_body) body-content
+                                     search-pos)
                   (setq occurrence-count (1+ occurrence-count))
                   (setq search-pos (match-end 0))))))
 
           ;; Validate occurrences
           (cond
            ((= occurrence-count 0)
-            (org-mcp--tool-validation-error "Body text not found: %s"
-                                            old_body))
+            (org-mcp--tool-validation-error "Body text not found: %s" old_body))
            ((and (> occurrence-count 1) (not replace_all))
             (org-mcp--tool-validation-error
              "Text appears %d times (use replace_all)"
@@ -2545,9 +2446,7 @@ strings or nil."
                    ((and (not repeater)
                          (string-match-p
                           (concat
-                           "\\`"
-                           org-mcp--planning-repeater-body
-                           "\\'")
+                           "\\`" org-mcp--planning-repeater-body "\\'")
                           last))
                     (setq repeater last))
                    ((and (not warning)
@@ -2577,9 +2476,9 @@ closing `>'.  Assumes the entry already has a KEYWORD timestamp."
       ;; the side-effecting search still runs even if `cl-assert' is
       ;; compiled out under a high-optimization byte-compile.
       (let ((found
-             (re-search-forward (concat
-                                 "\\<" keyword ": <\\([^>\n]*\\)>")
-                                end t)))
+             (re-search-forward (concat "\\<" keyword ": <\\([^>\n]*\\)>")
+                                end
+                                t)))
         (cl-assert found)
         (let* ((base
                 (replace-regexp-in-string
@@ -2603,8 +2502,7 @@ SETTER is `org-schedule' or `org-deadline'.  SPEC is parsed by
 `org-mcp--split-planning-spec'; SETTER is called with the date/time
 chunk so Org resolves and places the timestamp, then any repeater or
 warning cookies are spliced into the KEYWORD timestamp."
-  (pcase-let ((`(,date ,repeater ,warning)
-               (org-mcp--split-planning-spec spec)))
+  (pcase-let ((`(,date ,repeater ,warning) (org-mcp--split-planning-spec spec)))
     (funcall setter nil date)
     (when (or repeater warning)
       (org-mcp--set-planning-cookies keyword repeater warning))))
@@ -2629,10 +2527,8 @@ MCP Parameters:
   (org-mcp--validate-string-field uri "uri")
   (org-mcp--validate-string-field scheduled "scheduled" t)
   (org-mcp--validate-string-field deadline "deadline" t)
-  (setq clear_scheduled
-        (org-mcp--normalize-json-boolean clear_scheduled))
-  (setq clear_deadline
-        (org-mcp--normalize-json-boolean clear_deadline))
+  (setq clear_scheduled (org-mcp--normalize-json-boolean clear_scheduled))
+  (setq clear_deadline (org-mcp--normalize-json-boolean clear_deadline))
   (unless (or scheduled deadline clear_scheduled clear_deadline)
     (org-mcp--tool-validation-error
      (concat
@@ -2657,11 +2553,9 @@ MCP Parameters:
                                 (org-back-to-heading t)
                                 (list
                                  (cons
-                                  'scheduled
-                                  (org-entry-get nil "SCHEDULED"))
+                                  'scheduled (org-entry-get nil "SCHEDULED"))
                                  (cons
-                                  'deadline
-                                  (org-entry-get nil "DEADLINE"))))
+                                  'deadline (org-entry-get nil "DEADLINE"))))
       (org-mcp--goto-headline-for-modify headline-path uri)
       ;; `org-log-reschedule'/`org-log-redeadline' set to `note' would
       ;; pop an interactive note buffer that an MCP call cannot answer,
@@ -2671,13 +2565,11 @@ MCP Parameters:
         (when clear_scheduled
           (org-schedule '(4)))
         (when scheduled
-          (org-mcp--apply-planning-spec
-           #'org-schedule "SCHEDULED" scheduled))
+          (org-mcp--apply-planning-spec #'org-schedule "SCHEDULED" scheduled))
         (when clear_deadline
           (org-deadline '(4)))
         (when deadline
-          (org-mcp--apply-planning-spec
-           #'org-deadline "DEADLINE" deadline))))))
+          (org-mcp--apply-planning-spec #'org-deadline "DEADLINE" deadline))))))
 
 (defun org-mcp--tool-archive-subtree (uri)
   "Archive the subtree at URI using `org-archive-subtree'.
@@ -2702,45 +2594,43 @@ MCP Parameters:
     (org-mcp--with-visiting-org-file file-path "archive"
       (org-mcp--goto-headline-from-uri
        headline-path (string-prefix-p org-mcp--uri-id-prefix uri))
-      (let*
-          ((archive-location
-            (let ((location
-                   (or (org-entry-get nil "ARCHIVE" 'inherit)
-                       org-archive-location)))
-              ;; `org-archive--compute-location' is an Org-internal
-              ;; function with no public equivalent: it expands the
-              ;; `%s'/`::heading' spec that the public
-              ;; `org-archive-location' stores raw.  This pre-flight
-              ;; resolution must match what `org-archive-subtree'
-              ;; itself resolves, or the unsaved-changes guard below
-              ;; checks the wrong file.
-              (condition-case err
-                  (org-archive--compute-location location)
-                (error
-                 ;; A malformed location (e.g. an `:ARCHIVE:'
-                 ;; spec missing `::') is user-controlled, so
-                 ;; report it through the tool-error channel
-                 ;; rather than as a JSON-RPC internal error.
-                 (org-mcp--tool-validation-error
-                  "Invalid archive location %S: %s"
-                  location (error-message-string err))))))
-           (archive-file
-            (progn
-              ;; The file part is a string in every supported Org;
-              ;; assert it so a future return-shape change fails
-              ;; clearly here rather than as an opaque downstream
-              ;; type error.
-              (cl-assert (stringp (car archive-location)))
-              (car archive-location)))
-           (separate-archive
-            (not (file-equal-p archive-file (buffer-file-name))))
-           ;; Snapshot, before `org-archive-subtree' runs, whether the
-           ;; user already had the separate archive file open.  The
-           ;; cleanup below kills only a buffer the tool itself opened,
-           ;; never one the user owned.
-           (archive-buffer-preexisting
-            (and separate-archive
-                 (find-buffer-visiting archive-file))))
+      (let* ((archive-location
+              (let ((location
+                     (or (org-entry-get nil "ARCHIVE" 'inherit)
+                         org-archive-location)))
+                ;; `org-archive--compute-location' is an Org-internal
+                ;; function with no public equivalent: it expands the
+                ;; `%s'/`::heading' spec that the public
+                ;; `org-archive-location' stores raw.  This pre-flight
+                ;; resolution must match what `org-archive-subtree'
+                ;; itself resolves, or the unsaved-changes guard below
+                ;; checks the wrong file.
+                (condition-case err
+                    (org-archive--compute-location location)
+                  (error
+                   ;; A malformed location (e.g. an `:ARCHIVE:'
+                   ;; spec missing `::') is user-controlled, so
+                   ;; report it through the tool-error channel
+                   ;; rather than as a JSON-RPC internal error.
+                   (org-mcp--tool-validation-error
+                    "Invalid archive location %S: %s"
+                    location (error-message-string err))))))
+             (archive-file
+              (progn
+                ;; The file part is a string in every supported Org;
+                ;; assert it so a future return-shape change fails
+                ;; clearly here rather than as an opaque downstream
+                ;; type error.
+                (cl-assert (stringp (car archive-location)))
+                (car archive-location)))
+             (separate-archive
+              (not (file-equal-p archive-file (buffer-file-name))))
+             ;; Snapshot, before `org-archive-subtree' runs, whether the
+             ;; user already had the separate archive file open.  The
+             ;; cleanup below kills only a buffer the tool itself opened,
+             ;; never one the user owned.
+             (archive-buffer-preexisting
+              (and separate-archive (find-buffer-visiting archive-file))))
         ;; Guard the archive file before creating the ID, so a failed
         ;; guard cannot leave a stale `org-id-locations' entry
         ;; registered against the source for an archive that never ran.
@@ -2773,13 +2663,10 @@ MCP Parameters:
                          ;; default `infile' would stop copying
                          ;; inherited tags; this archive is in-file,
                          ;; so `infile' means t here.
-                         (if (eq
-                              org-archive-subtree-add-inherited-tags
-                              'infile)
+                         (if (eq org-archive-subtree-add-inherited-tags 'infile)
                              t
                            org-archive-subtree-add-inherited-tags)))
-                    (cl-letf (((symbol-function
-                                'org-archive--compute-location)
+                    (cl-letf (((symbol-function 'org-archive--compute-location)
                                (lambda (&rest _)
                                  (cons nil (cdr archive-location)))))
                       (org-archive-subtree))))
@@ -2799,11 +2686,9 @@ MCP Parameters:
                     ;; Revert any *other* buffers visiting the archive
                     ;; file: org-archive wrote into and we saved only
                     ;; this one, mirroring the source refresh below.
-                    (org-mcp--refresh-file-buffers archive-file
-                                                   archive-buffer))
+                    (org-mcp--refresh-file-buffers archive-file archive-buffer))
                   (write-region (point-min) (point-max) file-path)
-                  (org-mcp--refresh-file-buffers file-path
-                                                 (current-buffer))))
+                  (org-mcp--refresh-file-buffers file-path (current-buffer))))
             ;; Kill a buffer the tool itself opened, even on the error
             ;; path, so a long-running server does not accumulate
             ;; buffers visiting archive files.  Re-discover it here
@@ -2815,8 +2700,7 @@ MCP Parameters:
             ;; already, and `with-current-buffer' on a dead buffer would
             ;; error.
             (let ((archive-buffer
-                   (and separate-archive
-                        (find-buffer-visiting archive-file))))
+                   (and separate-archive (find-buffer-visiting archive-file))))
               (when (and archive-buffer
                          (buffer-live-p archive-buffer)
                          (not archive-buffer-preexisting))
@@ -2847,14 +2731,12 @@ placement.  Leaves point where `org-paste-subtree' should insert."
       (org-mcp--position-for-new-child position-sym))
      (t
       (goto-char
-       (org-mcp--point-for-top-level-insert
-        position-sym header-end))))
+       (org-mcp--point-for-top-level-insert position-sym header-end))))
     (if parent-level
         (1+ parent-level)
       1)))
 
-(defun org-mcp--refile-noop-p
-    (parent-path parent-id after-id position-sym)
+(defun org-mcp--refile-noop-p (parent-path parent-id after-id position-sym)
   "Return non-nil if refiling the headline at point would change nothing.
 Point must be at the source heading.  A no-op requires the node to
 already carry an ID and to already occupy the requested slot under the
@@ -2982,8 +2864,7 @@ MCP Parameters:
              Mutually exclusive with after_uri"
   (org-mcp--validate-string-field uri "uri")
   (org-mcp--validate-string-field current_title "current_title")
-  (org-mcp--validate-string-field
-   target_parent_uri "target_parent_uri")
+  (org-mcp--validate-string-field target_parent_uri "target_parent_uri")
   (org-mcp--validate-string-field after_uri "after_uri" t)
   (org-mcp--validate-string-field position "position" t)
   (let ((position-sym (org-mcp--validate-position position))
@@ -2996,9 +2877,8 @@ MCP Parameters:
       (unless source-path
         (org-mcp--tool-validation-error
          "URI must identify a headline to refile, not a whole file"))
-      (org-mcp--check-after-uri-not-top-level
-       after-id parent-path parent-id
-       "target_parent_uri")
+      (org-mcp--check-after-uri-not-top-level after-id parent-path parent-id
+                                              "target_parent_uri")
       (org-mcp--with-visiting-org-file source-file "refile"
         (let ((header-end (org-mcp--validate-and-skip-file-header))
               (same-file (file-equal-p source-file target-file)))
@@ -3007,8 +2887,7 @@ MCP Parameters:
           (beginning-of-line)
           (let ((title (org-get-heading t t t t)))
             (unless (string= title current_title)
-              (org-mcp--state-mismatch-error
-               current_title title "Title"))
+              (org-mcp--state-mismatch-error current_title title "Title"))
             (when (and after-id (equal (org-id-get) after-id))
               (org-mcp--tool-validation-error
                "Field after_uri refers to the node being refiled"))
@@ -3019,13 +2898,10 @@ MCP Parameters:
                 ;; nothing, return the existing URI.
                 (json-encode
                  `((success . t)
-                   (uri
-                    . ,(concat org-mcp--uri-id-prefix (org-id-get)))
+                   (uri . ,(concat org-mcp--uri-id-prefix (org-id-get)))
                    (title . ,title)
-                   (source_file
-                    . ,(file-name-nondirectory source-file))
-                   (target_file
-                    . ,(file-name-nondirectory target-file))))
+                   (source_file . ,(file-name-nondirectory source-file))
+                   (target_file . ,(file-name-nondirectory target-file))))
               ;; Reject a move that would make the node its own
               ;; descendant (same-file only; across files no
               ;; containment is possible).  Checked before creating the
@@ -3038,72 +2914,66 @@ MCP Parameters:
                          (point)))
                       (parent-pos
                        (save-excursion
-                         (org-mcp--navigate-to-parent
-                          parent-path parent-id)
+                         (org-mcp--navigate-to-parent parent-path parent-id)
                          (point))))
-                  (when (and (>= parent-pos node-beg)
-                             (< parent-pos node-end))
+                  (when (and (>= parent-pos node-beg) (< parent-pos node-end))
                     (org-mcp--tool-validation-error
                      (concat
                       "Cannot refile a headline into itself or "
                       "its own subtree")))))
-              (let*
-                  ((src-beg (copy-marker (line-beginning-position)))
-                   (source-buf (current-buffer))
-                   (id
-                    (if same-file
-                        (let* ((new-level
-                                (org-mcp--refile-position-at-target
-                                 parent-path
-                                 parent-id
-                                 after-id
-                                 position-sym
-                                 header-end))
-                               (insertion (point-marker)))
-                          ;; Resolve placement before creating the ID,
-                          ;; so a rejected move (a missing `after_uri'
-                          ;; sibling) leaves no stale `org-id-locations'
-                          ;; entry -- mirroring the cross-file branch.
-                          (org-mcp--refile-capture-and-persist
-                           src-beg
-                           source-buf
-                           new-level
-                           insertion
-                           source-file
-                           target-file))
-                      (org-mcp--with-visiting-org-file target-file
-                          "refile"
-                        ;; Resolve and validate the target before
-                        ;; creating the ID, so a rejected move leaves no
-                        ;; stale `org-id-locations' entry.  The macro's
-                        ;; entry guard rejects an unsaved target buffer
-                        ;; before the body validates the header and
-                        ;; resolves the parent / `after_uri' sibling --
-                        ;; all ahead of the ID mint.
-                        (let*
-                            ((target-header-end
-                              (org-mcp--validate-and-skip-file-header))
-                             (new-level
-                              (org-mcp--refile-position-at-target
-                               parent-path
-                               parent-id
-                               after-id
-                               position-sym
-                               target-header-end))
-                             (insertion (point-marker)))
-                          (org-mcp--refile-capture-and-persist
-                           src-beg
-                           source-buf
-                           new-level
-                           insertion
-                           source-file
-                           target-file))))))
+              (let* ((src-beg (copy-marker (line-beginning-position)))
+                     (source-buf (current-buffer))
+                     (id
+                      (if same-file
+                          (let* ((new-level
+                                  (org-mcp--refile-position-at-target
+                                   parent-path
+                                   parent-id
+                                   after-id
+                                   position-sym
+                                   header-end))
+                                 (insertion (point-marker)))
+                            ;; Resolve placement before creating the ID,
+                            ;; so a rejected move (a missing `after_uri'
+                            ;; sibling) leaves no stale `org-id-locations'
+                            ;; entry -- mirroring the cross-file branch.
+                            (org-mcp--refile-capture-and-persist
+                             src-beg
+                             source-buf
+                             new-level
+                             insertion
+                             source-file
+                             target-file))
+                        (org-mcp--with-visiting-org-file target-file "refile"
+                          ;; Resolve and validate the target before
+                          ;; creating the ID, so a rejected move leaves no
+                          ;; stale `org-id-locations' entry.  The macro's
+                          ;; entry guard rejects an unsaved target buffer
+                          ;; before the body validates the header and
+                          ;; resolves the parent / `after_uri' sibling --
+                          ;; all ahead of the ID mint.
+                          (let* ((target-header-end
+                                  (org-mcp--validate-and-skip-file-header))
+                                 (new-level
+                                  (org-mcp--refile-position-at-target
+                                   parent-path
+                                   parent-id
+                                   after-id
+                                   position-sym
+                                   target-header-end))
+                                 (insertion (point-marker)))
+                            (org-mcp--refile-capture-and-persist
+                             src-beg
+                             source-buf
+                             new-level
+                             insertion
+                             source-file
+                             target-file))))))
                 (json-encode
                  `((success . t)
                    (uri . ,(concat org-mcp--uri-id-prefix id))
                    (title . ,title)
-                   (source_file
-                    . ,(file-name-nondirectory source-file))
+                   (source_file . ,(file-name-nondirectory source-file))
                    (target_file
                     . ,(file-name-nondirectory target-file))))))))))))
 
@@ -3229,8 +3099,7 @@ CASE-FOLD non-nil means case-insensitive search."
                       (line-beginning-position)
                     (point-max))))
                (matches
-                (org-mcp--grep-section-matches
-                 pat section-start section-end)))
+                (org-mcp--grep-section-matches pat section-start section-end)))
           (when matches
             (push `((file . ,file-path)
                     (headline_path . ,(vconcat nodes))
@@ -3254,11 +3123,9 @@ MCP Parameters:
   case_sensitive - Exact-case match when true (optional, default false)"
   (org-mcp--validate-string-field pattern "pattern")
   (when (string-empty-p pattern)
-    (org-mcp--tool-validation-error
-     "Field pattern must be non-empty"))
+    (org-mcp--tool-validation-error "Field pattern must be non-empty"))
   (when (string-match-p "\n" pattern)
-    (org-mcp--tool-validation-error
-     "Field pattern must be a single line"))
+    (org-mcp--tool-validation-error "Field pattern must be a single line"))
   (org-mcp--validate-string-field file "file" t)
   (let ((canonical-file
          (when file
@@ -3267,8 +3134,7 @@ MCP Parameters:
       (org-mcp--tool-validation-error
        "'%s': the referenced file not in allowed list"
        file))
-    (let* ((case_sensitive
-            (org-mcp--normalize-json-boolean case_sensitive))
+    (let* ((case_sensitive (org-mcp--normalize-json-boolean case_sensitive))
            (case-fold (not case_sensitive))
            (files
             (if file
@@ -3284,8 +3150,7 @@ MCP Parameters:
                     files))))
       (json-encode `((groups . ,(vconcat groups)))))))
 
-(defun org-mcp--tool-find-tagged-ancestor
-    (uri tag &optional include_self)
+(defun org-mcp--tool-find-tagged-ancestor (uri tag &optional include_self)
   "Find the nearest headline at or above URI carrying TAG as a local tag.
 INCLUDE_SELF non-nil checks the headline at URI itself before its
 ancestors; otherwise the walk starts at its parent.
@@ -3955,8 +3820,7 @@ Use this resource to:
   - Get complete subtree including all children"
      :mime-type "text/plain")
     (list
-     (concat org-mcp--uri-id-prefix "{uuid}")
-     #'org-mcp--handle-id-resource
+     (concat org-mcp--uri-id-prefix "{uuid}") #'org-mcp--handle-id-resource
      :name "Org node by ID"
      :description
      "Access content of an Org headline by its unique ID property.

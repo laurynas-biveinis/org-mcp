@@ -12,6 +12,11 @@
 (depends-on "emacs" "28.2")
 (depends-on "mcp-server-lib" "0.4.0")
 
+;; Without elisp-lint loaded, its unrecognized indent specs would make
+;; batch Emacs discard all directory locals, including fill-column.
+(when noninteractive
+  (setq enable-local-variables :safe))
+
 (setq network-security-level 'low)
 
 (package-file "org-mcp.el")
