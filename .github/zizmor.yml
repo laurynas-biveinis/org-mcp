@@ -5,3 +5,10 @@
 rules:
   unpinned-uses:
     disable: true
+  dangerous-triggers:
+    ignore:
+      # claude.yml's issue_comment trigger: the initial checkout uses the
+      # default branch, and claude-code-action rejects commenters without
+      # write access.  An inline ignore would cover every trigger of the
+      # on: block.
+      - claude.yml:5:3
