@@ -46,11 +46,30 @@ jobs:
         with:
           version: "snapshot"
 
+      - name: Clean workspace
+        run: eask clean all
+
+      - name: Install compatible package-build
+        if: matrix.emacs_version == '28.2'
+        run: |
+          # package-build 5.1 requires Emacs 29.1. Pin 5.0.3 for Emacs 28.
+          mkdir "$RUNNER_TEMP/package-build"
+          curl --fail --location --retry 3 \
+            https://github.com/melpa/package-build/archive/cb1fc153c79a0f1f7e3d5df1641bbfe39ddba45e.tar.gz \
+            --output "$RUNNER_TEMP/package-build.tar.gz"
+          tar -xzf "$RUNNER_TEMP/package-build.tar.gz" \
+            --strip-components=1 -C "$RUNNER_TEMP/package-build"
+          # Without -pkg.el, package.el tries each .el file in directory order,
+          # and Eask can exit on one that has no package headers.
+          emacs -Q --batch -l package "$RUNNER_TEMP/package-build/package-build.el" \
+            --eval '(package-generate-description-file
+                     (package-buffer-info) (expand-file-name "package-build-pkg.el"))'
+          eask install-file "$RUNNER_TEMP/package-build"
+
       - name: Run tests
         env:
           EMACS_TEST_JUNIT_REPORT: ${{ matrix.emacs_version != '28.2' && 'org-mcp-test.xml' || '' }}
         run: |
-          eask clean all
           eask package
           eask install
           eask compile

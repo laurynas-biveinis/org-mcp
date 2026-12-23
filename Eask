@@ -8,6 +8,7 @@
 (keywords "convenience" "files" "matching" "outlines")
 
 (source "melpa")
+(source "gnu")
 
 (depends-on "emacs" "28.2")
 (depends-on "mcp-server-lib" "0.4.0")
